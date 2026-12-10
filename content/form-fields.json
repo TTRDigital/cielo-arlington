@@ -1,0 +1,67 @@
+{
+ "3": {
+  "name": "Contact Form",
+  "fields": {
+   "names[first_name]": "Full Name",
+   "email": "Email",
+   "input_mask": "Phone Number",
+   "description": "Message"
+  },
+  "rules": {
+   "names[first_name]": {
+    "required": {
+     "value": true,
+     "message": "This field is required",
+     "global_message": "This field is required",
+     "global": true
+    }
+   },
+   "names[middle_name]": {
+    "required": {
+     "value": false,
+     "message": "This field is required",
+     "global_message": "This field is required",
+     "global": true
+    }
+   },
+   "names[last_name]": {
+    "required": {
+     "value": false,
+     "message": "This field is required",
+     "global_message": "This field is required",
+     "global": true
+    }
+   },
+   "email": {
+    "required": {
+     "value": true,
+     "message": "This field is required",
+     "global_message": "This field is required",
+     "global": true
+    },
+    "email": {
+     "value": true,
+     "message": "This field must contain a valid email",
+     "global_message": "This field must contain a valid email",
+     "global": true
+    }
+   },
+   "input_mask": {
+    "required": {
+     "value": true,
+     "message": "This field is required",
+     "global_message": "This field is required",
+     "global": true
+    }
+   },
+   "description": {
+    "required": {
+     "value": true,
+     "message": "This field is required",
+     "global_message": "This field is required",
+     "global": true
+    }
+   }
+  }
+ }
+}

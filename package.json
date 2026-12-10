@@ -1,0 +1,42 @@
+{
+  "name": "cielo-arlington",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "test": "node --test --experimental-strip-types --no-warnings tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "extract": "node --experimental-strip-types --no-warnings scripts/extract.ts",
+    "verify": "node --experimental-strip-types --no-warnings scripts/verify.ts",
+    "seed": "node --experimental-strip-types --no-warnings scripts/seed.ts",
+    "fixes": "node --experimental-strip-types --no-warnings scripts/fixes.ts",
+    "audit": "node --experimental-strip-types --no-warnings scripts/audit.ts",
+    "favicons": "node --experimental-strip-types --no-warnings scripts/favicons.ts",
+    "crawl": "node scripts/crawl.mjs",
+    "shots": "node scripts/shots.mjs",
+    "redirect-test": "node scripts/redirect-test.mjs"
+  },
+  "dependencies": {
+    "@sanity/vision": "^6.18.0",
+    "next": "^16.4.6",
+    "next-sanity": "^13.3.4",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sanity": "^6.18.0",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.5.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "cheerio": "^1.2.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "sharp": "^0.35.5",
+    "typescript": "^5.9.3"
+  }
+}

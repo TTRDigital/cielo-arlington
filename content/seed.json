@@ -1,0 +1,3095 @@
+[
+ {
+  "_id": "template-368",
+  "_type": "elementorTemplate",
+  "title": "Header & menu",
+  "kind": "header",
+  "wpId": 368,
+  "tpl": "<header data-elementor-type=\"header\" data-elementor-id=\"368\" class=\"elementor elementor-368 elementor-location-header\" data-elementor-post-type=\"elementor_library\">\n\t\t\t[[@nodes:content]]\n\t\t\t\t</header>",
+  "content": [
+   {
+    "_key": "2b501726ef3d",
+    "elId": "484c0f9",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "74dba6ceeac9",
+      "elId": "2007b10",
+      "_type": "elHeading",
+      "widget": "heading",
+      "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
+      "title": "Reservations",
+      "tpl": "<div class=\"elementor-element elementor-element-2007b10 elementor-hidden-tablet elementor-hidden-mobile elementor-widget elementor-widget-heading\" data-id=\"2007b10\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<div class=\"elementor-heading-title elementor-size-default\"><a href=\"[[@attr:link]]\" target=\"_blank\" rel=\"nofollow\">[[@text:title]]</a></div>\t\t\t\t</div>"
+     },
+     {
+      "_key": "daa8de90113a",
+      "elId": "5ff59ae",
+      "_type": "elRaw",
+      "widget": "divider",
+      "tpl": "<div class=\"elementor-element elementor-element-5ff59ae elementor-widget__width-initial elementor-hidden-tablet elementor-hidden-mobile elementor-widget-divider--view-line elementor-widget elementor-widget-divider\" data-id=\"5ff59ae\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"divider.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-divider\">\n\t\t\t<span class=\"elementor-divider-separator\">\n\t\t\t\t\t\t</span>\n\t\t</div>\n\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "5ad2e50215bc",
+      "elId": "b6b1869",
+      "_type": "elImage",
+      "widget": "theme-site-logo",
+      "link": "/",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/ceilo-logo-2.svg",
+       "width": "154",
+       "height": "59",
+       "alt": "",
+       "attrs": "class=\"attachment-full size-full wp-image-573\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-b6b1869 elementor-widget-mobile__width-initial elementor-widget elementor-widget-theme-site-logo elementor-widget-image\" data-id=\"b6b1869\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"theme-site-logo.default\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\t\t\t[[@img:image]]\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "bd9dc5e7e975",
+      "elId": "0410615",
+      "_type": "elRaw",
+      "widget": "divider",
+      "tpl": "<div class=\"elementor-element elementor-element-0410615 elementor-widget__width-initial elementor-widget-divider--view-line elementor-widget elementor-widget-divider\" data-id=\"0410615\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"divider.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-divider\">\n\t\t\t<span class=\"elementor-divider-separator\">\n\t\t\t\t\t\t</span>\n\t\t</div>\n\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "71f39487b895",
+      "elId": "4b83ae1",
+      "_type": "elOffCanvas",
+      "widget": "off-canvas",
+      "children": [
+       {
+        "_key": "c061af7ace16",
+        "elId": "40b317f",
+        "_type": "elContainer",
+        "children": [
+         {
+          "_key": "dde1836e868a",
+          "elId": "d9a2a33",
+          "_type": "elIcon",
+          "widget": "icon",
+          "link": "#elementor-action%3Aaction%3Doff_canvas%3Aclose%26settings%3DeyJpZCI6IjRiODNhZTEiLCJkaXNwbGF5TW9kZSI6ImNsb3NlIn0%3D",
+          "tpl": "<div class=\"elementor-element elementor-element-d9a2a33 elementor-view-default elementor-widget elementor-widget-icon\" data-id=\"d9a2a33\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"icon.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-icon-wrapper\">\n\t\t\t<a class=\"elementor-icon\" href=\"[[@attr:link]]\">\n\t\t\t<svg aria-hidden=\"true\" class=\"e-font-icon-svg e-fas-times\" viewBox=\"0 0 352 512\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z\"></path></svg>\t\t\t</a>\n\t\t</div>\n\t\t\t\t\t\t</div>"
+         },
+         {
+          "_key": "0417023beea7",
+          "elId": "16ae56a",
+          "_type": "elImage",
+          "widget": "theme-site-logo",
+          "link": "/",
+          "image": {
+           "_type": "wpImage",
+           "src": "/wp-content/uploads/2026/06/ceilo-logo-2.svg",
+           "width": "154",
+           "height": "59",
+           "alt": "",
+           "attrs": "class=\"attachment-full size-full wp-image-573\""
+          },
+          "tpl": "<div class=\"elementor-element elementor-element-16ae56a elementor-widget__width-inherit elementor-widget elementor-widget-theme-site-logo elementor-widget-image\" data-id=\"16ae56a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"theme-site-logo.default\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\t\t\t[[@img:image]]\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t</div>"
+         },
+         {
+          "_key": "e0d283f8ebba",
+          "elId": "efccfe8",
+          "_type": "elNavMenu",
+          "widget": "nav-menu",
+          "items": [
+           {
+            "_type": "navItem",
+            "_key": "8a300830739b",
+            "wpId": 402,
+            "classes": "menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-402",
+            "linkClasses": "elementor-item",
+            "link": "/",
+            "label": "Home",
+            "pageId": 371,
+            "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+           },
+           {
+            "_type": "navItem",
+            "_key": "de9964a60f0a",
+            "wpId": 276,
+            "classes": "menu-item menu-item-type-post_type menu-item-object-page menu-item-276",
+            "linkClasses": "elementor-item",
+            "link": "/about-us/",
+            "label": "about us",
+            "pageId": 162,
+            "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+           },
+           {
+            "_type": "navItem",
+            "_key": "0362f6413e9f",
+            "wpId": 578,
+            "children": [
+             {
+              "_type": "navItem",
+              "_key": "81fb9462eb24",
+              "wpId": 579,
+              "classes": "menu-item menu-item-type-custom menu-item-object-custom menu-item-579",
+              "linkClasses": "elementor-sub-item",
+              "link": "/wp-content/uploads/2026/08/Cielo-Food-Menu-UPDATED.pdf",
+              "label": "Food Menu",
+              "tplDropdown": "<li class=\"[[@navli:x]]\"><a target=\"_blank\" href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+             },
+             {
+              "_type": "navItem",
+              "_key": "bb548247f72f",
+              "wpId": 580,
+              "classes": "menu-item menu-item-type-custom menu-item-object-custom menu-item-580",
+              "linkClasses": "elementor-sub-item",
+              "link": "/wp-content/uploads/2026/06/Cielo%20Cocktail%20Menu.pdf",
+              "label": "Cocktail / Beverage Menu",
+              "tplDropdown": "<li class=\"[[@navli:x]]\"><a target=\"_blank\" href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+             },
+             {
+              "_type": "navItem",
+              "_key": "b1a1970880d3",
+              "wpId": 842,
+              "classes": "menu-item menu-item-type-custom menu-item-object-custom menu-item-842",
+              "linkClasses": "elementor-sub-item",
+              "link": "/wp-content/uploads/2026/08/Cielo-Brunch-Menu.pdf",
+              "label": "Cielo Brunch Menu",
+              "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+             },
+             {
+              "_type": "navItem",
+              "_key": "27d1b44d270a",
+              "wpId": 843,
+              "classes": "menu-item menu-item-type-custom menu-item-object-custom menu-item-843",
+              "linkClasses": "elementor-sub-item",
+              "link": "/wp-content/uploads/2026/08/Cielo-Dessert-Menu.pdf",
+              "label": "Cielo Dessert Menu",
+              "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+             },
+             {
+              "_type": "navItem",
+              "_key": "1cf6ed2f6596",
+              "wpId": 844,
+              "classes": "menu-item menu-item-type-custom menu-item-object-custom menu-item-844",
+              "linkClasses": "elementor-sub-item",
+              "link": "/wp-content/uploads/2026/08/Cielo-Happy-Hour-Late-Night-Menu.pdf",
+              "label": "Cielo Happy Hour Late Night Menu",
+              "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+             }
+            ],
+            "classes": "menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-578",
+            "linkClasses": "elementor-item elementor-item-anchor",
+            "link": "#",
+            "label": "Menu",
+            "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a>\n<ul class=\"sub-menu elementor-nav-menu--dropdown\">[[@nav:children]]</ul>\n</li>"
+           },
+           {
+            "_type": "navItem",
+            "_key": "58ab4890636f",
+            "wpId": 840,
+            "classes": "menu-item menu-item-type-post_type menu-item-object-page menu-item-840",
+            "linkClasses": "elementor-item",
+            "link": "/events/",
+            "label": "Event Request",
+            "pageId": 823,
+            "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+           },
+           {
+            "_type": "navItem",
+            "_key": "8eb4f34eaec4",
+            "wpId": 277,
+            "classes": "menu-item menu-item-type-post_type menu-item-object-page menu-item-277",
+            "linkClasses": "elementor-item",
+            "link": "/gallery/",
+            "label": "Gallery",
+            "pageId": 249,
+            "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+           },
+           {
+            "_type": "navItem",
+            "_key": "9159cb4ec812",
+            "wpId": 278,
+            "classes": "menu-item menu-item-type-post_type menu-item-object-page menu-item-278",
+            "linkClasses": "elementor-item",
+            "link": "/contact-us/",
+            "label": "Contact Us",
+            "pageId": 264,
+            "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-efccfe8 elementor-widget elementor-widget-nav-menu\" data-id=\"efccfe8\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;layout&quot;:&quot;dropdown&quot;,&quot;submenu_icon&quot;:{&quot;value&quot;:&quot;<svg aria-hidden=\\&quot;true\\&quot; class=\\&quot;e-font-icon-svg e-fas-caret-down\\&quot; viewBox=\\&quot;0 0 320 512\\&quot; xmlns=\\&quot;http:\\/\\/www.w3.org\\/2000\\/svg\\&quot;><path d=\\&quot;M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z\\&quot;><\\/path><\\/svg>&quot;,&quot;library&quot;:&quot;fa-solid&quot;}}\" data-widget_type=\"nav-menu.default\">\n\t\t\t\t\t\t\t\t<nav class=\"elementor-nav-menu--dropdown elementor-nav-menu__container\" aria-hidden=\"true\">\n\t\t\t\t<ul id=\"menu-2-efccfe8\" class=\"elementor-nav-menu\">[[@nav:dropdown]]</ul>\t\t\t</nav>\n\t\t\t\t\t\t</div>"
+         },
+         {
+          "_key": "026bdfa2fa5f",
+          "elId": "5d34bdb",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "f525cb333eb3",
+            "elId": "a1827ee",
+            "_type": "elContainer",
+            "children": [
+             {
+              "_key": "83d24ce05d0a",
+              "elId": "1b384a4",
+              "_type": "elImage",
+              "widget": "image",
+              "image": {
+               "_type": "wpImage",
+               "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+               "width": "22",
+               "height": "41",
+               "alt": "",
+               "attrs": "class=\"attachment-large size-large wp-image-239\""
+              },
+              "tpl": "<div class=\"elementor-element elementor-element-1b384a4 elementor-widget elementor-widget-image\" data-id=\"1b384a4\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+             },
+             {
+              "_key": "df4ad061508b",
+              "elId": "75a3f1f",
+              "_type": "elImage",
+              "widget": "image",
+              "image": {
+               "_type": "wpImage",
+               "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+               "width": "22",
+               "height": "41",
+               "alt": "",
+               "attrs": "class=\"attachment-large size-large wp-image-239\""
+              },
+              "tpl": "<div class=\"elementor-element elementor-element-75a3f1f e-transform elementor-widget elementor-widget-image\" data-id=\"75a3f1f\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_transform_flipX_effect&quot;:&quot;transform&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+             }
+            ],
+            "tpl": "<div class=\"elementor-element elementor-element-a1827ee e-con e-atomic-element e-flexbox-base e-a1827ee-e235c74 \" data-id=\"a1827ee\" data-element_type=\"e-flexbox\" data-e-type=\"e-flexbox\" data-interaction-id=\"a1827ee\">\n    \t\t[[@nodes:children]]</div>"
+           },
+           {
+            "_key": "74d04a5f1bf7",
+            "elId": "52555ef",
+            "_type": "elButton",
+            "widget": "button",
+            "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
+            "text": "Reservations",
+            "tpl": "<div class=\"elementor-element elementor-element-52555ef elementor-align-justify elementor-widget elementor-widget-button\" data-id=\"52555ef\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"[[@attr:link]]\" target=\"_blank\" rel=\"nofollow\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">[[@text:text]]</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "c64fcc8a3dcb",
+            "elId": "2139b08",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/element-891723.svg",
+             "width": "43",
+             "height": "60",
+             "alt": "",
+             "attrs": "class=\"attachment-large size-large wp-image-241\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-2139b08 elementor-widget elementor-widget-image\" data-id=\"2139b08\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-5d34bdb e-con-full e-flex e-con e-child\" data-id=\"5d34bdb\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div>"
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-40b317f e-con-full e-flex e-con e-child\" data-id=\"40b317f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+       }
+      ],
+      "label": "Off-Canvas",
+      "tpl": "<div class=\"elementor-element elementor-element-4b83ae1 elementor-widget elementor-widget-off-canvas\" data-id=\"4b83ae1\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;entrance_animation&quot;:&quot;slideInLeft&quot;,&quot;exit_animation&quot;:&quot;slideInLeft&quot;,&quot;prevent_scroll&quot;:&quot;yes&quot;}\" data-widget_type=\"off-canvas.default\">\n\t\t\t\t\t\t\t<div id=\"off-canvas-4b83ae1\" class=\"e-off-canvas\" role=\"dialog\" aria-hidden=\"true\" aria-label=\"[[@attr:label]]\" aria-modal=\"true\" inert=\"\" data-delay-child-handlers=\"true\">\n\t\t\t<div class=\"e-off-canvas__overlay\"></div>\n\t\t\t<div class=\"e-off-canvas__main\">\n\t\t\t\t<div class=\"e-off-canvas__content\">\n\t\t\t\t\t[[@nodes:children]]</div>\n\t\t\t</div>\n\t\t</div>\n\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "42073352395f",
+      "elId": "4911a30",
+      "_type": "elButton",
+      "widget": "button",
+      "link": "#elementor-action%3Aaction%3Doff_canvas%3Atoggle%26settings%3DeyJpZCI6IjRiODNhZTEiLCJkaXNwbGF5TW9kZSI6InRvZ2dsZSJ9",
+      "tpl": "<div class=\"elementor-element elementor-element-4911a30 elementor-widget elementor-widget-button\" data-id=\"4911a30\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"[[@attr:link]]\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t<span class=\"elementor-button-icon\">\n\t\t\t\t<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"23\" viewBox=\"0 0 40 23\" fill=\"none\"><rect width=\"39.1\" height=\"4.6\" rx=\"2.3\" fill=\"#C4A784\"></rect><rect x=\"0.00012207\" y=\"18.4001\" width=\"39.1\" height=\"4.6\" rx=\"2.3\" fill=\"#C4A784\"></rect></svg>\t\t\t</span>\n\t\t\t\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-484c0f9 e-con-full e-flex e-con e-parent\" data-id=\"484c0f9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+   }
+  ]
+ },
+ {
+  "_id": "template-283",
+  "_type": "elementorTemplate",
+  "title": "Footer (all other pages)",
+  "kind": "footer",
+  "wpId": 283,
+  "tpl": "<footer data-elementor-type=\"footer\" data-elementor-id=\"283\" class=\"elementor elementor-283 elementor-location-footer\" data-elementor-post-type=\"elementor_library\">\n\t\t\t[[@nodes:content]]\n\t\t\n\t\t\t\t</footer>",
+  "content": [
+   {
+    "_key": "3762bbfe73b9",
+    "elId": "1a493ac",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "011d59f03bc7",
+      "elId": "37e393f",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "6e2c1b93855b",
+        "elId": "1331622",
+        "_type": "elIconBox",
+        "widget": "icon-box",
+        "iconLink": "tel:5717282444",
+        "link": "tel:5717282444",
+        "title": "Phone No.",
+        "description": "(571) 728-2444",
+        "tpl": "<div class=\"elementor-element elementor-element-1331622 elementor-position-inline-start elementor-mobile-position-inline-start elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-view-default elementor-widget elementor-widget-icon-box\" data-id=\"1331622\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"icon-box.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-icon-box-wrapper\">\n\n\t\t\t\t\t\t<div class=\"elementor-icon-box-icon\">\n\t\t\t\t<a href=\"[[@attr:iconLink]]\" class=\"elementor-icon\" tabindex=\"-1\" aria-label=\"Phone No.\">\n\t\t\t\t<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"38\" height=\"38\" viewBox=\"0 0 38 38\" fill=\"none\"><path d=\"M33.7577 25.5208L28.466 24.9167C27.8438 24.8436 27.2131 24.9125 26.6213 25.1182C26.0296 25.3238 25.4921 25.6609 25.0493 26.1042L21.216 29.9375C15.3022 26.929 10.4953 22.1221 7.48682 16.2083L11.341 12.3542C12.2368 11.4583 12.6743 10.2083 12.5285 8.93751L11.9243 3.68751C11.8066 2.67102 11.319 1.73339 10.5545 1.05332C9.78986 0.373262 8.80176 -0.00166681 7.77849 5.57074e-06H4.17432C1.82015 5.57074e-06 -0.13818 1.95834 0.00765308 4.31251C1.11182 22.1042 15.341 36.3125 33.1118 37.4167C35.466 37.5625 37.4243 35.6042 37.4243 33.25V29.6458C37.4452 27.5417 35.8618 25.7708 33.7577 25.5208Z\" fill=\"#C42E25\"></path></svg>\t\t\t\t</a>\n\t\t\t</div>\n\t\t\t\n\t\t\t\t\t\t<div class=\"elementor-icon-box-content\">\n\n\t\t\t\t\t\t\t\t\t<h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\t\t\t\t\t\t\t[[@text:title]]\t\t\t\t\t\t</a>\n\t\t\t\t\t</h3>\n\t\t\t\t\n\t\t\t\t\t\t\t\t\t<p class=\"elementor-icon-box-description\">\n\t\t\t\t\t\t[[@text:description]]\t\t\t\t\t</p>\n\t\t\t\t\n\t\t\t</div>\n\t\t\t\n\t\t</div>\n\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "0e0ff9e501e3",
+        "elId": "d31b1c0",
+        "_type": "elIconBox",
+        "widget": "icon-box",
+        "title": "address",
+        "description": "1137 N Highland St, Arlington, VA 22201",
+        "tpl": "<div class=\"elementor-element elementor-element-d31b1c0 elementor-position-inline-start elementor-mobile-position-inline-start elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-view-default elementor-widget elementor-widget-icon-box\" data-id=\"d31b1c0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"icon-box.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-icon-box-wrapper\">\n\n\t\t\t\t\t\t<div class=\"elementor-icon-box-icon\">\n\t\t\t\t<span class=\"elementor-icon\">\n\t\t\t\t<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"30\" height=\"42\" viewBox=\"0 0 30 42\" fill=\"none\"><path d=\"M14.5833 19.7917C13.202 19.7917 11.8772 19.2429 10.9005 18.2662C9.92373 17.2894 9.375 15.9647 9.375 14.5833C9.375 13.202 9.92373 11.8772 10.9005 10.9005C11.8772 9.92373 13.202 9.375 14.5833 9.375C15.9647 9.375 17.2894 9.92373 18.2662 10.9005C19.2429 11.8772 19.7917 13.202 19.7917 14.5833C19.7917 15.2673 19.6569 15.9446 19.3952 16.5765C19.1335 17.2084 18.7498 17.7825 18.2662 18.2662C17.7825 18.7498 17.2084 19.1335 16.5765 19.3952C15.9446 19.657 15.2673 19.7917 14.5833 19.7917ZM14.5833 0C10.7156 0 7.00626 1.53645 4.27136 4.27136C1.53645 7.00627 0 10.7156 0 14.5833C0 25.5208 14.5833 41.6667 14.5833 41.6667C14.5833 41.6667 29.1667 25.5208 29.1667 14.5833C29.1667 10.7156 27.6302 7.00627 24.8953 4.27136C22.1604 1.53645 18.4511 0 14.5833 0Z\" fill=\"#C42E25\"></path></svg>\t\t\t\t</span>\n\t\t\t</div>\n\t\t\t\n\t\t\t\t\t\t<div class=\"elementor-icon-box-content\">\n\n\t\t\t\t\t\t\t\t\t<h3 class=\"elementor-icon-box-title\">\n\t\t\t\t\t\t<span>\n\t\t\t\t\t\t\t[[@text:title]]\t\t\t\t\t\t</span>\n\t\t\t\t\t</h3>\n\t\t\t\t\n\t\t\t\t\t\t\t\t\t<p class=\"elementor-icon-box-description\">\n\t\t\t\t\t\t[[@text:description]]\t\t\t\t\t</p>\n\t\t\t\t\n\t\t\t</div>\n\t\t\t\n\t\t</div>\n\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-37e393f e-con-full e-flex e-con e-child\" data-id=\"37e393f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "625900723297",
+      "elId": "e05125b",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "e3254483914e",
+        "elId": "400ea61",
+        "_type": "elContainer",
+        "children": [
+         {
+          "_key": "ad62def68ba5",
+          "elId": "92dcd39",
+          "_type": "elHeading",
+          "widget": "heading",
+          "title": "Social",
+          "tpl": "<div class=\"elementor-element elementor-element-92dcd39 elementor-widget elementor-widget-heading\" data-id=\"92dcd39\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h2>\t\t\t\t</div>"
+         },
+         {
+          "_key": "2fc0d61cf26d",
+          "elId": "1cccea7",
+          "_type": "elSocialIcons",
+          "widget": "social-icons",
+          "items": [
+           {
+            "_type": "socialIconsItem",
+            "_key": "a9fa99b91762",
+            "link": "https://www.instagram.com/cielosupperclub/",
+            "label": "Instagram",
+            "tpl": "\n\t\t\t\t\t\t\t<span class=\"elementor-grid-item\">\n\t\t\t\t\t<a class=\"elementor-icon elementor-social-icon elementor-social-icon-instagram elementor-repeater-item-7c6b1b0\" href=\"[[@attr:link]]\" target=\"_blank\">\n\t\t\t\t\t\t<span class=\"elementor-screen-only\">[[@text:label]]</span>\n\t\t\t\t\t\t<svg aria-hidden=\"true\" class=\"e-font-icon-svg e-fab-instagram\" viewBox=\"0 0 448 512\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z\"></path></svg>\t\t\t\t\t</a>\n\t\t\t\t</span>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-1cccea7 elementor-grid-1 elementor-grid-tablet-3 elementor-shape-rounded e-grid-align-center elementor-widget elementor-widget-social-icons\" data-id=\"1cccea7\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"social-icons.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-social-icons-wrapper elementor-grid\">[[@items:items]]\n\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>"
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-400ea61 e-con-full e-flex e-con e-child\" data-id=\"400ea61\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+       },
+       {
+        "_key": "fc91626b61fe",
+        "elId": "369a54d",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/footer-divider.svg",
+         "width": "13",
+         "height": "161",
+         "alt": "",
+         "attrs": "loading=\"lazy\" class=\"attachment-large size-large wp-image-37\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-369a54d elementor-widget elementor-widget-image\" data-id=\"369a54d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "d4bafa18b32e",
+        "elId": "e0f36d6",
+        "_type": "elContainer",
+        "children": [
+         {
+          "_key": "633e9b574a1b",
+          "elId": "80acc25",
+          "_type": "elHeading",
+          "widget": "heading",
+          "title": "Quick Links",
+          "tpl": "<div class=\"elementor-element elementor-element-80acc25 elementor-widget elementor-widget-heading\" data-id=\"80acc25\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h2>\t\t\t\t</div>"
+         },
+         {
+          "_key": "187eb492a1bb",
+          "elId": "f5d3875",
+          "_type": "elIconList",
+          "widget": "icon-list",
+          "items": [
+           {
+            "_type": "iconListItem",
+            "_key": "2a697562bdfe",
+            "link": "/gallery/",
+            "text": "Menu",
+            "tpl": "\n\t\t\t\t\t\t\t<li class=\"elementor-icon-list-item\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"elementor-icon-list-text\">[[@text:text]]</span>\n\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t</li>"
+           },
+           {
+            "_type": "iconListItem",
+            "_key": "66be591b828a",
+            "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
+            "text": "reservations",
+            "tpl": "\n\t\t\t\t\t\t\t\t<li class=\"elementor-icon-list-item\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"elementor-icon-list-text\">[[@text:text]]</span>\n\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t</li>"
+           },
+           {
+            "_type": "iconListItem",
+            "_key": "ceeb37d172c3",
+            "link": "/events/",
+            "text": "event request",
+            "tpl": "\n\t\t\t\t\t\t\t\t<li class=\"elementor-icon-list-item\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"elementor-icon-list-text\">[[@text:text]]</span>\n\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t</li>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-f5d3875 elementor-align-center elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list\" data-id=\"f5d3875\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"icon-list.default\">\n\t\t\t\t\t\t\t<ul class=\"elementor-icon-list-items\">[[@items:items]]\n\t\t\t\t\t\t</ul>\n\t\t\t\t\t\t</div>"
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-e0f36d6 e-con-full e-flex e-con e-child\" data-id=\"e0f36d6\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-e05125b e-con-full e-flex e-con e-child\" data-id=\"e05125b\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-1a493ac e-flex e-con-boxed e-con e-parent\" data-id=\"1a493ac\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "d51bcf6768de",
+    "elId": "f1c78da",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "c8e73ddc557b",
+      "elId": "9675a04",
+      "_type": "elHeading",
+      "widget": "heading",
+      "title": "© 2026 Cielo Limited. All Rights Reserved.",
+      "tpl": "<div class=\"elementor-element elementor-element-9675a04 elementor-widget elementor-widget-heading\" data-id=\"9675a04\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<p class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</p>\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-f1c78da e-flex e-con-boxed e-con e-parent\" data-id=\"f1c78da\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   }
+  ]
+ },
+ {
+  "_id": "template-27",
+  "_type": "elementorTemplate",
+  "title": "Footer (home page)",
+  "kind": "footer",
+  "wpId": 27,
+  "tpl": "<footer data-elementor-type=\"footer\" data-elementor-id=\"27\" class=\"elementor elementor-27 elementor-location-footer\" data-elementor-post-type=\"elementor_library\">\n\t\t\t[[@nodes:content]]\n\t\t\t\t</footer>",
+  "content": [
+   {
+    "_key": "5e7e85c4cf57",
+    "elId": "6bff501",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "d9d1d4319d9e",
+      "elId": "b723884",
+      "_type": "elHeading",
+      "widget": "heading",
+      "title": "© 2026 Cielo Limited. All Rights Reserved.",
+      "tpl": "<div class=\"elementor-element elementor-element-b723884 elementor-widget elementor-widget-heading\" data-id=\"b723884\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<div class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</div>\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-6bff501 e-con-full e-flex e-con e-parent\" data-id=\"6bff501\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+   }
+  ]
+ },
+ {
+  "seo": {
+   "title": "about us – Cielo",
+   "robots": "noindex, nofollow",
+   "canonical": "https://cieloarlington.com/about-us/"
+  },
+  "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-162 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-162",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "content": [
+   {
+    "_key": "bcf06bda6468",
+    "elId": "fbf6295",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "9c7eb2c0df7e",
+      "elId": "4af858f",
+      "_type": "elHeading",
+      "widget": "heading",
+      "title": "A Vision To Redefine Arlington Nightlife​",
+      "tpl": "<div class=\"elementor-element elementor-element-4af858f elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"4af858f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h2>\t\t\t\t</div>"
+     },
+     {
+      "_key": "5c8f00436d7c",
+      "elId": "d3ef158",
+      "_type": "elText",
+      "widget": "text-editor",
+      "body": [
+       {
+        "_type": "block",
+        "_key": "c6c3eeeb24dd",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+         {
+          "_type": "span",
+          "_key": "2e8ef4dd826b",
+          "text": "Cielo is where high-end dining, immersive atmosphere, and sophisticated nightlife come together—right in the heart of Clarendon. Just steps from the Clarendon Metro at 1137 N. Highland Street, Cielo offers a bold new take on the modern restaurant and lounge experience people have come to expect in Arlington.",
+          "marks": []
+         }
+        ]
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d3ef158 elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-text-editor\" data-id=\"d3ef158\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-fbf6295 e-flex e-con-boxed e-con e-parent\" data-id=\"fbf6295\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "ecce32de8101",
+    "elId": "bf9d835",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "be8acc8dbbae",
+      "elId": "670820e",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "e0dd6ea7f175",
+        "elId": "c5d4535",
+        "_type": "elRaw",
+        "widget": "spacer",
+        "tpl": "<div class=\"elementor-element elementor-element-c5d4535 elementor-widget elementor-widget-spacer\" data-id=\"c5d4535\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"spacer.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-spacer\">\n\t\t\t<div class=\"elementor-spacer-inner\"></div>\n\t\t</div>\n\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-670820e e-con-full e-flex e-con e-child\" data-id=\"670820e\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "0bddf396288b",
+      "elId": "d6f0c91",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "5482c174977a",
+        "elId": "a921177",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "Cielo is where temptation and elegance collide.",
+        "tpl": "<div class=\"elementor-element elementor-element-a921177 elementor-widget__width-inherit elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"a921177\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]\n</h2>\t\t\t\t</div>"
+       },
+       {
+        "_key": "610ceb51aa95",
+        "elId": "08843db",
+        "_type": "elText",
+        "widget": "text-editor",
+        "body": [
+         {
+          "_type": "block",
+          "_key": "da42642dedf0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "2c5a886c1ebf",
+            "text": "An upscale Latin restaurant and supper club in the heart of Arlington, Cielo offers a dining experience inspired by the rich flavors, rhythms, and traditions of Latin America. Here, handcrafted cocktails flow, music sets the mood, and every dish is designed to leave a lasting impression.",
+            "marks": []
+           }
+          ]
+         },
+         {
+          "_type": "block",
+          "_key": "d8d30c0799ed",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "da9ab3ff0332",
+            "text": "As the evening unfolds, Cielo transforms from an intimate dining destination into a vibrant social experience—blurring the line between dinner and nightlife. Come for the cuisine. Stay for the atmosphere.",
+            "marks": []
+           }
+          ]
+         },
+         {
+          "_type": "block",
+          "_key": "e0a27d6b7df1",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "49d05f55fab1",
+            "text": "Leave your halo at the door.",
+            "marks": []
+           }
+          ]
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-08843db elementor-widget__width-inherit elementor-widget elementor-widget-text-editor\" data-id=\"08843db\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d6f0c91 e-con-full e-flex e-con e-child\" data-id=\"d6f0c91\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-bf9d835 e-flex e-con-boxed e-con e-parent\" data-id=\"bf9d835\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "d50e39100a2d",
+    "elId": "44190f6",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "8beead854a53",
+      "elId": "aee45a2",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "19fe71617887",
+        "elId": "312a37b",
+        "_type": "elRaw",
+        "widget": "spacer",
+        "tpl": "<div class=\"elementor-element elementor-element-312a37b elementor-widget elementor-widget-spacer\" data-id=\"312a37b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"spacer.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-spacer\">\n\t\t\t<div class=\"elementor-spacer-inner\"></div>\n\t\t</div>\n\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-aee45a2 e-con-full e-flex e-con e-child\" data-id=\"aee45a2\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "e0195d69699b",
+      "elId": "9517d6b",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "509f2be1b6b7",
+        "elId": "24a180e",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "By night​",
+        "tpl": "<div class=\"elementor-element elementor-element-24a180e elementor-widget__width-inherit elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"24a180e\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h2>\t\t\t\t</div>"
+       },
+       {
+        "_key": "4becd2aa0dea",
+        "elId": "d137568",
+        "_type": "elText",
+        "widget": "text-editor",
+        "body": [
+         {
+          "_type": "block",
+          "_key": "4945f3c3f98a",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "42d7e71e6dca",
+            "text": "By night, Cielo transforms. High-resolution LED walls and an elite sound system—on par with world-renowned venues like E11EVEN Miami—create a captivating backdrop for music, cocktails, and connection. Top-tier DJs and a curated ambiance set the tone for a more luxurious night out.",
+            "marks": []
+           }
+          ]
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-d137568 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor\" data-id=\"d137568\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-9517d6b e-con-full e-flex e-con e-child\" data-id=\"9517d6b\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-44190f6 e-flex e-con-boxed e-con e-parent\" data-id=\"44190f6\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "c22dfeacd7aa",
+    "elId": "2404935",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "fb9bbc1807a5",
+      "elId": "2dee815",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/element-7628321.svg",
+       "width": "312",
+       "height": "248",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-190\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-2dee815 elementor-widget elementor-widget-image\" data-id=\"2dee815\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-2404935 e-flex e-con-boxed e-con e-parent\" data-id=\"2404935\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "1382b8d35884",
+    "elId": "73fb304",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "8cc091ab6405",
+      "elId": "5a8d06d",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "dc22067291d2",
+        "elId": "8599b93",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/micheal-682x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/micheal-682x1024.webp 682w, /wp-content/uploads/2026/06/micheal-200x300.webp 200w, /wp-content/uploads/2026/06/micheal-768x1154.webp 768w, /wp-content/uploads/2026/06/micheal.webp 1023w",
+         "sizes": "(max-width: 682px) 100vw, 682px",
+         "width": "682",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-742\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-8599b93 elementor-widget elementor-widget-image\" data-id=\"8599b93\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-5a8d06d e-con-full e-flex e-con e-child\" data-id=\"5a8d06d\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "c6185a55c686",
+      "elId": "a218dbe",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "baf149426d8e",
+        "elId": "5c4e238",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "Michael Sina​",
+        "tpl": "<div class=\"elementor-element elementor-element-5c4e238 elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"5c4e238\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h2>\t\t\t\t</div>"
+       },
+       {
+        "_key": "987c183ffa00",
+        "elId": "7504657",
+        "_type": "elText",
+        "widget": "text-editor",
+        "body": [
+         {
+          "_type": "block",
+          "_key": "f723af382bde",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "6ec845c658f4",
+            "text": "Founded by industry veteran Michael Sina, Cielo was designed with intention: to offer a sophisticated, upscale alternative to Arlington’s typical bar scene. We’ve created a space for those who value connection over chaos, and who seek atmosphere, artistry, and experience in equal measure.",
+            "marks": []
+           }
+          ]
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-7504657 elementor-widget__width-inherit elementor-widget elementor-widget-text-editor\" data-id=\"7504657\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-a218dbe e-con-full e-flex e-con e-child\" data-id=\"a218dbe\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-73fb304 e-flex e-con-boxed e-con e-parent\" data-id=\"73fb304\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "9359e8728bc6",
+    "elId": "e4f029f",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "6ce4429fe243",
+      "elId": "d815d41",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/element-7628321.svg",
+       "width": "312",
+       "height": "248",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-190\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-d815d41 elementor-widget elementor-widget-image\" data-id=\"d815d41\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-e4f029f e-flex e-con-boxed e-con e-parent\" data-id=\"e4f029f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "efe15330ead8",
+    "elId": "0216235",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "d463f8a032ba",
+      "elId": "11c4201",
+      "_type": "elHeading",
+      "widget": "heading",
+      "titleHtml": "See Why <br>Arlington Loves Cielo",
+      "tpl": "<div class=\"elementor-element elementor-element-11c4201 elementor-widget__width-initial elementor-widget elementor-widget-heading\" data-id=\"11c4201\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h2>\t\t\t\t</div>"
+     },
+     {
+      "_key": "42a79e19876b",
+      "elId": "a70f4bd",
+      "_type": "elHtmlCode",
+      "widget": "html",
+      "html": "\n\t\t\t\t\t<!-- Elfsight Google Reviews | Ceilo -->\n<script src=\"https://elfsightcdn.com/platform.js\" async=\"\"></script>\n<div class=\"elfsight-app-d0d1b5b4-0ed1-4fa9-8fd8-d7022cf92510\" data-elfsight-app-lazy=\"\"></div>\t\t\t\t",
+      "tpl": "<div class=\"elementor-element elementor-element-a70f4bd elementor-widget elementor-widget-html\" data-id=\"a70f4bd\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"html.default\">[[@html:html]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-0216235 e-flex e-con-boxed e-con e-parent\" data-id=\"0216235\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "4ab5c0b67a61",
+    "elId": "a5eaa30",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "8796b457e050",
+      "elId": "9e648ab",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "26de98e61260",
+        "elId": "46730d9",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+         "width": "22",
+         "height": "41",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-239\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-46730d9 elementor-widget elementor-widget-image\" data-id=\"46730d9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "33ac9870ad43",
+        "elId": "5bb6d8a",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+         "width": "22",
+         "height": "41",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-239\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-5bb6d8a e-transform elementor-widget elementor-widget-image\" data-id=\"5bb6d8a\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_transform_flipX_effect&quot;:&quot;transform&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-9e648ab e-con e-atomic-element e-flexbox-base e-9e648ab-e78a753 \" data-id=\"9e648ab\" data-element_type=\"e-flexbox\" data-e-type=\"e-flexbox\" data-interaction-id=\"9e648ab\">\n    \t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "039f221d8fba",
+      "elId": "9973e50",
+      "_type": "elButton",
+      "widget": "button",
+      "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
+      "text": "Reservations",
+      "tpl": "<div class=\"elementor-element elementor-element-9973e50 elementor-align-justify elementor-widget elementor-widget-button\" data-id=\"9973e50\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"[[@attr:link]]\" target=\"_blank\" rel=\"nofollow\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">[[@text:text]]</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "cd011fa7e1cd",
+      "elId": "09dfb69",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/element-891723.svg",
+       "width": "43",
+       "height": "60",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-241\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-09dfb69 elementor-widget elementor-widget-image\" data-id=\"09dfb69\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-a5eaa30 e-con-full e-flex e-con e-child\" data-id=\"a5eaa30\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div>"
+   },
+   {
+    "_key": "bc2bbcddf6a0",
+    "elId": "9c334e9",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "ecb6750244dd",
+      "elId": "ab27d4e",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "34eff2552b93",
+        "elId": "95b756b",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_5851-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_5851-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_5851-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_5851-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_5851-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_5851-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_5851.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-587\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-95b756b elementor-widget elementor-widget-image\" data-id=\"95b756b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "ad482a40edf6",
+        "elId": "2550a82",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7393-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7393-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7393-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7393-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7393-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7393-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7393.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-602\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-2550a82 elementor-widget elementor-widget-image\" data-id=\"2550a82\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-ab27d4e e-con-full e-flex e-con e-child\" data-id=\"ab27d4e\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "f3f73725ad4d",
+      "elId": "e2c2d4a",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "516ad012ca81",
+        "elId": "650c36c",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7570-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7570-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7570-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7570-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7570-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7570-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7570.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-617\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-650c36c elementor-widget elementor-widget-image\" data-id=\"650c36c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "7853e6a4e1f9",
+        "elId": "e858423",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7954-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7954-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7954-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7954-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7954-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7954-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7954.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-632\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-e858423 elementor-widget elementor-widget-image\" data-id=\"e858423\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-e2c2d4a e-con-full e-flex e-con e-child\" data-id=\"e2c2d4a\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "25276ece5da6",
+      "elId": "190058f",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "218428a46385",
+        "elId": "63a69b6",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8139-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8139-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8139-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8139-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8139-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8139-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8139.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-648\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-63a69b6 elementor-widget elementor-widget-image\" data-id=\"63a69b6\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "49f904a2c066",
+        "elId": "1d1159c",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8381-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8381-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8381-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8381-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8381-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8381-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8381.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-663\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-1d1159c elementor-widget elementor-widget-image\" data-id=\"1d1159c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-190058f e-con-full e-flex e-con e-child\" data-id=\"190058f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "fd4b3b128419",
+      "elId": "2ab5cce",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "d19d7cb47be1",
+        "elId": "26ab588",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8620-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8620-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8620-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8620-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8620-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8620-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8620.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-679\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-26ab588 elementor-widget elementor-widget-image\" data-id=\"26ab588\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "fbde219e8af7",
+        "elId": "d2f0352",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/IMG_5857-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/IMG_5857-683x1024.webp 683w, /wp-content/uploads/2026/06/IMG_5857-200x300.webp 200w, /wp-content/uploads/2026/06/IMG_5857-768x1152.webp 768w, /wp-content/uploads/2026/06/IMG_5857-1024x1536.webp 1024w, /wp-content/uploads/2026/06/IMG_5857-1366x2048.webp 1366w, /wp-content/uploads/2026/06/IMG_5857.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-693\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d2f0352 elementor-widget elementor-widget-image\" data-id=\"d2f0352\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-2ab5cce e-con-full e-flex e-con e-child\" data-id=\"2ab5cce\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-9c334e9 e-grid e-con-boxed e-con e-parent\" data-id=\"9c334e9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   }
+  ],
+  "frameTpl": "<div data-elementor-type=\"wp-page\" data-elementor-id=\"162\" class=\"elementor elementor-162\" data-elementor-post-type=\"page\">\n\t\t\t\t[[@nodes:content]]</div>",
+  "shell": "7556da7d40",
+  "_id": "page-162",
+  "_type": "page",
+  "title": "about us",
+  "path": "/about-us/",
+  "wpId": 162,
+  "ancestorPaths": [],
+  "wpTemplate": "elementor_header_footer",
+  "published": "2026-06-11T14:56:06Z",
+  "modified": "2026-11-09T21:15:16Z",
+  "excerptHtml": "A Vision To Redefine Arlington Nightlife​ Cielo is where high-end dining, immersive atmosphere, and sophisticated nightlife come together—right in the heart of Clarendon. Just steps from the Clarendon Metro at 1137 N. Highland Street, Cielo offers a bold new take on the modern restaurant and lounge experience people have come to expect in Arlington. Cielo [&hellip;]"
+ },
+ {
+  "seo": {
+   "title": "Contact Us – Cielo",
+   "robots": "noindex, nofollow",
+   "canonical": "https://cieloarlington.com/contact-us/"
+  },
+  "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-264 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-264",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "content": [
+   {
+    "_key": "6bdebcf487ab",
+    "elId": "a83bb53",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "256194f41b6a",
+      "elId": "553bb70",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/hero-divider.svg",
+       "width": "12",
+       "height": "71",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-52\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-553bb70 elementor-widget elementor-widget-image\" data-id=\"553bb70\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "7fb197b7303b",
+      "elId": "4fbb33c",
+      "_type": "elHeading",
+      "widget": "heading",
+      "titleHtml": "Contact  <span>Us</span>",
+      "tpl": "<div class=\"elementor-element elementor-element-4fbb33c elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"4fbb33c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h2>\t\t\t\t</div>"
+     },
+     {
+      "_key": "53b077395eb1",
+      "elId": "8059ba6",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/hero-element-2.png",
+       "srcset": "/wp-content/uploads/2026/06/hero-element-2.png 626w, /wp-content/uploads/2026/06/hero-element-2-300x240.png 300w",
+       "sizes": "(max-width: 626px) 100vw, 626px",
+       "width": "626",
+       "height": "501",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-174\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-8059ba6 elementor-absolute elementor-widget elementor-widget-image\" data-id=\"8059ba6\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_position&quot;:&quot;absolute&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "4b1596cd5c21",
+      "elId": "06632d0",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/hero-element.png",
+       "srcset": "/wp-content/uploads/2026/06/hero-element.png 626w, /wp-content/uploads/2026/06/hero-element-300x241.png 300w",
+       "sizes": "(max-width: 626px) 100vw, 626px",
+       "width": "626",
+       "height": "502",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-175\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-06632d0 elementor-absolute elementor-widget elementor-widget-image\" data-id=\"06632d0\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_position&quot;:&quot;absolute&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-a83bb53 e-con-full e-flex e-con e-parent\" data-id=\"a83bb53\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+   },
+   {
+    "_key": "4a10578b8395",
+    "elId": "36089f1",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "0a623ddf3ccd",
+      "elId": "8568632",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "125e004e6205",
+        "elId": "caa060b",
+        "_type": "elHtmlCode",
+        "widget": "html",
+        "html": "\n\t\t\t\t\t<div class=\"map-dark\">\n   <iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3105.6038223198993!2d-77.09737712378524!3d38.88730514729915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7b7b880a9a1ad%3A0xfb991600aa3a38dd!2sCielo%20Supper%20Club!5e0!3m2!1sen!2s!4v1781801753534!5m2!1sen!2s\" width=\"600\" height=\"700\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>\n</div>\t\t\t\t",
+        "tpl": "<div class=\"elementor-element elementor-element-caa060b elementor-widget elementor-widget-html\" data-id=\"caa060b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"html.default\">[[@html:html]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-8568632 e-con-full e-flex e-con e-child\" data-id=\"8568632\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "8572d40c36df",
+      "elId": "b7c9af1",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "e448033b96ef",
+        "elId": "c6002ef",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "Get in touch with us now!",
+        "tpl": "<div class=\"elementor-element elementor-element-c6002ef elementor-widget elementor-widget-heading\" data-id=\"c6002ef\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<div class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</div>\t\t\t\t</div>"
+       },
+       {
+        "_key": "fca084e41220",
+        "elId": "b33e47f",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "write full details about your question",
+        "tpl": "<div class=\"elementor-element elementor-element-b33e47f elementor-widget elementor-widget-heading\" data-id=\"b33e47f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<div class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</div>\t\t\t\t</div>"
+       },
+       {
+        "_key": "aa8ba8346fd4",
+        "elId": "4c41ffc",
+        "_type": "elForm",
+        "widget": "fluent-form-widget",
+        "tpl": "<div class=\"elementor-element elementor-element-4c41ffc fluentform-widget-submit-button-full-width elementor-widget elementor-widget-fluent-form-widget\" data-id=\"4c41ffc\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"fluent-form-widget.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\n            <div class=\"fluentform-widget-wrapper\">\n\n            \n            <div class=\"fluentform ff-default fluentform_wrapper_3 ffs_default_wrap\"><form data-form_id=\"3\" id=\"fluentform_3\" class=\"frm-fluent-form fluent_form_3 ff-el-form-top ff_form_instance_3_1 ff-form-loading ffs_default\" data-form_instance=\"ff_form_instance_3_1\" method=\"POST\"><fieldset style=\"border: none!important;margin: 0!important;padding: 0!important;background-color: transparent!important;box-shadow: none!important;outline: none!important; min-inline-size: 100%;\">\n                    <legend class=\"ff_screen_reader_title\" style=\"display: block; margin: 0!important;padding: 0!important;height: 0!important;text-indent: -999999px;width: 0!important;overflow:hidden;\">Contact Form</legend><input type=\"hidden\" name=\"__fluent_form_embded_post_id\" value=\"264\"><input type=\"hidden\" id=\"_fluentform_3_fluentformnonce\" name=\"_fluentform_3_fluentformnonce\" value=\"571e3b1300\"><input type=\"hidden\" name=\"_wp_http_referer\" value=\"/contact-us/\"><div data-type=\"name-element\" data-name=\"names\" class=\" ff-field_container ff-name-field-wrapper\"><div class=\"ff-t-container\"><div class=\"ff-t-cell \"><div class=\"ff-el-group ff-el-form-hide_label\"><div class=\"ff-el-input--label ff-el-is-required asterisk-right\"><label for=\"ff_3_names_first_name_\" id=\"label_ff_3_names_first_name_\">Full Name</label></div><div class=\"ff-el-input--content\"><input type=\"text\" name=\"names[first_name]\" id=\"ff_3_names_first_name_\" class=\"ff-el-form-control\" placeholder=\"Full Name\" aria-invalid=\"false\" aria-required=\"true\"></div></div></div></div></div><div class=\"ff-el-group ff-el-form-hide_label\"><div class=\"ff-el-input--label ff-el-is-required asterisk-right\"><label for=\"ff_3_email\" id=\"label_ff_3_email\" aria-label=\"Email\">Email</label></div><div class=\"ff-el-input--content\"><input type=\"email\" name=\"email\" id=\"ff_3_email\" class=\"ff-el-form-control\" placeholder=\"Your Email\" data-name=\"email\" aria-invalid=\"false\" aria-required=\"true\"></div></div><div class=\"ff-el-group ff-el-form-hide_label\"><div class=\"ff-el-input--label ff-el-is-required asterisk-right\"><label for=\"ff_3_input_mask\" id=\"label_ff_3_input_mask\" aria-label=\"Phone Number\">Phone Number</label></div><div class=\"ff-el-input--content\"><input type=\"text\" name=\"input_mask\" data-mask=\"(000) 000-0000\" class=\"ff-el-form-control\" placeholder=\"Phone Number\" data-name=\"input_mask\" inputmode=\"tel\" id=\"ff_3_input_mask\" aria-invalid=\"false\" aria-required=\"true\"></div></div><div class=\"ff-el-group ff-el-form-hide_label\"><div class=\"ff-el-input--label ff-el-is-required asterisk-right\"><label for=\"ff_3_description\" id=\"label_ff_3_description\" aria-label=\"Message\">Message</label></div><div class=\"ff-el-input--content\"><textarea aria-required=\"true\" aria-labelledby=\"label_ff_3_description\" name=\"description\" id=\"ff_3_description\" class=\"ff-el-form-control\" placeholder=\"Message\" rows=\"4\" cols=\"2\" data-name=\"description\"></textarea></div></div><div class=\"ff-el-group  ff-custom_html\" tabindex=\"-1\" data-name=\"custom_html-3_1\"><p>By submitting, you agree to receive SMS and email communications from Cielo using the contact details provided. Standard message and data rates may apply.</p></div><div class=\"ff-el-group ff-text-left ff_submit_btn_wrapper\"><button type=\"submit\" class=\"ff-btn ff-btn-submit ff-btn-md ff_btn_style\" aria-label=\"Send Your Message\">Send Your Message</button></div></fieldset></form><div id=\"fluentform_3_errors\" class=\"ff-errors-in-stack ff_form_instance_3_1 ff-form-loading_errors ff_form_instance_3_1_errors\"></div></div>            <script type=\"text/javascript\">\n                window.fluent_form_ff_form_instance_3_1 = {\"id\":\"3\",\"ajaxUrl\":\"\\/wp-admin\\/admin-ajax.php\",\"settings\":{\"layout\":{\"labelPlacement\":\"top\",\"asteriskPlacement\":\"asterisk-right\",\"helpMessagePlacement\":\"with_label\",\"errorMessagePlacement\":\"inline\",\"cssClassName\":\"\"},\"restrictions\":{\"denyEmptySubmission\":{\"enabled\":false}}},\"form_instance\":\"ff_form_instance_3_1\",\"form_id_selector\":\"fluentform_3\",\"rules\":{\"names[first_name]\":{\"required\":{\"value\":true,\"message\":\"This field is required\",\"global_message\":\"This field is required\",\"global\":true}},\"names[middle_name]\":{\"required\":{\"value\":false,\"message\":\"This field is required\",\"global_message\":\"This field is required\",\"global\":true}},\"names[last_name]\":{\"required\":{\"value\":false,\"message\":\"This field is required\",\"global_message\":\"This field is required\",\"global\":true}},\"email\":{\"required\":{\"value\":true,\"message\":\"This field is required\",\"global_message\":\"This field is required\",\"global\":true},\"email\":{\"value\":true,\"message\":\"This field must contain a valid email\",\"global_message\":\"This field must contain a valid email\",\"global\":true}},\"input_mask\":{\"required\":{\"value\":true,\"message\":\"This field is required\",\"global_message\":\"This field is required\",\"global\":true}},\"description\":{\"required\":{\"value\":true,\"message\":\"This field is required\",\"global_message\":\"This field is required\",\"global\":true}}},\"debounce_time\":300,\"file_upload_settings\":[]};\n                            </script>\n                        </div>\n\n            \t\t\t\t</div>\n\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-b7c9af1 e-con-full e-flex e-con e-child\" data-id=\"b7c9af1\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-36089f1 e-flex e-con-boxed e-con e-parent\" data-id=\"36089f1\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "4a95a5887fed",
+    "elId": "a51e34a",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "f38484c613b0",
+      "elId": "146a28f",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "024621bbae97",
+        "elId": "b41ebb9",
+        "_type": "elHtmlCode",
+        "widget": "shortcode",
+        "html": "<!-- ============================================================\n     CIELO — PRIVATE EVENTS & LARGE BOOKINGS\n     Paste into an Elementor \"HTML\" widget on the Contact page,\n     in a new section directly below the contact form.\n\n     Updated: pure black background, inherits the site's real\n     fonts, and runs edge to edge with no side padding.\n     All styles scoped to .cielo-events so nothing leaks.\n     ============================================================ -->\n\n<div class=\"cielo-events\">\n  <div class=\"cielo-events__inner\">\n\n    <h2 class=\"cielo-events__heading\">Private Events &amp; Large Bookings</h2>\n    <span class=\"cielo-events__rule\" aria-hidden=\"true\"></span>\n\n    <p class=\"cielo-events__text\">\n      For private events or large bookings, please contact us at\n      <a class=\"cielo-events__email\" href=\"mailto:events@cieloarlington.com\">events@cieloarlington.com</a>\n    </p>\n\n    <!-- Optional button. Delete this <a> if the page feels crowded. -->\n    <a class=\"cielo-events__btn\" href=\"mailto:events@cieloarlington.com\">Email Us</a>\n\n  </div>\n</div>\n\n<style>\n.cielo-events{\n  --cielo-cream: #DFC7A5;\n  --cielo-muted: #B0A08C;\n  --cielo-wine:  #5C0E1E;\n\n  /* Pure black, full width, no left/right padding */\n  background: #000000;\n  padding: 90px 0;\n  margin: 0;\n  width: 100%;\n  text-align: center;\n}\n\n/* Breaks the block out of any container that is still boxing it in.\n   Delete these 5 lines if the section is already Full Width. */\n.cielo-events{\n  width: 100vw;\n  position: relative;\n  left: 50%;\n  transform: translateX(-50%);\n  max-width: 100vw;\n}\n\n.cielo-events__inner{\n  max-width: 760px;\n  margin: 0 auto;\n}\n\n/* ---- FONTS ----\n   Pulls the real fonts straight from Elementor > Site Settings >\n   Global Fonts, so this always matches the rest of the site.\n   Primary = your heading font, Text = your body font. */\n.cielo-events__heading{\n  font-family: var(--e-global-typography-primary-font-family), Georgia, serif;\n  font-weight: var(--e-global-typography-primary-font-weight, 400);\n  color: var(--cielo-cream);\n  font-size: clamp(26px, 3.4vw, 40px);\n  letter-spacing: .02em;\n  line-height: 1.25;\n  margin: 0;\n  text-transform: uppercase;\n}\n\n.cielo-events__text,\n.cielo-events__btn{\n  font-family: var(--e-global-typography-text-font-family), Helvetica, Arial, sans-serif;\n}\n\n/* ---- Hairline under the heading ---- */\n.cielo-events__rule{\n  display: block;\n  width: 90px;\n  height: 1px;\n  margin: 22px auto 0;\n  background: rgba(223,199,165,.45);\n}\n\n/* ---- Body copy ---- */\n.cielo-events__text{\n  color: var(--cielo-muted);\n  font-size: clamp(16px, 1.25vw, 18px);\n  line-height: 1.65;\n  margin: 26px 0 0;\n}\n\n/* ---- Email link ---- */\n.cielo-events__email{\n  color: var(--cielo-cream);\n  text-decoration: none;\n  border-bottom: 1px solid rgba(223,199,165,.55);\n  padding-bottom: 2px;\n  white-space: nowrap;\n  transition: color .25s ease, border-color .25s ease;\n}\n.cielo-events__email:hover,\n.cielo-events__email:focus{\n  color: #fff;\n  border-color: #fff;\n}\n\n/* ---- Optional outlined button ---- */\n.cielo-events__btn{\n  display: inline-block;\n  margin-top: 34px;\n  padding: 15px 44px;\n  border: 1px solid var(--cielo-cream);\n  border-radius: 999px;\n  color: var(--cielo-cream);\n  font-size: 14px;\n  font-weight: 600;\n  letter-spacing: .14em;\n  text-transform: uppercase;\n  text-decoration: none;\n  transition: background .25s ease, color .25s ease, border-color .25s ease;\n}\n.cielo-events__btn:hover,\n.cielo-events__btn:focus{\n  background: var(--cielo-wine);\n  border-color: var(--cielo-wine);\n  color: var(--cielo-cream);\n}\n\n/* ---- Mobile ----\n   Background still spans edge to edge; the small gutter is on the\n   inner text only, so words never touch the screen edge. */\n@media (max-width: 767px){\n  .cielo-events{ padding: 60px 0; }\n  .cielo-events__inner{ padding: 0 20px; }\n  .cielo-events__text{ font-size: 16px; }\n  .cielo-events__email{ white-space: normal; word-break: break-word; }\n  .cielo-events__btn{ padding: 14px 36px; }\n}\n</style>",
+        "tpl": "<div class=\"elementor-element elementor-element-b41ebb9 elementor-widget elementor-widget-shortcode\" data-id=\"b41ebb9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"shortcode.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-shortcode\">[[@html:html]]</div>\n\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-146a28f e-con-full e-flex e-con e-child\" data-id=\"146a28f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "25129b48a001",
+      "elId": "18e4ad8",
+      "_type": "elHeading",
+      "widget": "heading",
+      "titleHtml": "See Why <br><span>Arlington </span>Loves Cielo",
+      "tpl": "<div class=\"elementor-element elementor-element-18e4ad8 elementor-widget__width-initial elementor-widget elementor-widget-heading\" data-id=\"18e4ad8\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h2>\t\t\t\t</div>"
+     },
+     {
+      "_key": "a7f5b23c47c8",
+      "elId": "029347f",
+      "_type": "elHtmlCode",
+      "widget": "html",
+      "html": "\n\t\t\t\t\t<!-- Elfsight Google Reviews | Ceilo -->\n<script src=\"https://elfsightcdn.com/platform.js\" async=\"\"></script>\n<div class=\"elfsight-app-d0d1b5b4-0ed1-4fa9-8fd8-d7022cf92510\" data-elfsight-app-lazy=\"\"></div>\t\t\t\t",
+      "tpl": "<div class=\"elementor-element elementor-element-029347f elementor-widget elementor-widget-html\" data-id=\"029347f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"html.default\">[[@html:html]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-a51e34a e-flex e-con-boxed e-con e-parent\" data-id=\"a51e34a\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "26846b227255",
+    "elId": "24f854f",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "de8fadb96e91",
+      "elId": "5331d3b",
+      "_type": "elHeading",
+      "widget": "heading",
+      "titleHtml": "Heavenly <span>Feast. Sinful</span> Luxury.",
+      "tpl": "<div class=\"elementor-element elementor-element-5331d3b elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"5331d3b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h2>\t\t\t\t</div>"
+     },
+     {
+      "_key": "b6243b4f0477",
+      "elId": "3917adc",
+      "_type": "elText",
+      "widget": "text-editor",
+      "body": [
+       {
+        "_type": "block",
+        "_key": "3b4f89022067",
+        "style": "bare",
+        "markDefs": [],
+        "children": [
+         {
+          "_type": "span",
+          "_key": "331c30517807",
+          "text": "A curated experience for the sophisticated and the bold. Join us for brunch, dinner, cocktails, and DJs.",
+          "marks": []
+         }
+        ]
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-3917adc elementor-widget__width-initial elementor-widget elementor-widget-text-editor\" data-id=\"3917adc\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+     },
+     {
+      "_key": "bfbb02c0dd59",
+      "elId": "cc3fb77",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "dd73f5fef74b",
+        "elId": "390910c",
+        "_type": "elContainer",
+        "children": [
+         {
+          "_key": "4b953e76ac81",
+          "elId": "55d669d",
+          "_type": "elImage",
+          "widget": "image",
+          "image": {
+           "_type": "wpImage",
+           "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+           "width": "22",
+           "height": "41",
+           "alt": "",
+           "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-239\""
+          },
+          "tpl": "<div class=\"elementor-element elementor-element-55d669d elementor-widget elementor-widget-image\" data-id=\"55d669d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+         },
+         {
+          "_key": "269bc5ca3798",
+          "elId": "befe8b4",
+          "_type": "elImage",
+          "widget": "image",
+          "image": {
+           "_type": "wpImage",
+           "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+           "width": "22",
+           "height": "41",
+           "alt": "",
+           "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-239\""
+          },
+          "tpl": "<div class=\"elementor-element elementor-element-befe8b4 e-transform elementor-widget elementor-widget-image\" data-id=\"befe8b4\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_transform_flipX_effect&quot;:&quot;transform&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-390910c e-con e-atomic-element e-flexbox-base e-390910c-3a44516 \" data-id=\"390910c\" data-element_type=\"e-flexbox\" data-e-type=\"e-flexbox\" data-interaction-id=\"390910c\">\n    \t\t[[@nodes:children]]</div>"
+       },
+       {
+        "_key": "033f9a4e5bde",
+        "elId": "0e6387c",
+        "_type": "elButton",
+        "widget": "button",
+        "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
+        "text": "Reservations",
+        "tpl": "<div class=\"elementor-element elementor-element-0e6387c elementor-align-justify elementor-widget elementor-widget-button\" data-id=\"0e6387c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"[[@attr:link]]\" target=\"_blank\" rel=\"nofollow\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">[[@text:text]]</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "c8f059aa93af",
+        "elId": "5317680",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/element-891723.svg",
+         "width": "43",
+         "height": "60",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-241\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-5317680 elementor-widget elementor-widget-image\" data-id=\"5317680\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-cc3fb77 e-con-full e-flex e-con e-child\" data-id=\"cc3fb77\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-24f854f e-flex e-con-boxed e-con e-parent\" data-id=\"24f854f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "87a915ca60b5",
+    "elId": "0a8b507",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "584e76a2c482",
+      "elId": "d5f41ab",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "9f55cd59597e",
+        "elId": "60ced95",
+        "_type": "elImage",
+        "widget": "image",
+        "link": "/wp-content/uploads/2026/06/gal-1.png",
+        "lightboxId": 524,
+        "lightboxTitle": "gal-1",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/gal-1.png",
+         "srcset": "/wp-content/uploads/2026/06/gal-1.png 586w, /wp-content/uploads/2026/06/gal-1-300x195.png 300w",
+         "sizes": "(max-width: 586px) 100vw, 586px",
+         "width": "586",
+         "height": "381",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-524\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-60ced95 elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"60ced95\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "a42db4f406bd",
+        "elId": "5dcd6ff",
+        "_type": "elImage",
+        "widget": "image",
+        "link": "/wp-content/uploads/2026/06/gal-2.png",
+        "lightboxId": 523,
+        "lightboxTitle": "gal-2",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/gal-2.png",
+         "srcset": "/wp-content/uploads/2026/06/gal-2.png 463w, /wp-content/uploads/2026/06/gal-2-300x195.png 300w",
+         "sizes": "(max-width: 463px) 100vw, 463px",
+         "width": "463",
+         "height": "301",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-523\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-5dcd6ff elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"5dcd6ff\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "8e2bc80feb16",
+        "elId": "cddb61d",
+        "_type": "elImage",
+        "widget": "image",
+        "link": "/wp-content/uploads/2026/06/gal-3.png",
+        "lightboxId": 522,
+        "lightboxTitle": "gal-3",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/gal-3.png",
+         "srcset": "/wp-content/uploads/2026/06/gal-3.png 368w, /wp-content/uploads/2026/06/gal-3-300x195.png 300w",
+         "sizes": "(max-width: 368px) 100vw, 368px",
+         "width": "368",
+         "height": "239",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-522\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-cddb61d elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"cddb61d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d5f41ab e-con-full e-flex e-con e-child\" data-id=\"d5f41ab\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "b1c968a7a82a",
+      "elId": "571a59e",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "0bd78141c4e6",
+        "elId": "edfb8ac",
+        "_type": "elImage",
+        "widget": "image",
+        "link": "/wp-content/uploads/2026/06/gal-4.png",
+        "lightboxId": 521,
+        "lightboxTitle": "gal-4",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/gal-4.png",
+         "srcset": "/wp-content/uploads/2026/06/gal-4.png 368w, /wp-content/uploads/2026/06/gal-4-300x195.png 300w",
+         "sizes": "(max-width: 368px) 100vw, 368px",
+         "width": "368",
+         "height": "239",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-521\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-edfb8ac elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"edfb8ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "bb3ee0549a19",
+        "elId": "fb2e92f",
+        "_type": "elImage",
+        "widget": "image",
+        "link": "/wp-content/uploads/2026/06/gal-51.png",
+        "lightboxId": 528,
+        "lightboxTitle": "gal-51",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/gal-51.png",
+         "srcset": "/wp-content/uploads/2026/06/gal-51.png 463w, /wp-content/uploads/2026/06/gal-51-300x195.png 300w",
+         "sizes": "(max-width: 463px) 100vw, 463px",
+         "width": "463",
+         "height": "301",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-528\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-fb2e92f elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"fb2e92f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "c075b89ba619",
+        "elId": "10caba0",
+        "_type": "elImage",
+        "widget": "image",
+        "link": "/wp-content/uploads/2026/06/gal-6.png",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/gal-6.png",
+         "srcset": "/wp-content/uploads/2026/06/gal-6.png 586w, /wp-content/uploads/2026/06/gal-6-300x195.png 300w",
+         "sizes": "(max-width: 586px) 100vw, 586px",
+         "width": "586",
+         "height": "381",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-519\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-10caba0 elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"10caba0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"no\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-571a59e e-con-full e-flex e-con e-child\" data-id=\"571a59e\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-0a8b507 e-flex e-con-boxed e-con e-parent\" data-id=\"0a8b507\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   }
+  ],
+  "frameTpl": "<div data-elementor-type=\"wp-page\" data-elementor-id=\"264\" class=\"elementor elementor-264\" data-elementor-post-type=\"page\">\n\t\t\t\t[[@nodes:content]]</div>",
+  "shell": "fc762fbf92",
+  "_id": "page-264",
+  "_type": "page",
+  "title": "Contact Us",
+  "path": "/contact-us/",
+  "wpId": 264,
+  "ancestorPaths": [],
+  "wpTemplate": "elementor_header_footer",
+  "published": "2026-06-11T16:45:14Z",
+  "modified": "2026-11-09T21:14:42Z",
+  "excerptHtml": "Contact Us Get in touch with us now! write full details about your question Contact Form Full NameEmailPhone NumberMessage By submitting, you agree to receive SMS and email communications from Cielo using the contact details provided. Standard message and data rates may apply. Send Your Message Private Events &amp; Large Bookings For private events or [&hellip;]"
+ },
+ {
+  "seo": {
+   "title": "Event Request – Cielo",
+   "robots": "noindex, nofollow",
+   "canonical": "https://cieloarlington.com/events/"
+  },
+  "bodyClass": "wp-singular page-template-default page page-id-823 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6 elementor-page elementor-page-823",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "content": [
+   {
+    "_key": "a2c249f81b84",
+    "elId": "eb97633",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "df4284bcae77",
+      "elId": "af205f4",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "f457a0a53eea",
+        "elId": "0d0cc70",
+        "_type": "elText",
+        "widget": "text-editor",
+        "body": [
+         {
+          "_type": "block",
+          "_key": "387b348a6233",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "0eb79c1d249d",
+            "text": "At Cielo Supper Club, private events are more than gatherings—they are immersive experiences where elevated Latin-inspired cuisine, vibrant energy, and exceptional hospitality come together. Whether you’re hosting an intimate dinner, a milestone celebration, a stylish social affair, or a corporate event, our versatile spaces provide the perfect backdrop for unforgettable moments. From chef-curated menus inspired by the flavors of Latin America to handcrafted cocktails, live entertainment, and attentive, personalized service, every detail is thoughtfully designed to create an experience that is both sophisticated and unforgettable.",
+            "marks": []
+           }
+          ]
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-0d0cc70 elementor-widget elementor-widget-text-editor\" data-id=\"0d0cc70\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-af205f4 e-con-full e-flex e-con e-child\" data-id=\"af205f4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "99489adbe9ed",
+      "elId": "9f62218",
+      "_type": "elHtmlCode",
+      "widget": "shortcode",
+      "html": "\n\n\n<iframe src=\"https://cielosupperclub.tripleseat.com/dynamic_party_request/3986\" style=\"width:100%; height: 2200px; border:0;\"></iframe>\n\n",
+      "tpl": "<div class=\"elementor-element elementor-element-9f62218 elementor-widget elementor-widget-shortcode\" data-id=\"9f62218\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"shortcode.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-shortcode\">[[@html:html]]</div>\n\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-eb97633 e-flex e-con-boxed e-con e-parent\" data-id=\"eb97633\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "1249201a24c1",
+    "elId": "12b0358",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "4148f881f81e",
+      "elId": "710ec6b",
+      "_type": "elEmbed",
+      "widget": "template",
+      "children": [
+       {
+        "_key": "6ccd08d9a721",
+        "elId": "58d29601",
+        "_type": "elContainer",
+        "children": [
+         {
+          "_key": "4f4defdaec4f",
+          "elId": "48ddb534",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "701420b37f60",
+            "elId": "6924a988",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_7430copy-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_7430copy-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7430copy-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7430copy-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7430copy-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7430copy-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7430copy.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-604\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-6924a988 elementor-widget elementor-widget-image\" data-id=\"6924a988\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "813a35f6e7d0",
+            "elId": "2c15b6ee",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8761-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8761-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8761-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8761-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8761-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8761-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8761.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-688\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-2c15b6ee elementor-widget elementor-widget-image\" data-id=\"2c15b6ee\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-48ddb534 e-con-full e-flex e-con e-child\" data-id=\"48ddb534\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "aab763d3b415",
+          "elId": "2f90389f",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "73ad147d6787",
+            "elId": "4ab95f29",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_7411-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_7411-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7411-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7411-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7411-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7411-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7411.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-603\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-4ab95f29 elementor-widget elementor-widget-image\" data-id=\"4ab95f29\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "0f0c063dba39",
+            "elId": "2c23aa5f",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8410-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8410-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8410-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8410-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8410-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8410-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8410.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-667\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-2c23aa5f elementor-widget elementor-widget-image\" data-id=\"2c23aa5f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-2f90389f e-con-full e-flex e-con e-child\" data-id=\"2f90389f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "1183e4a2263a",
+          "elId": "572b5553",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "77e7061fd8ff",
+            "elId": "6d56f0c0",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8647-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8647-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8647-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8647-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8647-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8647-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8647.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-682\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-6d56f0c0 elementor-widget elementor-widget-image\" data-id=\"6d56f0c0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "d9a048e76305",
+            "elId": "38d97b2a",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8363-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8363-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8363-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8363-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8363-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8363-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8363.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-661\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-38d97b2a elementor-widget elementor-widget-image\" data-id=\"38d97b2a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-572b5553 e-con-full e-flex e-con e-child\" data-id=\"572b5553\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "c7c2b1390ae6",
+          "elId": "7f9a5b07",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "380354fb58b9",
+            "elId": "65072dab",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8591-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8591-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8591-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8591-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8591-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8591-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8591.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-675\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-65072dab elementor-widget elementor-widget-image\" data-id=\"65072dab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "8c96e03b6ace",
+            "elId": "390403b",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_7993-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_7993-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7993-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7993-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7993-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7993-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7993.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-636\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-390403b elementor-widget elementor-widget-image\" data-id=\"390403b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-7f9a5b07 e-con-full e-flex e-con e-child\" data-id=\"7f9a5b07\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "d50d5742bcec",
+          "elId": "1ab373a4",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "ea2c449a0aba",
+            "elId": "7c27900",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8779-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8779-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8779-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8779-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8779-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8779-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8779.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-692\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-7c27900 elementor-widget elementor-widget-image\" data-id=\"7c27900\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "4482cf9d88e8",
+            "elId": "64f4013",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8577-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8577-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8577-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8577-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8577-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8577-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8577.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-676\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-64f4013 elementor-widget elementor-widget-image\" data-id=\"64f4013\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-1ab373a4 e-con-full e-flex e-con e-child\" data-id=\"1ab373a4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "e1a7081188ce",
+          "elId": "323110a2",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "ff79c450f612",
+            "elId": "53e8520c",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8419-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8419-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8419-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8419-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8419-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8419-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8419.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-668\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-53e8520c elementor-widget elementor-widget-image\" data-id=\"53e8520c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "69e4487d6cb1",
+            "elId": "67609e6b",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8261-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8261-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8261-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8261-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8261-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8261-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8261.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-657\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-67609e6b elementor-widget elementor-widget-image\" data-id=\"67609e6b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-323110a2 e-con-full e-flex e-con e-child\" data-id=\"323110a2\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "b0d23b2ab6e7",
+          "elId": "56359f4b",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "02e2eec29c84",
+            "elId": "3f9bab10",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_7546-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_7546-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7546-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7546-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7546-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7546-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7546.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-615\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-3f9bab10 elementor-widget elementor-widget-image\" data-id=\"3f9bab10\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "50ceac6ff116",
+            "elId": "10be7a09",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_7701-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_7701-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7701-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7701-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7701-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7701-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7701.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-622\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-10be7a09 elementor-widget elementor-widget-image\" data-id=\"10be7a09\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-56359f4b e-con-full e-flex e-con e-child\" data-id=\"56359f4b\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "5615bb7417ca",
+          "elId": "c2d8fac",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "a8364207d4ab",
+            "elId": "7ad944a2",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8626-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8626-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8626-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8626-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8626-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8626-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8626.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-680\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-7ad944a2 elementor-widget elementor-widget-image\" data-id=\"7ad944a2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "54763a836c47",
+            "elId": "6821417b",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/CMB_8552-683x1024.webp",
+             "srcset": "/wp-content/uploads/2026/06/CMB_8552-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8552-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8552-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8552-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8552-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8552.webp 1707w",
+             "sizes": "(max-width: 683px) 100vw, 683px",
+             "width": "683",
+             "height": "1024",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-673\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-6821417b elementor-widget elementor-widget-image\" data-id=\"6821417b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-c2d8fac e-con-full e-flex e-con e-child\" data-id=\"c2d8fac\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-58d29601 e-grid e-con-boxed e-con e-parent\" data-id=\"58d29601\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-710ec6b elementor-widget elementor-widget-template\" data-id=\"710ec6b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"template.default\">\n\t\t\t\t<div class=\"elementor-widget-container\">\n\t\t\t\t\t\t\t<div class=\"elementor-template\">\n\t\t\t\t\t<div data-elementor-type=\"container\" data-elementor-id=\"855\" class=\"elementor elementor-855\" data-elementor-post-type=\"elementor_library\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-12b0358 e-flex e-con-boxed e-con e-parent\" data-id=\"12b0358\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   }
+  ],
+  "headingHtml": "Event Request",
+  "frameTpl": "<main id=\"content\" class=\"site-main post-823 page type-page status-publish hentry\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">[[@html:headingHtml]]</h1>\t\t</div>\n\t\n\t<div class=\"page-content\">\n\t\t\t\t<div data-elementor-type=\"wp-page\" data-elementor-id=\"823\" class=\"elementor elementor-823\" data-elementor-post-type=\"page\">\n\t\t\t\t[[@nodes:content]]</div>\n\t\t\n\t\t\n\t\t\t</div>\n\n\t\n</main>",
+  "shell": "8f13cb2bf7",
+  "_id": "page-823",
+  "_type": "page",
+  "title": "Event Request",
+  "path": "/events/",
+  "wpId": 823,
+  "ancestorPaths": [],
+  "wpTemplate": "default",
+  "published": "2026-08-05T19:22:58Z",
+  "modified": "2026-08-26T18:21:13Z",
+  "excerptHtml": "At Cielo Supper Club, private events are more than gatherings—they are immersive experiences where elevated Latin-inspired cuisine, vibrant energy, and exceptional hospitality come together. Whether you&#8217;re hosting an intimate dinner, a milestone celebration, a stylish social affair, or a corporate event, our versatile spaces provide the perfect backdrop for unforgettable moments. From chef-curated menus inspired [&hellip;]"
+ },
+ {
+  "seo": {
+   "title": "Gallery – Cielo",
+   "robots": "noindex, nofollow",
+   "canonical": "https://cieloarlington.com/gallery/"
+  },
+  "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-249 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-249",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "content": [
+   {
+    "_key": "a787c198ef97",
+    "elId": "30aa313",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "9cfe3e11a9fe",
+      "elId": "4527604",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/hero-divider.svg",
+       "width": "12",
+       "height": "71",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-52\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-4527604 elementor-widget elementor-widget-image\" data-id=\"4527604\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "e05fb9314026",
+      "elId": "01bea41",
+      "_type": "elHeading",
+      "widget": "heading",
+      "titleHtml": "The  <span>Essence </span> of Our  <span>Kitchen </span>",
+      "tpl": "<div class=\"elementor-element elementor-element-01bea41 elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"01bea41\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h2>\t\t\t\t</div>"
+     },
+     {
+      "_key": "063d371a1304",
+      "elId": "f81439f",
+      "_type": "elText",
+      "widget": "text-editor",
+      "body": [
+       {
+        "_type": "block",
+        "_key": "6709f93cd14c",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+         {
+          "_type": "span",
+          "_key": "0e42059d76b7",
+          "text": "Explore our vibrant gallery showcasing the essence of our restaurant. From mouthwatering dishes to the inviting ambiance, each image tells a story of flavor and warmth. Join us in celebrating culinary artistry!",
+          "marks": []
+         }
+        ]
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-f81439f elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-text-editor\" data-id=\"f81439f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+     },
+     {
+      "_key": "b9324c6bbf14",
+      "elId": "ec60699",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/hero-element-2.png",
+       "srcset": "/wp-content/uploads/2026/06/hero-element-2.png 626w, /wp-content/uploads/2026/06/hero-element-2-300x240.png 300w",
+       "sizes": "(max-width: 626px) 100vw, 626px",
+       "width": "626",
+       "height": "501",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-174\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-ec60699 elementor-absolute elementor-widget elementor-widget-image\" data-id=\"ec60699\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_position&quot;:&quot;absolute&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "763a4e2faa98",
+      "elId": "200e9fd",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/hero-element.png",
+       "srcset": "/wp-content/uploads/2026/06/hero-element.png 626w, /wp-content/uploads/2026/06/hero-element-300x241.png 300w",
+       "sizes": "(max-width: 626px) 100vw, 626px",
+       "width": "626",
+       "height": "502",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-175\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-200e9fd elementor-absolute elementor-widget elementor-widget-image\" data-id=\"200e9fd\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_position&quot;:&quot;absolute&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-30aa313 e-con-full e-flex e-con e-parent\" data-id=\"30aa313\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+   },
+   {
+    "_key": "1f87835218f6",
+    "elId": "eeb68c9",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "6223a418b574",
+      "elId": "fd2f6c9",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "0c6b06899524",
+        "elId": "183cc1f",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7430copy-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7430copy-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7430copy-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7430copy-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7430copy-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7430copy-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7430copy.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-604\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-183cc1f elementor-widget elementor-widget-image\" data-id=\"183cc1f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "29063cb25851",
+        "elId": "6fa8d6f",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8761-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8761-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8761-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8761-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8761-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8761-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8761.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-688\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-6fa8d6f elementor-widget elementor-widget-image\" data-id=\"6fa8d6f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-fd2f6c9 e-con-full e-flex e-con e-child\" data-id=\"fd2f6c9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "10310bf840aa",
+      "elId": "2d81465",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "4a17d9e86aee",
+        "elId": "3d1192f",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7411-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7411-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7411-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7411-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7411-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7411-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7411.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-603\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-3d1192f elementor-widget elementor-widget-image\" data-id=\"3d1192f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "5195e036dec0",
+        "elId": "3fc27c9",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8410-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8410-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8410-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8410-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8410-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8410-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8410.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-667\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-3fc27c9 elementor-widget elementor-widget-image\" data-id=\"3fc27c9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-2d81465 e-con-full e-flex e-con e-child\" data-id=\"2d81465\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "24fe014a454e",
+      "elId": "b7813f9",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "7916a7636653",
+        "elId": "8089c21",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8647-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8647-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8647-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8647-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8647-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8647-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8647.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-682\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-8089c21 elementor-widget elementor-widget-image\" data-id=\"8089c21\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "1ac62df36193",
+        "elId": "7bbb129",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8363-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8363-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8363-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8363-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8363-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8363-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8363.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-661\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-7bbb129 elementor-widget elementor-widget-image\" data-id=\"7bbb129\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-b7813f9 e-con-full e-flex e-con e-child\" data-id=\"b7813f9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "c5145f3596fe",
+      "elId": "d53aa83",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "b9ab1bde6c7b",
+        "elId": "ece9232",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8591-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8591-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8591-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8591-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8591-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8591-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8591.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-675\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-ece9232 elementor-widget elementor-widget-image\" data-id=\"ece9232\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "a4c18a047fe8",
+        "elId": "f19c2e1",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7993-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7993-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7993-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7993-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7993-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7993-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7993.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-636\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-f19c2e1 elementor-widget elementor-widget-image\" data-id=\"f19c2e1\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d53aa83 e-con-full e-flex e-con e-child\" data-id=\"d53aa83\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "d5fda830c2d1",
+      "elId": "ceed901",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "7d4531b9eba2",
+        "elId": "59ad2b2",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8779-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8779-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8779-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8779-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8779-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8779-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8779.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-692\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-59ad2b2 elementor-widget elementor-widget-image\" data-id=\"59ad2b2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "d1bf3850a857",
+        "elId": "6c043fb",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8577-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8577-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8577-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8577-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8577-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8577-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8577.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-676\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-6c043fb elementor-widget elementor-widget-image\" data-id=\"6c043fb\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-ceed901 e-con-full e-flex e-con e-child\" data-id=\"ceed901\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "8647f5858dfe",
+      "elId": "ed3280f",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "d4da4815d865",
+        "elId": "53e8837",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8419-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8419-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8419-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8419-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8419-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8419-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8419.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-668\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-53e8837 elementor-widget elementor-widget-image\" data-id=\"53e8837\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "580f2b7d8a37",
+        "elId": "a547937",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8261-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8261-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8261-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8261-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8261-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8261-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8261.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-657\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-a547937 elementor-widget elementor-widget-image\" data-id=\"a547937\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-ed3280f e-con-full e-flex e-con e-child\" data-id=\"ed3280f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "0edb5de2a8f5",
+      "elId": "b50185d",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "25a6a166b337",
+        "elId": "631e974",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7546-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7546-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7546-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7546-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7546-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7546-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7546.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-615\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-631e974 elementor-widget elementor-widget-image\" data-id=\"631e974\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "cb361ce9a6ac",
+        "elId": "4422674",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_7701-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_7701-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_7701-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_7701-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_7701-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_7701-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_7701.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-622\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-4422674 elementor-widget elementor-widget-image\" data-id=\"4422674\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-b50185d e-con-full e-flex e-con e-child\" data-id=\"b50185d\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "a7fdcd5fb347",
+      "elId": "22271a7",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "45ab8bcd8b28",
+        "elId": "21507b3",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8626-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8626-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8626-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8626-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8626-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8626-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8626.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-680\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-21507b3 elementor-widget elementor-widget-image\" data-id=\"21507b3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "538964b9f82b",
+        "elId": "6381d9b",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/CMB_8552-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/06/CMB_8552-683x1024.webp 683w, /wp-content/uploads/2026/06/CMB_8552-200x300.webp 200w, /wp-content/uploads/2026/06/CMB_8552-768x1152.webp 768w, /wp-content/uploads/2026/06/CMB_8552-1024x1536.webp 1024w, /wp-content/uploads/2026/06/CMB_8552-1366x2048.webp 1366w, /wp-content/uploads/2026/06/CMB_8552.webp 1707w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-673\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-6381d9b elementor-widget elementor-widget-image\" data-id=\"6381d9b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-22271a7 e-con-full e-flex e-con e-child\" data-id=\"22271a7\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-eeb68c9 e-grid e-con-boxed e-con e-parent\" data-id=\"eeb68c9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
+   },
+   {
+    "_key": "8ccd3e646c8e",
+    "elId": "cde63a4",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "61b8fc3a880b",
+      "elId": "2b1abcd",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "46777918ef3b",
+        "elId": "6e2e4e7",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+         "width": "22",
+         "height": "41",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-239\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-6e2e4e7 elementor-widget elementor-widget-image\" data-id=\"6e2e4e7\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "477b48ca1038",
+        "elId": "87251c7",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/element-8127631.svg",
+         "width": "22",
+         "height": "41",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-239\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-87251c7 e-transform elementor-widget elementor-widget-image\" data-id=\"87251c7\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_transform_flipX_effect&quot;:&quot;transform&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-2b1abcd e-con e-atomic-element e-flexbox-base e-2b1abcd-3d39c9d \" data-id=\"2b1abcd\" data-element_type=\"e-flexbox\" data-e-type=\"e-flexbox\" data-interaction-id=\"2b1abcd\">\n    \t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "17c779867340",
+      "elId": "c2499ec",
+      "_type": "elButton",
+      "widget": "button",
+      "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
+      "text": "Reservations",
+      "tpl": "<div class=\"elementor-element elementor-element-c2499ec elementor-align-justify elementor-widget elementor-widget-button\" data-id=\"c2499ec\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"[[@attr:link]]\" target=\"_blank\" rel=\"nofollow\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">[[@text:text]]</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</div>"
+     },
+     {
+      "_key": "5474204ef016",
+      "elId": "0df2214",
+      "_type": "elImage",
+      "widget": "image",
+      "image": {
+       "_type": "wpImage",
+       "src": "/wp-content/uploads/2026/06/element-891723.svg",
+       "width": "43",
+       "height": "60",
+       "alt": "",
+       "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-241\""
+      },
+      "tpl": "<div class=\"elementor-element elementor-element-0df2214 elementor-widget elementor-widget-image\" data-id=\"0df2214\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-cde63a4 e-flex e-con-boxed e-con e-parent\" data-id=\"cde63a4\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t<div class=\"elementor-element elementor-element-7c348ab e-con-full e-flex e-con e-child\" data-id=\"7c348ab\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div></div>\n\t\t\t\t</div>",
+    "mergedIds": [
+     "7c348ab"
+    ]
+   }
+  ],
+  "frameTpl": "<div data-elementor-type=\"wp-page\" data-elementor-id=\"249\" class=\"elementor elementor-249\" data-elementor-post-type=\"page\">\n\t\t\t\t[[@nodes:content]]</div>",
+  "shell": "3e90db8135",
+  "_id": "page-249",
+  "_type": "page",
+  "title": "Gallery",
+  "path": "/gallery/",
+  "wpId": 249,
+  "ancestorPaths": [],
+  "wpTemplate": "elementor_header_footer",
+  "published": "2026-06-11T16:36:06Z",
+  "modified": "2026-11-09T21:14:59Z",
+  "excerptHtml": "The Essence of Our Kitchen Explore our vibrant gallery showcasing the essence of our restaurant. From mouthwatering dishes to the inviting ambiance, each image tells a story of flavor and warmth. Join us in celebrating culinary artistry! Reservations"
+ },
+ {
+  "seo": {
+   "title": "Cielo",
+   "robots": "noindex, nofollow",
+   "canonical": "https://cieloarlington.com/"
+  },
+  "bodyClass": "home wp-singular page-template page-template-elementor_header_footer page page-id-371 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-371",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-27"
+  },
+  "content": [
+   {
+    "_key": "7879883cf413",
+    "elId": "07889e5",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "933a51097c9a",
+      "elId": "bf644d7",
+      "_type": "elHeading",
+      "widget": "heading",
+      "title": "Divine Dining. Wicked Indulgence.",
+      "tpl": "<div class=\"elementor-element elementor-element-bf644d7 elementor-widget elementor-widget-heading\" data-id=\"bf644d7\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h1 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h1>\t\t\t\t</div>"
+     },
+     {
+      "_key": "19b91421af75",
+      "elId": "ab9acc3",
+      "_type": "elText",
+      "widget": "text-editor",
+      "body": [
+       {
+        "_type": "block",
+        "_key": "9419e5114a95",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+         {
+          "_type": "span",
+          "_key": "b2b4895e0c12",
+          "text": "A curated experience for the sophisticated and the bold.",
+          "marks": []
+         },
+         {
+          "_type": "span",
+          "_key": "839450c9546f",
+          "text": "\n",
+          "marks": []
+         },
+         {
+          "_type": "span",
+          "_key": "f89a4c04786a",
+          "text": "Join us for brunch, dinner, cocktails, and DJs.",
+          "marks": []
+         }
+        ]
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-ab9acc3 elementor-widget elementor-widget-text-editor\" data-id=\"ab9acc3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+     },
+     {
+      "_key": "1990e817c071",
+      "elId": "6885f02",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "50fdf45a19b9",
+        "elId": "7e123f8",
+        "_type": "elContainer",
+        "children": [
+         {
+          "_key": "087bc7ed962b",
+          "elId": "3d69fd9",
+          "_type": "elImage",
+          "widget": "image",
+          "image": {
+           "_type": "wpImage",
+           "src": "/wp-content/uploads/2026/06/botton-svg-top-1.svg",
+           "width": "13",
+           "height": "24",
+           "alt": "",
+           "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-83\""
+          },
+          "tpl": "<div class=\"elementor-element elementor-element-3d69fd9 elementor-widget elementor-widget-image\" data-id=\"3d69fd9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+         },
+         {
+          "_key": "0c14b3cf05ad",
+          "elId": "8bd19d5",
+          "_type": "elImage",
+          "widget": "image",
+          "image": {
+           "_type": "wpImage",
+           "src": "/wp-content/uploads/2026/06/botton-svg-top-1.svg",
+           "width": "13",
+           "height": "24",
+           "alt": "",
+           "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-83\""
+          },
+          "tpl": "<div class=\"elementor-element elementor-element-8bd19d5 e-transform elementor-widget elementor-widget-image\" data-id=\"8bd19d5\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_transform_flipX_effect&quot;:&quot;transform&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-7e123f8 e-con e-atomic-element e-flexbox-base e-7e123f8-27b65dd \" data-id=\"7e123f8\" data-element_type=\"e-flexbox\" data-e-type=\"e-flexbox\" data-interaction-id=\"7e123f8\">\n    \t\t[[@nodes:children]]</div>"
+       },
+       {
+        "_key": "da497312f947",
+        "elId": "7ce4c6e",
+        "_type": "elButton",
+        "widget": "button",
+        "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
+        "text": "Reservations",
+        "tpl": "<div class=\"elementor-element elementor-element-7ce4c6e elementor-align-justify elementor-widget elementor-widget-button\" data-id=\"7ce4c6e\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"[[@attr:link]]\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">[[@text:text]]</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "58b1e495cae5",
+        "elId": "6e16c7e",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/06/btn-svg-2.svg",
+         "width": "28",
+         "height": "35",
+         "alt": "",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-94\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-6e16c7e elementor-widget elementor-widget-image\" data-id=\"6e16c7e\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-6885f02 e-con-full e-flex e-con e-child\" data-id=\"6885f02\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-07889e5 e-con-full e-flex e-con e-parent\" data-id=\"07889e5\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t<div class=\"elementor-element elementor-element-82ed1b9 e-con-full e-flex e-con e-child\" data-id=\"82ed1b9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div></div>",
+    "mergedIds": [
+     "82ed1b9"
+    ]
+   },
+   {
+    "_key": "52fa725c907e",
+    "elId": "201decc",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "ed4862a70c1d",
+      "elId": "4564ddc",
+      "_type": "elContainer",
+      "children": [],
+      "tpl": "<div class=\"elementor-element elementor-element-4564ddc e-con-full e-flex e-con e-child\" data-id=\"4564ddc\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t</div>"
+     },
+     {
+      "_key": "0f2d7615a6c7",
+      "elId": "236fe1e",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "864ad7592307",
+        "elId": "0c7aa6a",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "Flavors Worth Sinning For",
+        "tpl": "<div class=\"elementor-element elementor-element-0c7aa6a elementor-widget elementor-widget-heading\" data-id=\"0c7aa6a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h2>\t\t\t\t</div>"
+       },
+       {
+        "_key": "147e69cb492b",
+        "elId": "39bd6ca",
+        "_type": "elText",
+        "widget": "text-editor",
+        "body": [
+         {
+          "_type": "block",
+          "_key": "4a7e7afd6525",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "d26a2a94ab57",
+            "text": "Our menu is a fusion of American and Spanish flavors. A little heavenly, a little sinful—every bite tells both stories.",
+            "marks": []
+           }
+          ]
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-39bd6ca elementor-widget elementor-widget-text-editor\" data-id=\"39bd6ca\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+       },
+       {
+        "_key": "d79af5d347de",
+        "elId": "16bc689",
+        "_type": "elContainer",
+        "children": [
+         {
+          "_key": "4d8f8cc73e11",
+          "elId": "bc23ad0",
+          "_type": "elContainer",
+          "children": [
+           {
+            "_key": "71e2596ae32c",
+            "elId": "7d25714",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/botton-svg-top-1.svg",
+             "width": "13",
+             "height": "24",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-83\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-7d25714 elementor-widget elementor-widget-image\" data-id=\"7d25714\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           },
+           {
+            "_key": "d71fd40180d8",
+            "elId": "1ee1853",
+            "_type": "elImage",
+            "widget": "image",
+            "image": {
+             "_type": "wpImage",
+             "src": "/wp-content/uploads/2026/06/botton-svg-top-1.svg",
+             "width": "13",
+             "height": "24",
+             "alt": "",
+             "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-83\""
+            },
+            "tpl": "<div class=\"elementor-element elementor-element-1ee1853 e-transform elementor-widget elementor-widget-image\" data-id=\"1ee1853\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;_transform_flipX_effect&quot;:&quot;transform&quot;}\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+           }
+          ],
+          "tpl": "<div class=\"elementor-element elementor-element-bc23ad0 e-con e-atomic-element e-flexbox-base e-bc23ad0-486e327 \" data-id=\"bc23ad0\" data-element_type=\"e-flexbox\" data-e-type=\"e-flexbox\" data-interaction-id=\"bc23ad0\">\n    \t\t[[@nodes:children]]</div>"
+         },
+         {
+          "_key": "c16e087b84b6",
+          "elId": "c00c3d3",
+          "_type": "elButton",
+          "widget": "button",
+          "link": "/wp-content/uploads/2026/06/Cielo-Food-Menu.pdf",
+          "text": "Our Menu",
+          "tpl": "<div class=\"elementor-element elementor-element-c00c3d3 elementor-align-justify elementor-widget elementor-widget-button\" data-id=\"c00c3d3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"button.default\">\n\t\t\t\t\t\t\t\t\t\t<a class=\"elementor-button elementor-button-link elementor-size-sm\" href=\"[[@attr:link]]\" target=\"_blank\" rel=\"nofollow\">\n\t\t\t\t\t\t<span class=\"elementor-button-content-wrapper\">\n\t\t\t\t\t\t\t\t\t<span class=\"elementor-button-text\">[[@text:text]]</span>\n\t\t\t\t\t</span>\n\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t</div>"
+         },
+         {
+          "_key": "69da33e30c0b",
+          "elId": "c854ddb",
+          "_type": "elImage",
+          "widget": "image",
+          "image": {
+           "_type": "wpImage",
+           "src": "/wp-content/uploads/2026/06/btn-svg-2.svg",
+           "width": "28",
+           "height": "35",
+           "alt": "",
+           "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-94\""
+          },
+          "tpl": "<div class=\"elementor-element elementor-element-c854ddb elementor-widget elementor-widget-image\" data-id=\"c854ddb\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-16bc689 e-con-full e-flex e-con e-child\" data-id=\"16bc689\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-236fe1e e-con-full e-flex e-con e-child\" data-id=\"236fe1e\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "6f48fec045e4",
+      "elId": "7bc09ca",
+      "_type": "elContainer",
+      "children": [],
+      "tpl": "<div class=\"elementor-element elementor-element-7bc09ca e-con-full e-flex e-con e-child\" data-id=\"7bc09ca\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-201decc e-con-full e-flex e-con e-parent\" data-id=\"201decc\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t[[@nodes:children]]</div>"
+   },
+   {
+    "_key": "d39251315749",
+    "elId": "666a88f",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "6bef00b1533b",
+      "elId": "2fe5065",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "748b7a91517d",
+        "elId": "ee07787",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "Dinner For The Saints",
+        "tpl": "<div class=\"elementor-element elementor-element-ee07787 elementor-widget elementor-widget-heading\" data-id=\"ee07787\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h3 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h3>\t\t\t\t</div>"
+       },
+       {
+        "_key": "96416fe3b3f5",
+        "elId": "f79e869",
+        "_type": "elText",
+        "widget": "text-editor",
+        "body": [
+         {
+          "_type": "block",
+          "_key": "ae55be31dbfd",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "45009834466e",
+            "text": "Our menu celebrates the flavors of Latin America through bold ingredients, modern techniques, and dishes designed to be shared. Every plate is crafted to bring people together and leave a lasting impression.",
+            "marks": []
+           }
+          ]
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-f79e869 elementor-widget elementor-widget-text-editor\" data-id=\"f79e869\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-2fe5065 e-con-full e-flex e-con e-child\" data-id=\"2fe5065\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "fb8ad4b74b8e",
+      "elId": "30cfc7d",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "5d2f07da83c7",
+        "elId": "e12c6ee",
+        "_type": "elHeading",
+        "widget": "heading",
+        "title": "Cocktails For The Naughty",
+        "tpl": "<div class=\"elementor-element elementor-element-e12c6ee elementor-widget elementor-widget-heading\" data-id=\"e12c6ee\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h3 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h3>\t\t\t\t</div>"
+       },
+       {
+        "_key": "708e2157c8c0",
+        "elId": "8aed73c",
+        "_type": "elText",
+        "widget": "text-editor",
+        "body": [
+         {
+          "_type": "block",
+          "_key": "3b9a952ea4c9",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+           {
+            "_type": "span",
+            "_key": "a412af4a75cb",
+            "text": "Each cocktail is thoughtfully composed—measured, balanced, and grounded in quality. There’s no excess here—just the quiet temptation of something made well, and made to be remembered.",
+            "marks": []
+           }
+          ]
+         }
+        ],
+        "tpl": "<div class=\"elementor-element elementor-element-8aed73c elementor-widget elementor-widget-text-editor\" data-id=\"8aed73c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"text-editor.default\">[[@rich:body]]</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-30cfc7d e-con-full e-flex e-con e-child\" data-id=\"30cfc7d\" data-element_type=\"container\" data-e-type=\"container\" data-settings=\"{&quot;background_background&quot;:&quot;classic&quot;}\">\n\t\t\t\t[[@nodes:children]]</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-666a88f e-con-full e-flex e-con e-parent\" data-id=\"666a88f\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t[[@nodes:children]]</div>"
+   },
+   {
+    "_key": "3163cdc0fb1c",
+    "elId": "54c5a38",
+    "_type": "elContainer",
+    "children": [
+     {
+      "_key": "3c664d12d9e8",
+      "elId": "225a77d",
+      "_type": "elGallery",
+      "widget": "gallery",
+      "items": [
+       {
+        "_type": "galleryItem",
+        "_key": "55d4d2c50897",
+        "link": "/wp-content/uploads/2026/06/DSC00742.webp",
+        "lightboxId": 422,
+        "lightboxSlideshow": "225a77d",
+        "lightboxTitle": "DSC00742",
+        "thumbnail": "/wp-content/uploads/2026/06/DSC00742.webp",
+        "width": "1365",
+        "height": "2048",
+        "alt": "",
+        "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+       },
+       {
+        "_type": "galleryItem",
+        "_key": "704e7f487817",
+        "link": "/wp-content/uploads/2026/06/DSC00793.webp",
+        "lightboxId": 423,
+        "lightboxSlideshow": "225a77d",
+        "lightboxTitle": "DSC00793",
+        "thumbnail": "/wp-content/uploads/2026/06/DSC00793.webp",
+        "width": "1365",
+        "height": "2048",
+        "alt": "",
+        "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+       },
+       {
+        "_type": "galleryItem",
+        "_key": "b36de58d5de4",
+        "link": "/wp-content/uploads/2026/06/DSC00823.webp",
+        "lightboxId": 424,
+        "lightboxSlideshow": "225a77d",
+        "lightboxTitle": "DSC00823",
+        "thumbnail": "/wp-content/uploads/2026/06/DSC00823.webp",
+        "width": "1365",
+        "height": "2048",
+        "alt": "",
+        "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+       },
+       {
+        "_type": "galleryItem",
+        "_key": "661b00e5f43e",
+        "link": "/wp-content/uploads/2026/06/DSC00833.webp",
+        "lightboxId": 425,
+        "lightboxSlideshow": "225a77d",
+        "lightboxTitle": "DSC00833",
+        "thumbnail": "/wp-content/uploads/2026/06/DSC00833.webp",
+        "width": "1365",
+        "height": "2048",
+        "alt": "",
+        "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+       },
+       {
+        "_type": "galleryItem",
+        "_key": "4541ec426f2d",
+        "link": "/wp-content/uploads/2026/06/DSC00850.webp",
+        "lightboxId": 427,
+        "lightboxSlideshow": "225a77d",
+        "lightboxTitle": "DSC00850",
+        "thumbnail": "/wp-content/uploads/2026/06/DSC00850.webp",
+        "width": "1365",
+        "height": "2048",
+        "alt": "",
+        "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-225a77d elementor-widget elementor-widget-gallery\" data-id=\"225a77d\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;columns&quot;:5,&quot;gap&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0,&quot;sizes&quot;:[]},&quot;columns_tablet&quot;:3,&quot;columns_mobile&quot;:2,&quot;gap_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0,&quot;sizes&quot;:[]},&quot;aspect_ratio&quot;:&quot;4:3&quot;,&quot;lazyload&quot;:&quot;yes&quot;,&quot;gallery_layout&quot;:&quot;grid&quot;,&quot;gap_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:10,&quot;sizes&quot;:[]},&quot;link_to&quot;:&quot;file&quot;,&quot;overlay_background&quot;:&quot;yes&quot;,&quot;content_hover_animation&quot;:&quot;fade-in&quot;}\" data-widget_type=\"gallery.default\">\n\t\t\t\t\t\t\t<div class=\"elementor-gallery__container\">[[@items:items]]\n\t\t\t\t\t</div>\n\t\t\t\t\t</div>"
+     }
+    ],
+    "tpl": "<div class=\"elementor-element elementor-element-54c5a38 e-con-full e-flex e-con e-parent\" data-id=\"54c5a38\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+   }
+  ],
+  "frameTpl": "<div data-elementor-type=\"wp-page\" data-elementor-id=\"371\" class=\"elementor elementor-371\" data-elementor-post-type=\"page\">\n\t\t\t\t[[@nodes:content]]</div>",
+  "shell": "7ec969a0e3",
+  "_id": "page-371",
+  "_type": "page",
+  "title": "Home",
+  "path": "/",
+  "wpId": 371,
+  "ancestorPaths": [],
+  "wpTemplate": "elementor_header_footer",
+  "published": "2026-06-12T14:08:15Z",
+  "modified": "2026-11-09T21:13:14Z",
+  "excerptHtml": "Divine Dining. Wicked Indulgence. A curated experience for the sophisticated and the bold.Join us for brunch, dinner, cocktails, and DJs. Reservations Flavors Worth Sinning For Our menu is a fusion of American and Spanish flavors. A little heavenly, a little sinful—every bite tells both stories. Our Menu Dinner For The Saints Our menu celebrates the [&hellip;]"
+ },
+ {
+  "seo": {
+   "title": "cielo – Cielo",
+   "robots": "noindex, nofollow"
+  },
+  "bodyClass": "archive author author-cielo author-2 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "headingHtml": "Author: <span>cielo</span>",
+  "elementorTitle": "cielo &#8211; Cielo",
+  "frameTpl": "<main id=\"content\" class=\"site-main\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">[[@html:headingHtml]]</h1>\t\t</div>\n\t\n\t<div class=\"page-content\">\n\t\t\t</div>\n\n\t\n</main>",
+  "shell": "45468c51f1",
+  "_id": "archive-author-cielo",
+  "_type": "archivePage",
+  "title": "Author: cielo",
+  "kind": "author",
+  "path": "/author/cielo/"
+ },
+ {
+  "seo": {
+   "title": "Subhan TTR – Cielo",
+   "robots": "noindex, nofollow"
+  },
+  "bodyClass": "archive author author-subhan02060gmail-com author-3 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "headingHtml": "Author: <span>Subhan TTR</span>",
+  "elementorTitle": "Subhan TTR &#8211; Cielo",
+  "frameTpl": "<main id=\"content\" class=\"site-main\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">[[@html:headingHtml]]</h1>\t\t</div>\n\t\n\t<div class=\"page-content\">\n\t\t\t</div>\n\n\t\n</main>",
+  "shell": "45468c51f1",
+  "_id": "archive-author-subhan02060gmail-com",
+  "_type": "archivePage",
+  "title": "Author: Subhan TTR",
+  "kind": "author",
+  "path": "/author/subhan02060gmail-com/"
+ },
+ {
+  "seo": {
+   "title": "Subhan m – Cielo",
+   "robots": "noindex, nofollow"
+  },
+  "bodyClass": "archive author author-subhanttrdigitalmarketing-com author-4 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "headingHtml": "Author: <span>Subhan m</span>",
+  "elementorTitle": "Subhan m &#8211; Cielo",
+  "frameTpl": "<main id=\"content\" class=\"site-main\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">[[@html:headingHtml]]</h1>\t\t</div>\n\t\n\t<div class=\"page-content\">\n\t\t\t</div>\n\n\t\n</main>",
+  "shell": "45468c51f1",
+  "_id": "archive-author-subhanttrdigitalmarketing-com",
+  "_type": "archivePage",
+  "title": "Author: Subhan m",
+  "kind": "author",
+  "path": "/author/subhanttrdigitalmarketing-com/"
+ },
+ {
+  "seo": {
+   "title": "Uncategorized – Cielo",
+   "robots": "noindex, nofollow"
+  },
+  "bodyClass": "archive category category-uncategorized category-1 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "headingHtml": "Category: <span>Uncategorized</span>",
+  "elementorTitle": "Uncategorized &#8211; Cielo",
+  "frameTpl": "<main id=\"content\" class=\"site-main\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">[[@html:headingHtml]]</h1>\t\t</div>\n\t\n\t<div class=\"page-content\">\n\t\t\t</div>\n\n\t\n</main>",
+  "shell": "45468c51f1",
+  "_id": "archive-category-uncategorized",
+  "_type": "archivePage",
+  "title": "Category: Uncategorized",
+  "kind": "category",
+  "path": "/category/uncategorized/"
+ },
+ {
+  "seo": {
+   "title": "Page not found – Cielo",
+   "robots": "noindex, nofollow"
+  },
+  "bodyClass": "error404 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "headingHtml": "The page can’t be found.",
+  "messageHtml": "<p>It looks like nothing was found at this location.</p>",
+  "elementorTitle": "Page not found &#8211; Cielo",
+  "frameTpl": "<main id=\"content\" class=\"site-main\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">[[@html:headingHtml]]</h1>\n\t\t</div>\n\t\n\t<div class=\"page-content\">[[@html:messageHtml]]</div>\n\n</main>",
+  "shell": "4d2908b43f",
+  "_id": "notFound",
+  "_type": "notFoundPage",
+  "title": "Page not found"
+ },
+ {
+  "_id": "searchPage",
+  "_type": "searchPage",
+  "title": "Search results",
+  "perPage": 10,
+  "seo": {
+   "title": "Search Results for “{q}” – Cielo",
+   "robots": "noindex, nofollow"
+  },
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "frameTpl": "<main id=\"content\" class=\"site-main\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">\n\t\t\t\tSearch results for: \t\t\t\t<span>[[@ctx:searchWords]]</span>\n\t\t\t</h1>\n\t\t</div>\n\t\n\t<div class=\"page-content\">[[@ctx:cards]]</div>\n\n\t\n</main>",
+  "shell": "a83f109c66",
+  "bodyClass": "search search-results wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
+  "cardTpl": "<article class=\"post\">\n\t\t\t\t\t<h2 class=\"entry-title\"><a href=\"[[@attr:path]]\">[[@text:title]]</a></h2><p>[[@html:excerptHtml]]</p>\n\t\t\t\t</article>",
+  "emptyHtml": "<p>It seems we can't find what you're looking for.</p>",
+  "emptyFrameTpl": "<main id=\"content\" class=\"site-main\">\n\n\t\t\t<div class=\"page-header\">\n\t\t\t<h1 class=\"entry-title\">\n\t\t\t\tSearch results for: \t\t\t\t<span>[[@ctx:searchWords]]</span>\n\t\t\t</h1>\n\t\t</div>\n\t\n\t<div class=\"page-content\">\n\t\t\t[[@html:emptyHtml]]\n\t</div>\n\n\t\n</main>",
+  "emptyShell": "45468c51f1",
+  "emptyBodyClass": "search search-no-results wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6"
+ },
+ {
+  "_id": "siteSettings",
+  "_type": "siteSettings",
+  "title": "Cielo",
+  "siteUrl": "https://cieloarlington.com",
+  "header": {
+   "_type": "reference",
+   "_ref": "template-368"
+  },
+  "footer": {
+   "_type": "reference",
+   "_ref": "template-283"
+  },
+  "forms": [
+   {
+    "_type": "formSetting",
+    "_key": "form3",
+    "name": "Contact Form",
+    "formKey": "3",
+    "message": "Thank you for your message. We will get in touch with you shortly"
+   }
+  ]
+ }
+]

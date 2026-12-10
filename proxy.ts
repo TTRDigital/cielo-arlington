@@ -1,0 +1,62 @@
+import { NextResponse, type NextRequest } from "next/server";
+import wordpress from "./content/redirects.json" with { type: "json" };
+
+/**
+ * WordPress shortlinks (/?p=123, /?page_id=123, /?author=1, /?cat=1) answered by the old site with
+ * a 301 to the page. They are handled here rather than in next.config.ts,
+ * because config redirects carry the query string over to the destination
+ * (/?page_id=162 would redirect to /about-us/?page_id=162).
+ */
+type Row = { source: string; destination: string; query?: Record<string, string> };
+
+const shortlinks = new Map<string, string>();
+for (const r of wordpress as Row[]) {
+  if (r.source !== "/" || !r.query) continue;
+  const [[key, value]] = Object.entries(r.query);
+  shortlinks.set(`${key}=${value}`, r.destination);
+}
+
+/** Site search: /?s=words is answered by /search-results/. */
+function searchRewrite(req: NextRequest) {
+  const { pathname, searchParams } = req.nextUrl;
+  if (pathname !== "/" || !searchParams.has("s")) return null;
+  const query = searchParams.get("s") || "";
+  // The words go in the path: a rewrite keeps the visitor's query string.
+  return NextResponse.rewrite(new URL(`/search-results/${query ? `${encodeURIComponent(query)}/` : ""}`, req.url));
+}
+
+/** A last segment with a dot is a file (/wp-admin/admin-ajax.php, /sitemap.xml), except under /.well-known/. */
+const FILE = /^\/(?!\.well-known(?:\/|$))(?:[^/]+\/)*[^/]+\.\w+\/?$/;
+
+/**
+ * Trailing slashes (next.config.ts sets skipTrailingSlashRedirect): the redirect rules in redirects.ts
+ * match with or without the slash and answer first, in one hop; every other address gets the
+ * permanent redirect Next.js would give: a slash added to pages, removed from files, query string kept.
+ */
+function trailingSlash(req: NextRequest) {
+  // The raw URL: req.nextUrl formats paths without the slash when Next.js' own slash handling is off.
+  const url = new URL(req.url);
+  const { pathname } = url;
+  if (pathname === "/" || pathname.startsWith("/.well-known/")) return null;
+  const file = FILE.test(pathname);
+  if (file ? !pathname.endsWith("/") : pathname.endsWith("/")) return null;
+  url.pathname = file ? pathname.replace(/\/+$/, "") : `${pathname}/`;
+  return NextResponse.redirect(url.toString(), 308);
+}
+
+export function proxy(req: NextRequest) {
+  const slash = trailingSlash(req);
+  if (slash) return slash;
+  const { searchParams, pathname } = req.nextUrl;
+  if (pathname === "/") {
+    for (const key of ["p", "page_id", "author", "cat"]) {
+      const value = searchParams.get(key);
+      const destination = value != null ? shortlinks.get(`${key}=${value}`) : undefined;
+      if (destination) return NextResponse.redirect(new URL(destination, req.url), 301);
+    }
+  }
+  return searchRewrite(req) || NextResponse.next();
+}
+
+// Every address except Next.js' own files and the static folders (their files keep their names).
+export const config = { matcher: ["/((?!_next/|wp-content/|wp-includes/|assets/|og/).*)"] };
