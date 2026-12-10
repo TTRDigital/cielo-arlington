@@ -39,7 +39,7 @@
        "src": "/wp-content/uploads/2026/06/ceilo-logo-2.svg",
        "width": "154",
        "height": "59",
-       "alt": "",
+       "alt": "Cielo Supper Club",
        "attrs": "class=\"attachment-full size-full wp-image-573\""
       },
       "tpl": "<div class=\"elementor-element elementor-element-b6b1869 elementor-widget-mobile__width-initial elementor-widget elementor-widget-theme-site-logo elementor-widget-image\" data-id=\"b6b1869\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"theme-site-logo.default\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\t\t\t[[@img:image]]\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -81,7 +81,7 @@
            "src": "/wp-content/uploads/2026/06/ceilo-logo-2.svg",
            "width": "154",
            "height": "59",
-           "alt": "",
+           "alt": "Cielo Supper Club",
            "attrs": "class=\"attachment-full size-full wp-image-573\""
           },
           "tpl": "<div class=\"elementor-element elementor-element-16ae56a elementor-widget__width-inherit elementor-widget elementor-widget-theme-site-logo elementor-widget-image\" data-id=\"16ae56a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"theme-site-logo.default\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\t\t\t[[@img:image]]\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -110,7 +110,7 @@
             "classes": "menu-item menu-item-type-post_type menu-item-object-page menu-item-276",
             "linkClasses": "elementor-item",
             "link": "/about-us/",
-            "label": "about us",
+            "label": "About Us",
             "pageId": 162,
             "tplDropdown": "<li class=\"[[@navli:x]]\"><a href=\"[[@attr:link]]\" [[@nava:x]] tabindex=\"-1\">[[@text:label]]</a></li>"
            },
@@ -425,14 +425,14 @@
             "_type": "iconListItem",
             "_key": "66be591b828a",
             "link": "https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website",
-            "text": "reservations",
+            "text": "Reservations",
             "tpl": "\n\t\t\t\t\t\t\t\t<li class=\"elementor-icon-list-item\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"elementor-icon-list-text\">[[@text:text]]</span>\n\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t</li>"
            },
            {
             "_type": "iconListItem",
             "_key": "ceeb37d172c3",
             "link": "/events/",
-            "text": "event request",
+            "text": "Event Request",
             "tpl": "\n\t\t\t\t\t\t\t\t<li class=\"elementor-icon-list-item\">\n\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\">\n\n\t\t\t\t\t\t\t\t\t\t\t<span class=\"elementor-icon-list-text\">[[@text:text]]</span>\n\t\t\t\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t</li>"
            }
           ],
@@ -457,7 +457,7 @@
       "elId": "9675a04",
       "_type": "elHeading",
       "widget": "heading",
-      "title": "© 2026 Cielo Limited. All Rights Reserved.",
+      "title": "© {year} Cielo Limited. All Rights Reserved.",
       "tpl": "<div class=\"elementor-element elementor-element-9675a04 elementor-widget elementor-widget-heading\" data-id=\"9675a04\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<p class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</p>\t\t\t\t</div>"
      }
     ],
@@ -483,7 +483,7 @@
       "elId": "b723884",
       "_type": "elHeading",
       "widget": "heading",
-      "title": "© 2026 Cielo Limited. All Rights Reserved.",
+      "title": "© {year} Cielo Limited. All Rights Reserved.",
       "tpl": "<div class=\"elementor-element elementor-element-b723884 elementor-widget elementor-widget-heading\" data-id=\"b723884\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<div class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</div>\t\t\t\t</div>"
      }
     ],
@@ -493,9 +493,23 @@
  },
  {
   "seo": {
-   "title": "about us – Cielo",
-   "robots": "noindex, nofollow",
-   "canonical": "https://cieloarlington.com/about-us/"
+   "title": "About Us – Cielo",
+   "description": "The story of Cielo Supper Club in Arlington, VA, where temptation and elegance collide: dinner, cocktails and nightlife under one roof.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://cieloarlington.com/about-us/",
+   "ogLocale": "en_US",
+   "ogType": "website",
+   "ogTitle": "About Us – Cielo Supper Club",
+   "ogDescription": "The story of Cielo Supper Club in Arlington, VA, where temptation and elegance collide: dinner, cocktails and nightlife under one roof.",
+   "ogUrl": "https://cieloarlington.com/about-us/",
+   "ogSiteName": "Cielo Supper Club",
+   "modifiedTime": "2026-11-09T21:15:16+00:00",
+   "ogImage": "https://cieloarlington.com/og/about-us.jpg",
+   "ogImageWidth": "1200",
+   "ogImageHeight": "630",
+   "ogImageType": "image/jpeg",
+   "twitterCard": "summary_large_image",
+   "schema": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"AboutPage\",\"@id\":\"https://cieloarlington.com/about-us/\",\"url\":\"https://cieloarlington.com/about-us/\",\"name\":\"About Us – Cielo\",\"description\":\"The story of Cielo Supper Club in Arlington, VA, where temptation and elegance collide: dinner, cocktails and nightlife under one roof.\",\"isPartOf\":{\"@id\":\"https://cieloarlington.com/#website\"},\"about\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"primaryImageOfPage\":{\"@id\":\"https://cieloarlington.com/about-us/#primaryimage\"},\"inLanguage\":\"en-US\"},{\"@type\":\"ImageObject\",\"@id\":\"https://cieloarlington.com/about-us/#primaryimage\",\"url\":\"https://cieloarlington.com/og/about-us.jpg\",\"contentUrl\":\"https://cieloarlington.com/og/about-us.jpg\",\"width\":1200,\"height\":630,\"caption\":\"Red neon angel wings and devil's trident sign at Cielo\"},{\"@type\":\"WebSite\",\"@id\":\"https://cieloarlington.com/#website\",\"url\":\"https://cieloarlington.com/\",\"name\":\"Cielo Supper Club\",\"alternateName\":\"Cielo\",\"publisher\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https://cieloarlington.com/#organization\"}]}"
   },
   "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-162 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-162",
   "footer": {
@@ -514,7 +528,7 @@
       "_type": "elHeading",
       "widget": "heading",
       "title": "A Vision To Redefine Arlington Nightlife​",
-      "tpl": "<div class=\"elementor-element elementor-element-4af858f elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"4af858f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h2>\t\t\t\t</div>"
+      "tpl": "<div class=\"elementor-element elementor-element-4af858f elementor-widget__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"4af858f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h1 class=\"elementor-heading-title elementor-size-default\">[[@text:title]]</h1>\t\t\t\t</div>"
      },
      {
       "_key": "5c8f00436d7c",
@@ -739,7 +753,7 @@
          "sizes": "(max-width: 682px) 100vw, 682px",
          "width": "682",
          "height": "1024",
-         "alt": "",
+         "alt": "Michael Sina",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-742\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-8599b93 elementor-widget elementor-widget-image\" data-id=\"8599b93\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -928,7 +942,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Two guests posing in the dining room at Cielo",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-587\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-95b756b elementor-widget elementor-widget-image\" data-id=\"95b756b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -945,7 +959,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Red neon angel wings and devil's trident sign at Cielo",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-602\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-2550a82 elementor-widget elementor-widget-image\" data-id=\"2550a82\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -970,7 +984,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Chef plating a dish in the kitchen",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-617\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-650c36c elementor-widget elementor-widget-image\" data-id=\"650c36c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -987,7 +1001,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Bartender mixing cocktails at the marble bar",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-632\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-e858423 elementor-widget elementor-widget-image\" data-id=\"e858423\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1012,7 +1026,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Two guests smiling together at Cielo",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-648\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-63a69b6 elementor-widget elementor-widget-image\" data-id=\"63a69b6\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1029,7 +1043,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Guest in a gray blazer in the dining room",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-663\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-1d1159c elementor-widget elementor-widget-image\" data-id=\"1d1159c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1054,7 +1068,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Chef posing with a guest",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-679\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-26ab588 elementor-widget elementor-widget-image\" data-id=\"26ab588\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1071,7 +1085,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Three guests dressed up for a night out at Cielo",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-693\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-d2f0352 elementor-widget elementor-widget-image\" data-id=\"d2f0352\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1087,7 +1101,7 @@
   "shell": "7556da7d40",
   "_id": "page-162",
   "_type": "page",
-  "title": "about us",
+  "title": "About Us",
   "path": "/about-us/",
   "wpId": 162,
   "ancestorPaths": [],
@@ -1099,8 +1113,22 @@
  {
   "seo": {
    "title": "Contact Us – Cielo",
-   "robots": "noindex, nofollow",
-   "canonical": "https://cieloarlington.com/contact-us/"
+   "description": "Contact Cielo Supper Club at 1137 N Highland St, Arlington, VA 22201. Call (571) 728-2444, send us a message or ask about private events.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://cieloarlington.com/contact-us/",
+   "ogLocale": "en_US",
+   "ogType": "website",
+   "ogTitle": "Contact Us – Cielo Supper Club",
+   "ogDescription": "Contact Cielo Supper Club at 1137 N Highland St, Arlington, VA 22201. Call (571) 728-2444, send us a message or ask about private events.",
+   "ogUrl": "https://cieloarlington.com/contact-us/",
+   "ogSiteName": "Cielo Supper Club",
+   "modifiedTime": "2026-11-09T21:14:42+00:00",
+   "ogImage": "https://cieloarlington.com/og/contact-us.jpg",
+   "ogImageWidth": "1200",
+   "ogImageHeight": "630",
+   "ogImageType": "image/jpeg",
+   "twitterCard": "summary_large_image",
+   "schema": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"ContactPage\",\"@id\":\"https://cieloarlington.com/contact-us/\",\"url\":\"https://cieloarlington.com/contact-us/\",\"name\":\"Contact Us – Cielo\",\"description\":\"Contact Cielo Supper Club at 1137 N Highland St, Arlington, VA 22201. Call (571) 728-2444, send us a message or ask about private events.\",\"isPartOf\":{\"@id\":\"https://cieloarlington.com/#website\"},\"about\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"primaryImageOfPage\":{\"@id\":\"https://cieloarlington.com/contact-us/#primaryimage\"},\"inLanguage\":\"en-US\"},{\"@type\":\"ImageObject\",\"@id\":\"https://cieloarlington.com/contact-us/#primaryimage\",\"url\":\"https://cieloarlington.com/og/contact-us.jpg\",\"contentUrl\":\"https://cieloarlington.com/og/contact-us.jpg\",\"width\":1200,\"height\":630,\"caption\":\"Cielo logo and red neon wings in the front window\"},{\"@type\":\"WebSite\",\"@id\":\"https://cieloarlington.com/#website\",\"url\":\"https://cieloarlington.com/\",\"name\":\"Cielo Supper Club\",\"alternateName\":\"Cielo\",\"publisher\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https://cieloarlington.com/#organization\"}]}"
   },
   "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-264 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-264",
   "footer": {
@@ -1134,7 +1162,7 @@
       "_type": "elHeading",
       "widget": "heading",
       "titleHtml": "Contact  <span>Us</span>",
-      "tpl": "<div class=\"elementor-element elementor-element-4fbb33c elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"4fbb33c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h2>\t\t\t\t</div>"
+      "tpl": "<div class=\"elementor-element elementor-element-4fbb33c elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"4fbb33c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h1 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h1>\t\t\t\t</div>"
      },
      {
       "_key": "53b077395eb1",
@@ -1402,7 +1430,7 @@
          "sizes": "(max-width: 586px) 100vw, 586px",
          "width": "586",
          "height": "381",
-         "alt": "",
+         "alt": "Hand holding a red cocktail garnished with strawberries",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-524\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-60ced95 elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"60ced95\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1422,7 +1450,7 @@
          "sizes": "(max-width: 463px) 100vw, 463px",
          "width": "463",
          "height": "301",
-         "alt": "",
+         "alt": "Guest cutting into a seared fish dish",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-523\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-5dcd6ff elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"5dcd6ff\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1442,7 +1470,7 @@
          "sizes": "(max-width: 368px) 100vw, 368px",
          "width": "368",
          "height": "239",
-         "alt": "",
+         "alt": "Espresso martini being garnished with coffee beans",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-522\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-cddb61d elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"cddb61d\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1470,7 +1498,7 @@
          "sizes": "(max-width: 368px) 100vw, 368px",
          "width": "368",
          "height": "239",
-         "alt": "",
+         "alt": "Red cocktail over ice topped with strawberries",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-521\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-edfb8ac elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"edfb8ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1490,7 +1518,7 @@
          "sizes": "(max-width: 463px) 100vw, 463px",
          "width": "463",
          "height": "301",
-         "alt": "",
+         "alt": "Green pasta twirled in a pan over a flame",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-528\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-fb2e92f elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"fb2e92f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1508,7 +1536,7 @@
          "sizes": "(max-width: 586px) 100vw, 586px",
          "width": "586",
          "height": "381",
-         "alt": "",
+         "alt": "Plated dishes on a marble table",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-519\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-10caba0 elementor-widget-mobile__width-initial elementor-widget elementor-widget-image\" data-id=\"10caba0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<a href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"no\">\n\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t</a>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1536,8 +1564,22 @@
  {
   "seo": {
    "title": "Event Request – Cielo",
-   "robots": "noindex, nofollow",
-   "canonical": "https://cieloarlington.com/events/"
+   "description": "Plan a private event or a large party at Cielo Supper Club in Arlington, VA. Send an event request and our team will get back to you.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://cieloarlington.com/events/",
+   "ogLocale": "en_US",
+   "ogType": "website",
+   "ogTitle": "Event Request – Cielo Supper Club",
+   "ogDescription": "Plan a private event or a large party at Cielo Supper Club in Arlington, VA. Send an event request and our team will get back to you.",
+   "ogUrl": "https://cieloarlington.com/events/",
+   "ogSiteName": "Cielo Supper Club",
+   "modifiedTime": "2026-08-26T18:21:13+00:00",
+   "ogImage": "https://cieloarlington.com/og/events.jpg",
+   "ogImageWidth": "1200",
+   "ogImageHeight": "630",
+   "ogImageType": "image/jpeg",
+   "twitterCard": "summary_large_image",
+   "schema": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://cieloarlington.com/events/\",\"url\":\"https://cieloarlington.com/events/\",\"name\":\"Event Request – Cielo\",\"description\":\"Plan a private event or a large party at Cielo Supper Club in Arlington, VA. Send an event request and our team will get back to you.\",\"isPartOf\":{\"@id\":\"https://cieloarlington.com/#website\"},\"about\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"primaryImageOfPage\":{\"@id\":\"https://cieloarlington.com/events/#primaryimage\"},\"inLanguage\":\"en-US\"},{\"@type\":\"ImageObject\",\"@id\":\"https://cieloarlington.com/events/#primaryimage\",\"url\":\"https://cieloarlington.com/og/events.jpg\",\"contentUrl\":\"https://cieloarlington.com/og/events.jpg\",\"width\":1200,\"height\":630,\"caption\":\"Guests at candlelit tables beneath a colorful video wall at Cielo\"},{\"@type\":\"WebSite\",\"@id\":\"https://cieloarlington.com/#website\",\"url\":\"https://cieloarlington.com/\",\"name\":\"Cielo Supper Club\",\"alternateName\":\"Cielo\",\"publisher\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https://cieloarlington.com/#organization\"}]}"
   },
   "bodyClass": "wp-singular page-template-default page page-id-823 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6 elementor-page elementor-page-823",
   "footer": {
@@ -1625,7 +1667,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Cielo logo and red neon wings in the front window",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-604\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-6924a988 elementor-widget elementor-widget-image\" data-id=\"6924a988\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1642,7 +1684,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Cielo entrance with red neon signs at night",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-688\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-2c15b6ee elementor-widget elementor-widget-image\" data-id=\"2c15b6ee\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1667,7 +1709,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Candlelit tables along the dining room",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-603\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-4ab95f29 elementor-widget elementor-widget-image\" data-id=\"4ab95f29\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1684,7 +1726,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Group of friends celebrating at Cielo",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-667\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-2c23aa5f elementor-widget elementor-widget-image\" data-id=\"2c23aa5f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1709,7 +1751,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Bartender smiling behind the bar",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-682\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-6d56f0c0 elementor-widget elementor-widget-image\" data-id=\"6d56f0c0\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1726,7 +1768,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Guests in the dining room under a colorful video wall",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-661\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-38d97b2a elementor-widget elementor-widget-image\" data-id=\"38d97b2a\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1751,7 +1793,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Champagne being served at a candlelit table",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-675\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-65072dab elementor-widget elementor-widget-image\" data-id=\"65072dab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1768,7 +1810,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Violinist performing in front of a blue video wall",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-636\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-390403b elementor-widget elementor-widget-image\" data-id=\"390403b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1793,7 +1835,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Red neon angel wings, devil's tail and trident sign",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-692\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-7c27900 elementor-widget elementor-widget-image\" data-id=\"7c27900\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1810,7 +1852,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Three guests smiling at Cielo",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-676\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-64f4013 elementor-widget elementor-widget-image\" data-id=\"64f4013\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1835,7 +1877,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Couple posing at Cielo",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-668\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-53e8520c elementor-widget elementor-widget-image\" data-id=\"53e8520c\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1852,7 +1894,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Guests at candlelit tables beneath a colorful video wall",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-657\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-67609e6b elementor-widget elementor-widget-image\" data-id=\"67609e6b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1877,7 +1919,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Server carrying a Cielo tray of treats",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-615\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-3f9bab10 elementor-widget elementor-widget-image\" data-id=\"3f9bab10\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1894,7 +1936,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "DJ silhouetted against a colorful video wall",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-622\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-10be7a09 elementor-widget elementor-widget-image\" data-id=\"10be7a09\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1919,7 +1961,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Two guests posing in the lounge",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-680\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-7ad944a2 elementor-widget elementor-widget-image\" data-id=\"7ad944a2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1936,7 +1978,7 @@
              "sizes": "(max-width: 683px) 100vw, 683px",
              "width": "683",
              "height": "1024",
-             "alt": "",
+             "alt": "Guests toasting with cocktails",
              "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-673\""
             },
             "tpl": "<div class=\"elementor-element elementor-element-6821417b elementor-widget elementor-widget-image\" data-id=\"6821417b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -1971,8 +2013,22 @@
  {
   "seo": {
    "title": "Gallery – Cielo",
-   "robots": "noindex, nofollow",
-   "canonical": "https://cieloarlington.com/gallery/"
+   "description": "Photos of Cielo Supper Club in Arlington, VA: the dining room, dishes from our kitchen, signature cocktails and nights with DJs.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://cieloarlington.com/gallery/",
+   "ogLocale": "en_US",
+   "ogType": "website",
+   "ogTitle": "Gallery – Cielo Supper Club",
+   "ogDescription": "Photos of Cielo Supper Club in Arlington, VA: the dining room, dishes from our kitchen, signature cocktails and nights with DJs.",
+   "ogUrl": "https://cieloarlington.com/gallery/",
+   "ogSiteName": "Cielo Supper Club",
+   "modifiedTime": "2026-11-09T21:14:59+00:00",
+   "ogImage": "https://cieloarlington.com/og/gallery.jpg",
+   "ogImageWidth": "1200",
+   "ogImageHeight": "630",
+   "ogImageType": "image/jpeg",
+   "twitterCard": "summary_large_image",
+   "schema": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"ImageGallery\",\"@id\":\"https://cieloarlington.com/gallery/\",\"url\":\"https://cieloarlington.com/gallery/\",\"name\":\"Gallery – Cielo\",\"description\":\"Photos of Cielo Supper Club in Arlington, VA: the dining room, dishes from our kitchen, signature cocktails and nights with DJs.\",\"isPartOf\":{\"@id\":\"https://cieloarlington.com/#website\"},\"about\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"primaryImageOfPage\":{\"@id\":\"https://cieloarlington.com/gallery/#primaryimage\"},\"inLanguage\":\"en-US\"},{\"@type\":\"ImageObject\",\"@id\":\"https://cieloarlington.com/gallery/#primaryimage\",\"url\":\"https://cieloarlington.com/og/gallery.jpg\",\"contentUrl\":\"https://cieloarlington.com/og/gallery.jpg\",\"width\":1200,\"height\":630,\"caption\":\"Plated dishes on a marble table at Cielo\"},{\"@type\":\"WebSite\",\"@id\":\"https://cieloarlington.com/#website\",\"url\":\"https://cieloarlington.com/\",\"name\":\"Cielo Supper Club\",\"alternateName\":\"Cielo\",\"publisher\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https://cieloarlington.com/#organization\"}]}"
   },
   "bodyClass": "wp-singular page-template page-template-elementor_header_footer page page-id-249 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-249",
   "footer": {
@@ -2006,7 +2062,7 @@
       "_type": "elHeading",
       "widget": "heading",
       "titleHtml": "The  <span>Essence </span> of Our  <span>Kitchen </span>",
-      "tpl": "<div class=\"elementor-element elementor-element-01bea41 elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"01bea41\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h2 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h2>\t\t\t\t</div>"
+      "tpl": "<div class=\"elementor-element elementor-element-01bea41 elementor-widget__width-initial elementor-widget-tablet__width-initial elementor-widget-mobile__width-inherit elementor-widget elementor-widget-heading\" data-id=\"01bea41\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"heading.default\">\n\t\t\t\t\t<h1 class=\"elementor-heading-title elementor-size-default\">[[@html:titleHtml]]</h1>\t\t\t\t</div>"
      },
      {
       "_key": "063d371a1304",
@@ -2090,7 +2146,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Cielo logo and red neon wings in the front window",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-604\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-183cc1f elementor-widget elementor-widget-image\" data-id=\"183cc1f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2107,7 +2163,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Cielo entrance with red neon signs at night",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-688\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-6fa8d6f elementor-widget elementor-widget-image\" data-id=\"6fa8d6f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2132,7 +2188,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Candlelit tables along the dining room",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-603\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-3d1192f elementor-widget elementor-widget-image\" data-id=\"3d1192f\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2149,7 +2205,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Group of friends celebrating at Cielo",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-667\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-3fc27c9 elementor-widget elementor-widget-image\" data-id=\"3fc27c9\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2174,7 +2230,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Bartender smiling behind the bar",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-682\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-8089c21 elementor-widget elementor-widget-image\" data-id=\"8089c21\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2191,7 +2247,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Guests in the dining room under a colorful video wall",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-661\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-7bbb129 elementor-widget elementor-widget-image\" data-id=\"7bbb129\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2216,7 +2272,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Champagne being served at a candlelit table",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-675\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-ece9232 elementor-widget elementor-widget-image\" data-id=\"ece9232\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2233,7 +2289,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Violinist performing in front of a blue video wall",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-636\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-f19c2e1 elementor-widget elementor-widget-image\" data-id=\"f19c2e1\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2258,7 +2314,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Red neon angel wings, devil's tail and trident sign",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-692\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-59ad2b2 elementor-widget elementor-widget-image\" data-id=\"59ad2b2\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2275,7 +2331,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Three guests smiling at Cielo",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-676\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-6c043fb elementor-widget elementor-widget-image\" data-id=\"6c043fb\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2300,7 +2356,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Couple posing at Cielo",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-668\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-53e8837 elementor-widget elementor-widget-image\" data-id=\"53e8837\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2317,7 +2373,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Guests at candlelit tables beneath a colorful video wall",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-657\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-a547937 elementor-widget elementor-widget-image\" data-id=\"a547937\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2342,7 +2398,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Server carrying a Cielo tray of treats",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-615\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-631e974 elementor-widget elementor-widget-image\" data-id=\"631e974\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2359,7 +2415,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "DJ silhouetted against a colorful video wall",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-622\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-4422674 elementor-widget elementor-widget-image\" data-id=\"4422674\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2384,7 +2440,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Two guests posing in the lounge",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-680\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-21507b3 elementor-widget elementor-widget-image\" data-id=\"21507b3\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2401,7 +2457,7 @@
          "sizes": "(max-width: 683px) 100vw, 683px",
          "width": "683",
          "height": "1024",
-         "alt": "",
+         "alt": "Guests toasting with cocktails",
          "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large wp-image-673\""
         },
         "tpl": "<div class=\"elementor-element elementor-element-6381d9b elementor-widget elementor-widget-image\" data-id=\"6381d9b\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
@@ -2502,8 +2558,22 @@
  {
   "seo": {
    "title": "Cielo",
-   "robots": "noindex, nofollow",
-   "canonical": "https://cieloarlington.com/"
+   "description": "Cielo Supper Club in Arlington, VA: American and Spanish flavors, craft cocktails, brunch and DJs at 1137 N Highland St. Reserve your table.",
+   "robots": "index, follow, max-image-preview:large",
+   "canonical": "https://cieloarlington.com/",
+   "ogLocale": "en_US",
+   "ogType": "website",
+   "ogTitle": "Cielo Supper Club",
+   "ogDescription": "Cielo Supper Club in Arlington, VA: American and Spanish flavors, craft cocktails, brunch and DJs at 1137 N Highland St. Reserve your table.",
+   "ogUrl": "https://cieloarlington.com/",
+   "ogSiteName": "Cielo Supper Club",
+   "modifiedTime": "2026-11-09T21:13:14+00:00",
+   "ogImage": "https://cieloarlington.com/og/home.jpg",
+   "ogImageWidth": "1200",
+   "ogImageHeight": "630",
+   "ogImageType": "image/jpeg",
+   "twitterCard": "summary_large_image",
+   "schema": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://cieloarlington.com/\",\"url\":\"https://cieloarlington.com/\",\"name\":\"Cielo\",\"description\":\"Cielo Supper Club in Arlington, VA: American and Spanish flavors, craft cocktails, brunch and DJs at 1137 N Highland St. Reserve your table.\",\"isPartOf\":{\"@id\":\"https://cieloarlington.com/#website\"},\"about\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"primaryImageOfPage\":{\"@id\":\"https://cieloarlington.com/#primaryimage\"},\"inLanguage\":\"en-US\"},{\"@type\":\"ImageObject\",\"@id\":\"https://cieloarlington.com/#primaryimage\",\"url\":\"https://cieloarlington.com/og/home.jpg\",\"contentUrl\":\"https://cieloarlington.com/og/home.jpg\",\"width\":1200,\"height\":630,\"caption\":\"Cielo entrance with red neon signs at night\"},{\"@type\":\"WebSite\",\"@id\":\"https://cieloarlington.com/#website\",\"url\":\"https://cieloarlington.com/\",\"name\":\"Cielo Supper Club\",\"alternateName\":\"Cielo\",\"publisher\":{\"@id\":\"https://cieloarlington.com/#organization\"},\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https://cieloarlington.com/#organization\"}]}"
   },
   "bodyClass": "home wp-singular page-template page-template-elementor_header_footer page page-id-371 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-371",
   "footer": {
@@ -2873,7 +2943,7 @@
         "thumbnail": "/wp-content/uploads/2026/06/DSC00742.webp",
         "width": "1365",
         "height": "2048",
-        "alt": "",
+        "alt": "Gold neon angel wings with the words “Get your halo dirty”",
         "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
        },
        {
@@ -2886,7 +2956,7 @@
         "thumbnail": "/wp-content/uploads/2026/06/DSC00793.webp",
         "width": "1365",
         "height": "2048",
-        "alt": "",
+        "alt": "Champagne poured into a flute beside a plated dish",
         "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
        },
        {
@@ -2899,7 +2969,7 @@
         "thumbnail": "/wp-content/uploads/2026/06/DSC00823.webp",
         "width": "1365",
         "height": "2048",
-        "alt": "",
+        "alt": "Hand holding a red cocktail with strawberries",
         "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
        },
        {
@@ -2912,7 +2982,7 @@
         "thumbnail": "/wp-content/uploads/2026/06/DSC00833.webp",
         "width": "1365",
         "height": "2048",
-        "alt": "",
+        "alt": "Small plates and an espresso martini on a marble table",
         "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
        },
        {
@@ -2925,7 +2995,7 @@
         "thumbnail": "/wp-content/uploads/2026/06/DSC00850.webp",
         "width": "1365",
         "height": "2048",
-        "alt": "",
+        "alt": "Guests sharing caviar-topped bites",
         "tpl": "\n\t\t\t\t\t\t\t<a class=\"e-gallery-item elementor-gallery-item elementor-animated-content\" href=\"[[@attr:link]]\" data-elementor-open-lightbox=\"yes\" data-elementor-lightbox-slideshow=\"225a77d\" data-elementor-lightbox-title=\"[[@attr:lightboxTitle]]\" data-e-action-hash=\"[[@lbhash:link]]\">\n\t\t\t\t\t<div class=\"e-gallery-image elementor-gallery-item__image\" data-thumbnail=\"[[@attr:thumbnail]]\" data-width=\"[[@attr:width]]\" data-height=\"[[@attr:height]]\" aria-label=\"[[@attr:alt]]\" role=\"img\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"elementor-gallery-item__overlay\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t</a>"
        }
       ],
@@ -2951,7 +3021,7 @@
  {
   "seo": {
    "title": "cielo – Cielo",
-   "robots": "noindex, nofollow"
+   "robots": "noindex, follow"
   },
   "bodyClass": "archive author author-cielo author-2 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
   "footer": {
@@ -2971,7 +3041,7 @@
  {
   "seo": {
    "title": "Subhan TTR – Cielo",
-   "robots": "noindex, nofollow"
+   "robots": "noindex, follow"
   },
   "bodyClass": "archive author author-subhan02060gmail-com author-3 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
   "footer": {
@@ -2991,7 +3061,7 @@
  {
   "seo": {
    "title": "Subhan m – Cielo",
-   "robots": "noindex, nofollow"
+   "robots": "noindex, follow"
   },
   "bodyClass": "archive author author-subhanttrdigitalmarketing-com author-4 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
   "footer": {
@@ -3011,7 +3081,7 @@
  {
   "seo": {
    "title": "Uncategorized – Cielo",
-   "robots": "noindex, nofollow"
+   "robots": "noindex, follow"
   },
   "bodyClass": "archive category category-uncategorized category-1 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
   "footer": {
@@ -3031,7 +3101,7 @@
  {
   "seo": {
    "title": "Page not found – Cielo",
-   "robots": "noindex, nofollow"
+   "robots": "noindex, follow"
   },
   "bodyClass": "error404 wp-custom-logo wp-embed-responsive wp-theme-hello-elementor hello-elementor-default elementor-default elementor-kit-6",
   "footer": {
@@ -3054,7 +3124,7 @@
   "perPage": 10,
   "seo": {
    "title": "Search Results for “{q}” – Cielo",
-   "robots": "noindex, nofollow"
+   "robots": "noindex, follow"
   },
   "footer": {
    "_type": "reference",
@@ -3090,6 +3160,7 @@
     "formKey": "3",
     "message": "Thank you for your message. We will get in touch with you shortly"
    }
-  ]
+  ],
+  "businessSchema": "{\n  \"@type\": \"Restaurant\",\n  \"name\": \"Cielo Supper Club\",\n  \"alternateName\": \"Cielo\",\n  \"url\": \"https://cieloarlington.com/\",\n  \"description\": \"A curated experience for the sophisticated and the bold: brunch, dinner, cocktails and DJs in Arlington, VA.\",\n  \"logo\": {\n    \"@type\": \"ImageObject\",\n    \"url\": \"https://cieloarlington.com/icon-512.png\",\n    \"contentUrl\": \"https://cieloarlington.com/icon-512.png\",\n    \"width\": 512,\n    \"height\": 512,\n    \"caption\": \"Cielo Supper Club\"\n  },\n  \"image\": [\n    \"https://cieloarlington.com/og/home.jpg\",\n    \"https://cieloarlington.com/og/gallery.jpg\",\n    \"https://cieloarlington.com/og/about-us.jpg\"\n  ],\n  \"telephone\": \"+1-571-728-2444\",\n  \"address\": {\n    \"@type\": \"PostalAddress\",\n    \"streetAddress\": \"1137 N Highland St\",\n    \"addressLocality\": \"Arlington\",\n    \"addressRegion\": \"VA\",\n    \"postalCode\": \"22201\",\n    \"addressCountry\": \"US\"\n  },\n  \"geo\": {\n    \"@type\": \"GeoCoordinates\",\n    \"latitude\": 38.8873,\n    \"longitude\": -77.0974\n  },\n  \"hasMap\": \"https://www.google.com/maps/search/?api=1&query=Cielo+Supper+Club+1137+N+Highland+St+Arlington+VA+22201\",\n  \"servesCuisine\": [\n    \"American\",\n    \"Spanish\"\n  ],\n  \"hasMenu\": [\n    {\n      \"@type\": \"Menu\",\n      \"name\": \"Food Menu\",\n      \"url\": \"https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Food-Menu-UPDATED.pdf\"\n    },\n    {\n      \"@type\": \"Menu\",\n      \"name\": \"Cocktail / Beverage Menu\",\n      \"url\": \"https://cieloarlington.com/wp-content/uploads/2026/06/Cielo%20Cocktail%20Menu.pdf\"\n    },\n    {\n      \"@type\": \"Menu\",\n      \"name\": \"Brunch Menu\",\n      \"url\": \"https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Brunch-Menu.pdf\"\n    },\n    {\n      \"@type\": \"Menu\",\n      \"name\": \"Dessert Menu\",\n      \"url\": \"https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Dessert-Menu.pdf\"\n    },\n    {\n      \"@type\": \"Menu\",\n      \"name\": \"Happy Hour Late Night Menu\",\n      \"url\": \"https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Happy-Hour-Late-Night-Menu.pdf\"\n    }\n  ],\n  \"acceptsReservations\": \"https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website\",\n  \"potentialAction\": {\n    \"@type\": \"ReserveAction\",\n    \"target\": {\n      \"@type\": \"EntryPoint\",\n      \"urlTemplate\": \"https://www.opentable.com/r/cielo-reservations-arlington?restref=1506901&lang=en-US&ot_source=Restaurant%20website\",\n      \"actionPlatform\": [\n        \"https://schema.org/DesktopWebPlatform\",\n        \"https://schema.org/MobileWebPlatform\"\n      ]\n    },\n    \"result\": {\n      \"@type\": \"FoodEstablishmentReservation\",\n      \"name\": \"Reserve a table\"\n    }\n  },\n  \"sameAs\": [\n    \"https://www.instagram.com/cielosupperclub/\"\n  ]\n}"
  }
 ]

@@ -96,6 +96,13 @@ function loosen($: cheerio.CheerioAPI) {
   $("h1, h2, h3, div.elementor-heading-title, p.elementor-heading-title").each((_, el) => {
     (el as { tagName: string }).tagName = "hx";
   });
+  // Menu labels typed in lower case ("about us"), printed in capitals by the stylesheet; the copyright year.
+  $(".elementor-nav-menu a, .elementor-icon-list-text, .entry-title a").each((_, el) => {
+    $(el).text($(el).text().toLowerCase());
+  });
+  $(".elementor-heading-title").each((_, el) => {
+    if (/©\s*\d{4}/.test($(el).text())) $(el).text($(el).text().replace(/©\s*\d{4}/, "© YEAR"));
+  });
 }
 
 type Case = { label: string; file: string; path: string; search?: string };

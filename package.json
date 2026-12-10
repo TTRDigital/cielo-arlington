@@ -17,7 +17,10 @@
     "favicons": "node --experimental-strip-types --no-warnings scripts/favicons.ts",
     "crawl": "node scripts/crawl.mjs",
     "shots": "node scripts/shots.mjs",
-    "redirect-test": "node scripts/redirect-test.mjs"
+    "redirect-test": "node scripts/redirect-test.mjs",
+    "sanity-cors": "node --experimental-strip-types --no-warnings scripts/sanity-cors.ts",
+    "form-test": "node scripts/form-test.mjs",
+    "redirects": "node scripts/redirects-from-probe.mjs migration/crawl"
   },
   "dependencies": {
     "@sanity/vision": "^6.18.0",

@@ -16,6 +16,7 @@ for (const r of wordpress as Row[]) {
   shortlinks.set(`${key}=${value}`, r.destination);
 }
 
+const LIVE_HOST = /^(www\.)?cieloarlington\.com$/i;
 const POST_KEYS = new Set(["p", "page_id", "attachment_id", "author", "cat"]);
 
 /** Site search: /?s=words is answered by /search-results/. */
@@ -61,7 +62,10 @@ export function proxy(req: NextRequest) {
   }
   // Next.js would serve the home page at /index.
   if (/^\/index\/?$/.test(pathname)) return NextResponse.rewrite(new URL("/not-found-404/", req.url));
-  return searchRewrite(req) || NextResponse.next();
+  const res = searchRewrite(req) || NextResponse.next();
+  // Only the real domain is for search engines: preview and *.vercel.app addresses are not indexed.
+  if (!LIVE_HOST.test(req.headers.get("host") || "")) res.headers.set("X-Robots-Tag", "noindex");
+  return res;
 }
 
 // Every address except Next.js' own files and the static folders (their files keep their names).

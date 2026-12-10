@@ -25,6 +25,7 @@ const rules = JSON.parse(readFileSync("content/redirects.json", "utf8"));
 const ruleKey = (r) => (r.query ? `/?${new URLSearchParams(r.query)}` : r.source);
 const ruleFor = new Map(rules.map((r) => [ruleKey(r), r]));
 
+const NEW_FILES = new Set(["/apple-touch-icon.png", "/favicon.ico", "/sitemap.xml"]);
 const liveFinal = (url) => {
   let at = url;
   for (let i = 0; i < 6; i++) {
@@ -102,6 +103,7 @@ async function worker() {
       }
     } else if (live.status === 404) {
       if (got.status === 404 && !got.hops.length) out.ok++;
+      else if (NEW_FILES.has(url) && got.status === 200 && !got.hops.length) out.ok++; // favicon set and sitemap added at the root
       else if (got.status === 200 && got.hops.length && permanent) {
         out.guessed.push(`${url} → ${got.final}`);
         out.ok++;

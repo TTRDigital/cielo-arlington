@@ -3,7 +3,7 @@
  *
  *   SANITY_WRITE_TOKEN=... npm run seed              # only adds missing documents
  *   SANITY_WRITE_TOKEN=... npm run seed -- --force   # overwrites the CMS with the built-in content
- *   SANITY_WRITE_TOKEN=... npm run seed -- --only=page-868,page-location-vienna  # writes just these documents (replacing them)
+ *   SANITY_WRITE_TOKEN=... npm run seed -- --only=page-162,template-283  # writes just these documents (replacing them)
  *   npm run seed -- --dry-run                        # validates without writing
  *
  * Images stay where they are (public/wp-content/uploads, same URLs as the
@@ -13,12 +13,16 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-import { dataset, projectId } from "../sanity/env.ts";
+import { dataset, projectConfigured, projectId } from "../sanity/env.ts";
 const token = process.env.SANITY_WRITE_TOKEN;
 const force = process.argv.includes("--force");
 const dryRun = process.argv.includes("--dry-run");
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",").filter(Boolean);
 
+if (!projectConfigured) {
+  console.error("Pin Cielo's Sanity project ID in sanity/env.ts first (it still holds the placeholder).");
+  process.exit(1);
+}
 if (!token && !dryRun) {
   console.error("Set SANITY_WRITE_TOKEN (an Editor token from sanity.io/manage > API > Tokens).");
   process.exit(1);

@@ -1,0 +1,153 @@
+# Cielo Supper Club — cieloarlington.com
+
+The WordPress/Elementor site of Cielo Supper Club (Arlington, VA), rebuilt on Next.js with its
+content in Sanity. Every page prints the same HTML WordPress printed, with the same stylesheets,
+scripts, fonts and images at the same addresses, so it looks and behaves the same, and every
+text, link, image, list item and menu item is editable in the CMS.
+
+## How it works
+
+| Part | Where |
+| --- | --- |
+| Every public URL (pages, archives, 404, feed, sitemap) | `app/[[...path]]/route.ts` renders a document through `lib/site/render.ts` |
+| Site search (`/?s=words`) | `proxy.ts` → `app/search-results/` |
+| Content | Sanity (`sanity/`), editor at `/cms`. Built-in copy: `content/seed.json` (served until the CMS is connected, and whenever it cannot be reached) |
+| Page skeletons (`<head>`, scripts) | `lib/generated/shells.json` |
+| Theme, plugin and WordPress files, uploads | `public/wp-content`, `public/wp-includes` (original paths); inline styles as files in `public/assets/css` |
+| Contact form | `app/wp-admin/admin-ajax.php/route.ts`, `lib/lead.ts`, `lib/form-guard.ts` |
+| Redirects | `content/redirects.json` → `redirects.ts` (next.config) and `proxy.ts` (shortlinks); slug guessing in `lib/site/guess.ts` |
+
+A page is a tree of typed blocks (container, heading, text, button, image, gallery, icon list,
+form…). Each block keeps its original markup as a template with slots (`[[@text:title]]`,
+`[[@attr:link]]`, `[[@img:image]]`, `[[@items:items]]`, `[[@nav:dropdown]]` …); the renderer fills the
+slots from the block's fields. Header and the two footers are their own documents; menu items are
+editable and their "current page" classes are computed for each page. The response header
+`X-Content-Source` says where a page came from: `cms` or `built-in`.
+
+## Setup
+
+```bash
+npm install
+cp .env.example .env.local   # fill in what you have
+npm run dev                  # http://localhost:3000, editor at /cms
+```
+
+### Environment variables
+
+| Variable | For |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | The site's address (canonical URLs, sitemap, social images). Default `https://cieloarlington.com` |
+| `GHL_WEBHOOK_URL` | GoHighLevel inbound webhook for contact form leads |
+| `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Lead email through Resend (instead of, or as well as, the webhook) |
+| `FORM_TOKEN_SECRET` | Any long random string: signs the form's anti-spam token |
+| `SANITY_REVALIDATE_SECRET` | Secret of the Sanity publish webhook (`/api/revalidate`) |
+| `SANITY_WRITE_TOKEN` | Only on your machine, for `npm run seed` / `npm run sanity-cors` |
+| `NEXT_PUBLIC_CIELO_SANITY_DATASET` | Optional other dataset (default `production`) |
+| `SITE_CONTENT=local` | Optional: show the built-in copy instead of the CMS |
+
+Never commit a webhook URL, key or token. The Sanity project ID is pinned in `sanity/env.ts`;
+`NEXT_PUBLIC_SANITY_PROJECT_ID` is deliberately never read (the hosting account sets it for another site).
+
+### Connecting Sanity (not done yet)
+
+1. Put Cielo's project ID in `sanity/env.ts` (it holds a placeholder; until then `/cms` says so and the site serves the built-in copy).
+2. `SANITY_WRITE_TOKEN=… npm run seed` — loads `content/seed.json` (header and footers first, then pages, then settings). `-- --force` overwrites the CMS with the built-in copy; `-- --dry-run` validates only.
+3. `SANITY_WRITE_TOKEN=… npm run sanity-cors -- https://<project>.vercel.app` — allows `http://localhost:3000`, `https://cieloarlington.com`, `https://www.cieloarlington.com` and the Vercel address to open the editor (needs an admin token; otherwise add them in sanity.io/manage > API > CORS origins, with credentials).
+4. In sanity.io/manage > API > Webhooks: `POST https://cieloarlington.com/api/revalidate`, secret = `SANITY_REVALIDATE_SECRET`, so a publish shows at once (otherwise within 5 minutes).
+5. Check: `curl -sI https://<site>/ | grep -i x-content-source` → `cms`, then `npm run verify -- migration/crawl --fixed --server=https://<site>`.
+
+Images are not uploaded to Sanity: they stay in `public/wp-content/uploads/…` at their original
+addresses. An editor changes an image by pasting another path/URL or with the image field's upload.
+
+## Editing in /cms
+
+- **Pages**: each section and widget of the page, in order. Text, headings, button labels and links, images (with alt text), gallery pictures, list items.
+- **Header & menu**, **Footer (home page)**, **Footer (all other pages)**: logo, menu items (label, link, sub-items), phone, address, social links, quick links, copyright (`{year}` prints the current year).
+- **Site settings**: forms (success message or thank-you page, CRM tag), business schema (the restaurant's details for search engines: add opening hours and price range there).
+- **SEO** on every page: title, description, social image, robots.
+
+## Contact form
+
+The Fluent Forms form on `/contact-us/` is unchanged and still posts to `/wp-admin/admin-ajax.php`.
+The route answers in Fluent Forms' own format (success message / field errors with status 423), so
+the plugin's script behaves as before. A lead is delivered with labelled fields — Full Name, Email,
+Phone Number, Message — plus the page and the form name, to `GHL_WEBHOOK_URL` and/or by email
+(`RESEND_API_KEY` + `LEAD_EMAIL_TO`). If no destination is configured, or delivery fails, the visitor
+is told to call (571) 728-2444.
+
+Spam protection (`lib/form-guard.ts`, invisible): a hidden field people never fill, a signed token
+fetched after the page loads (too fast = bot, older than 3 hours = stale), content checks (link
+spam and the like) and 3 submissions per address per day. A blocked submission gets the normal
+success answer and is not delivered.
+
+Test (never against the real destination):
+
+```bash
+GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead FORM_TOKEN_SECRET=local-test-secret npm run start
+```
+
+```bash
+NODE_PATH=$(npm root -g) npm run form-test
+```
+
+The success message WordPress showed could not be read without sending a real lead; Fluent Forms'
+default ("Thank you for your message. We will get in touch with you shortly") is used and is editable
+in Site settings > Forms.
+
+## Redirects
+
+`npm run redirects` builds `content/redirects.json` from the live site's recorded answers
+(`scripts/probe-redirects.mjs` → `migration/crawl/probe.json`, 1,772 old and alternative URLs):
+
+- 242 path rules (`/home-2/` → `/`, `/index.php`, `/rss/`, `/page/1/`, attachment pages → their file), 301 in `next.config.ts`;
+- 279 shortlinks (`/?p=123`, `/?page_id=`, `/?attachment_id=`, `/?cat=`, `/?elementor_library=`), 301 in `proxy.ts`; an ID WordPress never published answers 404, as before;
+- slug guessing like WordPress: an unknown URL whose last part is (the start of) a page's slug goes to that page (`/anything/contact/` → `/contact-us/`);
+- WordPress' duplicate addresses of a page (`/EVENTS/`, `/events/page/2/`, `/events/embed/`, `/search/words/`) answered 200 on the old site; here they redirect permanently to the page. Feeds stay valid, empty RSS.
+
+`npm run redirect-test` (against `npm run start`) checks every probed URL against the live answer.
+The Redirection plugin is installed on the WordPress site; its list cannot be read from outside.
+If it holds rules for addresses not probed here, export them (Tools > Redirection > Export) and add them to `content/redirects.json`.
+
+## Migration scripts
+
+```bash
+npm run crawl -- migration/crawl        # crawl + mirror the live site (curl and Chrome via Playwright)
+npm run extract -- migration/crawl      # crawl → content/seed.json, shells, form fields (the ditto copy)
+npm run verify -- migration/crawl       # every crawled URL: identical canonical HTML, head included
+npm run favicons && npm run fixes       # launch fixes (below)
+npm run verify -- migration/crawl --fixed
+npm run build && npm run start
+npm run audit                           # or: npm run audit -- https://<deployment>
+npm run shots -- <out-dir>              # screenshots live vs clone, 1440px and 390px, pixel difference
+```
+
+`npm run verify` without `--fixed` passes only on a fresh `npm run extract` (before `npm run fixes`),
+because the fixes change the `<head>` on purpose.
+
+## Launch fixes (`scripts/fixes.ts`, idempotent)
+
+- One H1 per page: the hero heading of About Us, Contact Us and Gallery was an H2 (same look as H1).
+- "about us" → "About Us" (page title, browser tab, menu label; menus print capitals anyway).
+- The five pages are indexable (WordPress was set to discourage search engines); archives, search and 404 stay `noindex`. Any host other than cieloarlington.com answers `X-Robots-Tag: noindex` (`proxy.ts`), so previews are never indexed.
+- Meta description, canonical, Open Graph/Twitter tags and a 1200×630 social image (`public/og/`) per page.
+- Structured data per page: WebPage, WebSite (no search action) and Restaurant — name, phone, address, geo, cuisine (American, Spanish), menus (the PDFs of the site menu), reservations (OpenTable), logo, Instagram. Opening hours and price range are not on the website: add them in Site settings > Business schema.
+- Alt text on every photo; "Cielo Supper Club" on the logo; decorative graphics keep `alt=""`.
+- Footer copyright year is automatic.
+- Favicon set at the root (`favicon.ico`, 32/192/512 PNG, `apple-touch-icon.png`, `site.webmanifest`), drawn from the vector logo on the old icon's background.
+- Checked and nothing to change: no section is hidden on every breakpoint, nothing is shown twice between 768 and 1024px, header and footer links are at their final addresses, `<html lang>` and `<meta charset>` (first) are on every page.
+
+## What was verified
+
+| Check | Result |
+| --- | --- |
+| Canonical HTML, head included, before fixes (`npm run verify`) | 12/12 identical (5 pages, 4 archives, 404, 2 searches) — also against the production build |
+| Screenshots live vs clone, 1440px and 390px, before fixes | 20/20 identical (0 different pixels) |
+| Same, after fixes | 20/20 identical |
+| `npm run verify -- --fixed` after fixes | 12/12 |
+| Redirects on the production build | 1,772/1,772 URLs answer like the live site; all 521 rules tested |
+| Contact form in a browser, 1440px and 390px, local webhook catcher | all checks pass (validation, success, one lead with labelled fields, bots dropped, failure message) |
+| Unit tests (`npm test`) | 18/18 |
+| Audit on the local production build | 0 problems |
+
+Not done from the build environment: seeding Sanity and the `X-Content-Source: cms` check (no project
+ID or token), the audit on a Vercel preview (no deployment yet).

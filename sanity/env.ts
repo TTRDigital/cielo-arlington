@@ -8,3 +8,5 @@
 export const projectId = "TODO_SANITY_PROJECT_ID";
 export const dataset = process.env.NEXT_PUBLIC_CIELO_SANITY_DATASET || "production";
 export const apiVersion = "2025-02-19";
+/** False until the real project ID is pinned above: the site then serves its built-in copy (content/seed.json). */
+export const projectConfigured = /^[a-z0-9]{8}$/.test(projectId);

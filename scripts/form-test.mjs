@@ -91,7 +91,7 @@ for (const width of [1440, 390]) {
   );
   check(lead.form === "Contact Form" && /\/contact-us\/$/.test(lead.page_url || ""), `${width}px: form name and page`, `${lead.form} | ${lead.page_url}`);
   check(lead.phone === "+15715550123" && lead.first_name === "Test" && lead.last_name === "Visitor", `${width}px: name split and phone in E.164 for the CRM`, `${lead.phone}`);
-  await page.screenshot({ path: `${process.env.SHOT_DIR || "."}/form-${width}.png` }).catch(() => {});
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-${width}.png` }).catch(() => {});
   await context.close();
 }
 

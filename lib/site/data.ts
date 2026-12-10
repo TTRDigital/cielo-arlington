@@ -2,7 +2,7 @@ import "server-only";
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { apiVersion, dataset, projectId } from "@/sanity/env";
+import { apiVersion, dataset, projectConfigured, projectId } from "@/sanity/env";
 import { buildSiteData, normalizePath, resolvePath, resolveSearch, resolveSearchFrom, type SeedDoc } from "./local";
 import type { ArchiveDoc, BaseDoc, PageDoc, Resolved, SearchPageDoc, SiteData } from "./render";
 
@@ -11,7 +11,7 @@ export const REVALIDATE_SECONDS = 300;
 
 async function sanity<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
   // Until the project ID is pinned in sanity/env.ts the built-in copy is served.
-  if (!/^[a-z0-9]{8}$/.test(projectId)) return null;
+  if (!projectConfigured) return null;
   const search = new URLSearchParams({ query, perspective: "published" });
   for (const [k, v] of Object.entries(params)) search.set(`$${k}`, JSON.stringify(v));
   const url = `https://${projectId}.apicdn.sanity.io/v${apiVersion}/data/query/${dataset}?${search}`;

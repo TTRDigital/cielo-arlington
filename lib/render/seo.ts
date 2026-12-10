@@ -1,6 +1,6 @@
 import { escapeAttr, escapeHtml } from "./html.ts";
 
-/** Yoast-style head tags. Every field is optional; empty ones are skipped. */
+/** Head tags for search engines and social networks. Every field is optional; empty ones are skipped. */
 export type Seo = {
   title?: string;
   description?: string;
@@ -24,7 +24,7 @@ export type Seo = {
   twitterCard?: string;
   twitterTitle?: string;
   twitterMisc?: { _key?: string; label?: string; data?: string }[];
-  /** JSON-LD graph (Yoast schema), printed as is. */
+  /** JSON-LD graph, printed as is (its Organization node is filled from Site settings > Business schema). */
   schema?: string;
 };
 
@@ -34,9 +34,8 @@ const name = (n: string, v?: string) => (v ? `<meta name="${n}" content="${escap
 type Node = Record<string, unknown>;
 
 /**
- * Yoast's graph, with the Organization replaced by the business details from
- * Site settings (Restaurant: phone, address, hours, menus, reservations...). The site
- * search action is removed from the stored graphs by scripts/fixes.ts.
+ * The page's graph, with the Organization node replaced by the business details from
+ * Site settings (Restaurant: phone, address, cuisine, menus, reservations...).
  */
 export function upgradeSchema(schema: string | undefined, business?: string): string | undefined {
   if (!schema || !business) return schema;
@@ -83,7 +82,7 @@ export function renderSeo(seo: Seo | undefined, origin?: string, business?: stri
     name("twitter:card", s.twitterCard),
     name("twitter:title", s.twitterTitle),
     ...(s.twitterMisc || []).flatMap((m, i) => [name(`twitter:label${i + 1}`, m.label), name(`twitter:data${i + 1}`, m.data)]),
-    s.schema ? `<script type="application/ld+json" class="yoast-schema-graph">${s.schema.replace(/<\/script/gi, "<\\/script")}</script>` : "",
+    s.schema ? `<script type="application/ld+json">${s.schema.replace(/<\/script/gi, "<\\/script")}</script>` : "",
   ];
   return out.filter(Boolean).join("\n");
 }
