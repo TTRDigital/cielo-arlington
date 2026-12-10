@@ -18,13 +18,13 @@ const submit = (over: Partial<Parameters<typeof guardSubmission>[0]> = {}) =>
 
 test.beforeEach(() => resetRateLimit());
 
-test("a normal patient submission goes through", () => assert.equal(submit(), null));
-test("a patient with no comments and a plain number goes through", () =>
+test("a normal guest submission goes through", () => assert.equal(submit(), null));
+test("a guest with no comments and a plain number goes through", () =>
   assert.equal(submit({ fields: { "Full Name": "Li Wei", "Email Address": "li@gmail.com", "Phone Number": "7035550142", "Preferred Callback Time": "Evening", Comments: "" } }), null));
 test("accented and Spanish text goes through", () =>
   assert.equal(submit({ fields: { ...patient, "Full Name": "José Peña", Comments: "Necesito una cita para limpieza dental, gracias." } }), null));
 
-test("patients writing in Persian, Arabic, Korean and Chinese go through", () => {
+test("guests writing in Persian, Arabic, Korean and Chinese go through", () => {
   const msgs: [string, string][] = [
     ["سارا احمدی", "سلام، برای تمیز کردن دندان و معاینه وقت می‌خواهم. ممنون"],
     ["محمد العلي", "مرحبا، أريد حجز موعد لفحص الأسنان وتنظيفها. شكرا"],
@@ -90,7 +90,7 @@ test("blocked submissions are logged without personal details", () => {
 });
 
 test("page markup gets the hidden fields and the token script, once per form", () => {
-  const html = '<body><form class="elementor-form" method="post" name="Contact Form"><input name="post_id"></form></body>';
+  const html = '<body><form data-form_id="3" id="fluentform_3" class="frm-fluent-form fluent_form_3 ff-el-form-top" method="POST"><input name="email"></form></body>';
   const out = withFormGuard(html);
   assert.match(out, /name="ttr_ft"/);
   assert.match(out, /name="website_url"[^>]*tabindex="-1"/);
