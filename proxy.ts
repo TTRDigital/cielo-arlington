@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import wordpress from "./content/redirects.json" with { type: "json" };
 
 /**
- * WordPress shortlinks (/?p=123, /?page_id=123, /?author=1, /?cat=1) answered by the old site with
+ * WordPress shortlinks (/?p=123, /?page_id=123, /?attachment_id=123, /?cat=1, /?elementor_library=name) answered by the old site with
  * a 301 to the page. They are handled here rather than in next.config.ts,
  * because config redirects carry the query string over to the destination
  * (/?page_id=162 would redirect to /about-us/?page_id=162).
@@ -15,6 +15,8 @@ for (const r of wordpress as Row[]) {
   const [[key, value]] = Object.entries(r.query);
   shortlinks.set(`${key}=${value}`, r.destination);
 }
+
+const POST_KEYS = new Set(["p", "page_id", "attachment_id", "author", "cat"]);
 
 /** Site search: /?s=words is answered by /search-results/. */
 function searchRewrite(req: NextRequest) {
@@ -49,12 +51,16 @@ export function proxy(req: NextRequest) {
   if (slash) return slash;
   const { searchParams, pathname } = req.nextUrl;
   if (pathname === "/") {
-    for (const key of ["p", "page_id", "author", "cat"]) {
+    for (const key of ["p", "page_id", "attachment_id", "author", "cat", "elementor_library"]) {
       const value = searchParams.get(key);
       const destination = value != null ? shortlinks.get(`${key}=${value}`) : undefined;
       if (destination) return NextResponse.redirect(new URL(destination, req.url), 301);
+      // An ID WordPress never published (or a draft): its "not found" page, as on the old site.
+      if (value != null && POST_KEYS.has(key)) return NextResponse.rewrite(new URL("/not-found-404/", req.url));
     }
   }
+  // Next.js would serve the home page at /index.
+  if (/^\/index\/?$/.test(pathname)) return NextResponse.rewrite(new URL("/not-found-404/", req.url));
   return searchRewrite(req) || NextResponse.next();
 }
 

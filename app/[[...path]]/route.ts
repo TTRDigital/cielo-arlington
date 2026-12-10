@@ -20,20 +20,34 @@ export async function generateStaticParams() {
   return paths.map((p) => ({ path: p.path.split("/").filter(Boolean) }));
 }
 
-/** WordPress' own sitemap address and the one most tools try first. */
-const SITEMAPS = new Set(["sitemap.xml", "wp-sitemap.xml"]);
+const permanent = (to: string) => new Response(null, { status: 301, headers: { Location: to } });
 
 export async function GET(_req: Request, ctx: { params: Promise<{ path?: string[] }> }) {
   const { path: segments = [] } = await ctx.params;
   const site = await getSite();
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || site.settings.siteUrl || "https://cieloarlington.com").replace(/\/$/, "");
 
-  if (segments.length === 1 && SITEMAPS.has(segments[0])) return xml(sitemapXml(origin, await allPaths(site.fromCms)));
-  // Site feed and WordPress' per-page comment feeds (/about-us/feed/): valid, empty RSS (the site has no posts).
-  if (segments[segments.length - 1] === "feed" && (segments.length === 1 || (await resolve(`/${segments.slice(0, -1).join("/")}/`, site.fromCms))?.kind === "page")) {
+  if (segments.length === 1 && segments[0] === "sitemap.xml") return xml(sitemapXml(origin, await allPaths(site.fromCms)));
+
+  // WordPress answers these duplicate addresses of a page with the page itself. Here:
+  const last = segments[segments.length - 1];
+  const before = segments[segments.length - 2];
+  const exists = async (parts: string[]) => {
+    if (!parts.length) return true;
+    const found = await resolve(`/${parts.join("/")}/`, site.fromCms);
+    return !!found && found.kind !== "notFound";
+  };
+  // - feeds (/feed/, /feed/atom/, /comments/feed/, /about-us/feed/, /author/cielo/feed/): valid, empty RSS (the site has no posts);
+  const feedBase = last === "feed" ? segments.slice(0, -1) : before === "feed" && ["atom", "rss", "rss2", "rdf"].includes(last) ? segments.slice(0, -2) : null;
+  if (feedBase && ((feedBase.length === 1 && feedBase[0] === "comments") || (await exists(feedBase)))) {
     const rows = await allPaths(site.fromCms);
     return xml(feedXml(origin, rows.map((r) => r.modified || "").sort().pop()), "application/rss+xml; charset=UTF-8");
   }
+  // - /about-us/page/2/, /page/2/ and /about-us/embed/: one permanent redirect to the page;
+  const dupBase = before === "page" && /^\d+$/.test(last) ? segments.slice(0, -2) : last === "embed" && segments.length > 1 ? segments.slice(0, -1) : null;
+  if (dupBase && (await exists(dupBase))) return permanent(`/${dupBase.map((p) => `${p}/`).join("")}`);
+  // - /search/words/: the search page.
+  if (segments.length === 2 && segments[0] === "search") return permanent(`/?s=${segments[1]}`);
 
   let path: string;
   try {
@@ -46,7 +60,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ path?: string[
   if (resolved.kind === "notFound") {
     // WordPress sends an unknown address whose last part matches a page to that page.
     const target = guessRedirect(path, await allPaths(site.fromCms));
-    if (target) return new Response(null, { status: 301, headers: { Location: target } });
+    if (target) return permanent(target);
   }
   const html = withFormGuard(renderDocument(resolved, site.data, path, { projectId, dataset, origin }));
   return new Response(html, {

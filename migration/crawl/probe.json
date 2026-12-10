@@ -1,0 +1,7090 @@
+{
+ "/menus/": {
+  "status": 404,
+  "location": ""
+ },
+ "/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/food-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/drinks/": {
+  "status": 404,
+  "location": ""
+ },
+ "/drink-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/food/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cocktails/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cocktail-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/beverage-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/wine/": {
+  "status": 404,
+  "location": ""
+ },
+ "/wine-list/": {
+  "status": 404,
+  "location": ""
+ },
+ "/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/dinner/": {
+  "status": 404,
+  "location": ""
+ },
+ "/dinner-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/brunch-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/lunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/dessert/": {
+  "status": 404,
+  "location": ""
+ },
+ "/dessert-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/desserts/": {
+  "status": 404,
+  "location": ""
+ },
+ "/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/happy-hour-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/late-night/": {
+  "status": 404,
+  "location": ""
+ },
+ "/late-night-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/reserve/": {
+  "status": 404,
+  "location": ""
+ },
+ "/reservation/": {
+  "status": 404,
+  "location": ""
+ },
+ "/book/": {
+  "status": 404,
+  "location": ""
+ },
+ "/booking/": {
+  "status": 404,
+  "location": ""
+ },
+ "/book-a-table/": {
+  "status": 404,
+  "location": ""
+ },
+ "/book-now/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/": {
+  "status": 200,
+  "location": ""
+ },
+ "/table/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/": {
+  "status": 200,
+  "location": ""
+ },
+ "/contactus/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about/": {
+  "status": 404,
+  "location": ""
+ },
+ "/aboutus/": {
+  "status": 404,
+  "location": ""
+ },
+ "/our-story/": {
+  "status": 404,
+  "location": ""
+ },
+ "/story/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/": {
+  "status": 200,
+  "location": ""
+ },
+ "/team/": {
+  "status": 404,
+  "location": ""
+ },
+ "/chef/": {
+  "status": 404,
+  "location": ""
+ },
+ "/event/": {
+  "status": 404,
+  "location": ""
+ },
+ "/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/private-dining/": {
+  "status": 404,
+  "location": ""
+ },
+ "/private-event/": {
+  "status": 404,
+  "location": ""
+ },
+ "/event-request/": {
+  "status": 404,
+  "location": ""
+ },
+ "/event-inquiry/": {
+  "status": 404,
+  "location": ""
+ },
+ "/catering/": {
+  "status": 404,
+  "location": ""
+ },
+ "/parties/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events-request/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/": {
+  "status": 200,
+  "location": ""
+ },
+ "/photos/": {
+  "status": 404,
+  "location": ""
+ },
+ "/party/": {
+  "status": 404,
+  "location": ""
+ },
+ "/photo-gallery/": {
+  "status": 404,
+  "location": ""
+ },
+ "/images/": {
+  "status": 404,
+  "location": ""
+ },
+ "/home/": {
+  "status": 404,
+  "location": ""
+ },
+ "/home-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/homepage/": {
+  "status": 404,
+  "location": ""
+ },
+ "/index/": {
+  "status": 404,
+  "location": ""
+ },
+ "/location/": {
+  "status": 404,
+  "location": ""
+ },
+ "/locations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/directions/": {
+  "status": 404,
+  "location": ""
+ },
+ "/hours/": {
+  "status": 404,
+  "location": ""
+ },
+ "/hours-location/": {
+  "status": 404,
+  "location": ""
+ },
+ "/visit/": {
+  "status": 404,
+  "location": ""
+ },
+ "/find-us/": {
+  "status": 404,
+  "location": ""
+ },
+ "/careers/": {
+  "status": 404,
+  "location": ""
+ },
+ "/jobs/": {
+  "status": 404,
+  "location": ""
+ },
+ "/press/": {
+  "status": 404,
+  "location": ""
+ },
+ "/news/": {
+  "status": 404,
+  "location": ""
+ },
+ "/blog/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gift-cards/": {
+  "status": 404,
+  "location": ""
+ },
+ "/giftcards/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gift-card/": {
+  "status": 404,
+  "location": ""
+ },
+ "/shop/": {
+  "status": 404,
+  "location": ""
+ },
+ "/order/": {
+  "status": 404,
+  "location": ""
+ },
+ "/order-online/": {
+  "status": 404,
+  "location": ""
+ },
+ "/faq/": {
+  "status": 404,
+  "location": ""
+ },
+ "/faqs/": {
+  "status": 404,
+  "location": ""
+ },
+ "/privacy-policy/": {
+  "status": 404,
+  "location": ""
+ },
+ "/privacy/": {
+  "status": 404,
+  "location": ""
+ },
+ "/terms/": {
+  "status": 404,
+  "location": ""
+ },
+ "/terms-of-service/": {
+  "status": 404,
+  "location": ""
+ },
+ "/terms-and-conditions/": {
+  "status": 404,
+  "location": ""
+ },
+ "/accessibility/": {
+  "status": 404,
+  "location": ""
+ },
+ "/sitemap/": {
+  "status": 404,
+  "location": ""
+ },
+ "/newsletter/": {
+  "status": 404,
+  "location": ""
+ },
+ "/subscribe/": {
+  "status": 404,
+  "location": ""
+ },
+ "/music/": {
+  "status": 404,
+  "location": ""
+ },
+ "/djs/": {
+  "status": 404,
+  "location": ""
+ },
+ "/dj/": {
+  "status": 404,
+  "location": ""
+ },
+ "/nightlife/": {
+  "status": 404,
+  "location": ""
+ },
+ "/vip/": {
+  "status": 404,
+  "location": ""
+ },
+ "/bottle-service/": {
+  "status": 404,
+  "location": ""
+ },
+ "/supper-club/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo-supper-club/": {
+  "status": 404,
+  "location": ""
+ },
+ "/arlington/": {
+  "status": 404,
+  "location": ""
+ },
+ "/clarendon/": {
+  "status": 404,
+  "location": ""
+ },
+ "/sample-page/": {
+  "status": 404,
+  "location": ""
+ },
+ "/hello-world/": {
+  "status": 404,
+  "location": ""
+ },
+ "/thank-you/": {
+  "status": 404,
+  "location": ""
+ },
+ "/thanks/": {
+  "status": 404,
+  "location": ""
+ },
+ "/login/": {
+  "status": 302,
+  "location": "https://cieloarlington.com/wp-login.php"
+ },
+ "/admin/": {
+  "status": 302,
+  "location": "https://cieloarlington.com/wp-admin/"
+ },
+ "/dashboard/": {
+  "status": 302,
+  "location": "https://cieloarlington.com/wp-admin/"
+ },
+ "/cart/": {
+  "status": 404,
+  "location": ""
+ },
+ "/checkout/": {
+  "status": 404,
+  "location": ""
+ },
+ "/my-account/": {
+  "status": 404,
+  "location": ""
+ },
+ "/search/": {
+  "status": 404,
+  "location": ""
+ },
+ "/specials/": {
+  "status": 404,
+  "location": ""
+ },
+ "/offers/": {
+  "status": 404,
+  "location": ""
+ },
+ "/whats-on/": {
+  "status": 404,
+  "location": ""
+ },
+ "/calendar/": {
+  "status": 404,
+  "location": ""
+ },
+ "/experience/": {
+  "status": 404,
+  "location": ""
+ },
+ "/venue/": {
+  "status": 404,
+  "location": ""
+ },
+ "/lounge/": {
+  "status": 404,
+  "location": ""
+ },
+ "/bar/": {
+  "status": 404,
+  "location": ""
+ },
+ "/restaurant/": {
+  "status": 404,
+  "location": ""
+ },
+ "/dining/": {
+  "status": 404,
+  "location": ""
+ },
+ "/kitchen/": {
+  "status": 404,
+  "location": ""
+ },
+ "/reviews/": {
+  "status": 404,
+  "location": ""
+ },
+ "/testimonials/": {
+  "status": 404,
+  "location": ""
+ },
+ "/social/": {
+  "status": 404,
+  "location": ""
+ },
+ "/instagram/": {
+  "status": 404,
+  "location": ""
+ },
+ "/opentable/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/EVENTS/": {
+  "status": 200,
+  "location": ""
+ },
+ "/Events/": {
+  "status": 200,
+  "location": ""
+ },
+ "/events.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/events.php": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/index.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/events/page/2/": {
+  "status": 200,
+  "location": ""
+ },
+ "/events/embed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/events/amp/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/events-2/": {
+  "status": 404,
+  "location": ""
+ },
+ "/even/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/contact-us/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/gallery/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/menu/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/pages/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/home/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/cielo/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/restaurant/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/en/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/arlington/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/page/events/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/contact-us": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/CONTACT-US/": {
+  "status": 200,
+  "location": ""
+ },
+ "/contact-us.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/Contact-us/": {
+  "status": 200,
+  "location": ""
+ },
+ "/contact-us.php": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/contact-us/index.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/page/2/": {
+  "status": 200,
+  "location": ""
+ },
+ "/contact-us/amp/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/embed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/contact-us/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/contact-us-2/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact_us/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/events/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/gallery/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/menu/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/pages/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/home/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/cielo/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/restaurant/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/en/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/page/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/arlington/contact-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/gallery": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/GALLERY/": {
+  "status": 200,
+  "location": ""
+ },
+ "/Gallery/": {
+  "status": 200,
+  "location": ""
+ },
+ "/gallery.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/gallery/index.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery.php": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/page/2/": {
+  "status": 200,
+  "location": ""
+ },
+ "/gallery/embed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/gallery/amp/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/galle/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery-2/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/events/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/contact-us/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/menu/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/home/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/pages/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/cielo/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/restaurant/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/en/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/arlington/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/page/gallery/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/about-us": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/ABOUT-US/": {
+  "status": 200,
+  "location": ""
+ },
+ "/About-us/": {
+  "status": 200,
+  "location": ""
+ },
+ "/about-us.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us.php": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/index.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/about-us/amp/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/page/2/": {
+  "status": 200,
+  "location": ""
+ },
+ "/about-us/embed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/about-us/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/about-us-2/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about_us/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/about-/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/events/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/menu/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/pages/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/home/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/cielo/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/restaurant/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/en/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/arlington/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/page/about-us/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/about-us/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/menu/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/pages/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/home/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/restaurant/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/en/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/arlington/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/page/menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/menu/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/pages/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/home/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/restaurant/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/en/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/arlington/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/page/reservations/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/about-us/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/events/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/menu/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/gallery/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/pages/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/home/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/cielo/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/restaurant/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/arlington/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/en/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/page/contact/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/about-us/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/contact-us/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/events/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/gallery/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/menu/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/pages/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/home/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/cielo/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/restaurant/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/en/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/arlington/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/page/about/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/about-us/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/menu/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/pages/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/home/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/restaurant/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/en/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/arlington/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/page/private-events/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/menu/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/pages/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/home/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/restaurant/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/en/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/arlington/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/page/brunch/": {
+  "status": 404,
+  "location": ""
+ },
+ "/about-us/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/contact-us/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/events/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/gallery/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/menu/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/pages/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/home/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/restaurant/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/en/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/arlington/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/page/happy-hour/": {
+  "status": 404,
+  "location": ""
+ },
+ "/index.php": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/index.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/home.html": {
+  "status": 404,
+  "location": ""
+ },
+ "/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/rss/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/feed/"
+ },
+ "/rss2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/feed/"
+ },
+ "/atom/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/feed/atom/"
+ },
+ "/feed/atom/": {
+  "status": 200,
+  "location": ""
+ },
+ "/comments/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/sitemap.xml": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-sitemap.xml"
+ },
+ "/sitemap_index.xml": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-sitemap.xml": {
+  "status": 404,
+  "location": ""
+ },
+ "/page-sitemap.xml": {
+  "status": 404,
+  "location": ""
+ },
+ "/robots.txt": {
+  "status": 200,
+  "location": ""
+ },
+ "/favicon.ico": {
+  "status": 302,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/cielo-favicon-150x150.png"
+ },
+ "/wp-login.php": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-admin/": {
+  "status": 403,
+  "location": ""
+ },
+ "/wp-json/": {
+  "status": 200,
+  "location": ""
+ },
+ "/category/uncategorized/": {
+  "status": 200,
+  "location": ""
+ },
+ "/category/uncategorized/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/category/news/": {
+  "status": 404,
+  "location": ""
+ },
+ "/author/cielo/": {
+  "status": 200,
+  "location": ""
+ },
+ "/tag/cielo/": {
+  "status": 404,
+  "location": ""
+ },
+ "/author/cielo/feed/": {
+  "status": 200,
+  "location": ""
+ },
+ "/author/admin/": {
+  "status": 404,
+  "location": ""
+ },
+ "/page/2/": {
+  "status": 200,
+  "location": ""
+ },
+ "/page/1/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/2026/": {
+  "status": 404,
+  "location": ""
+ },
+ "/2026/06/": {
+  "status": 404,
+  "location": ""
+ },
+ "/2026/08/": {
+  "status": 404,
+  "location": ""
+ },
+ "/blog/page/2/": {
+  "status": 404,
+  "location": ""
+ },
+ "/?s=menu": {
+  "status": 200,
+  "location": ""
+ },
+ "/search/menu/": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/": {
+  "status": 403,
+  "location": ""
+ },
+ "/wp-content/uploads/": {
+  "status": 403,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/": {
+  "status": 403,
+  "location": ""
+ },
+ "/.well-known/security.txt": {
+  "status": 404,
+  "location": ""
+ },
+ "/apple-touch-icon.png": {
+  "status": 404,
+  "location": ""
+ },
+ "/ads.txt": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=1": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=3": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=2": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=4": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=5": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=6": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=default-kit"
+ },
+ "/?p=7": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=8": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=9": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=10": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=11": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=12": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=13": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=14": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=15": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=16": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=16"
+ },
+ "/?p=17": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=18": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=19": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=20": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=21": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=22": {
+  "status": 301,
+  "location": "https://cieloarlington.com/icon-humburger/"
+ },
+ "/?p=23": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=24": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=25": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=26": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=27": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=elementor-footer-27"
+ },
+ "/?p=28": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=29": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=30": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=31": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=31"
+ },
+ "/?p=32": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=32"
+ },
+ "/?p=33": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=34": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=35": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=35"
+ },
+ "/?p=36": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=37": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=37"
+ },
+ "/?p=38": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=39": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=40": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=41": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=42": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=43": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=44": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=45": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=46": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=47": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=48": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=49": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=50": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=51": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=52": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=53": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=54": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=55": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=56": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=57": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=off-canvas"
+ },
+ "/?p=58": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=58"
+ },
+ "/?p=59": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=60": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=61": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=62": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=63": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=64": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=65": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=66": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=67": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=68": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=70": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=69": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=71": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=72": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=73": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=74": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=75": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=76": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=77": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=78": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=79": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=80": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=81": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=82": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=83": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=84": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=85": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=86": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=87": {
+  "status": 404,
+  "location": ""
+ },
+ "/xmlrpc.php": {
+  "status": 0,
+  "location": ""
+ },
+ "/?p=88": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=89": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=90": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=91": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=92": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=93": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=94": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=95": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=96": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=97": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=98": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=99": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=100": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=101": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=102": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=103": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=104": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=105": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=106": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=107": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=108": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=109": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=110": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=111": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=112": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=113": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=115": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=114": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=116": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=118": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=117": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=119": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=120": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=121": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=122": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=123": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=124": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=125": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=126": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=127": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=128": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=129": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=130": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=131": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=132": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=133": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=134": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=135": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=136": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=137": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=138": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=139": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=140": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=141": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=142": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=143": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=144": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=145": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=146": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=147": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=148": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=149": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=150": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=151": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=152": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=153": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=154": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=155": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=156": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=157": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=158": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=160": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=159": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=161": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=163": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=162": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/?p=165": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=164": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=166": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=167": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=168": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=171": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/frame-1984078628/"
+ },
+ "/?p=170": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=169": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=172": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/frame-1984078629/"
+ },
+ "/?p=174": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/hero-element-2/"
+ },
+ "/?p=173": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=175": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/hero-element/"
+ },
+ "/?p=176": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/hero-element-2-2/"
+ },
+ "/?p=177": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/about-img/"
+ },
+ "/?p=178": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/frame-1984078628-1/"
+ },
+ "/?p=179": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/about-cover/"
+ },
+ "/?p=180": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/frame-1984078629-1/"
+ },
+ "/?p=181": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=182": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=183": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=184": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/image-3/"
+ },
+ "/?p=185": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=186": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=187": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=188": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-82739412/"
+ },
+ "/?p=189": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-617823/"
+ },
+ "/?p=190": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/element-7628321/"
+ },
+ "/?p=191": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=192": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=193": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=194": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=195": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=196": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=197": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-98234873/"
+ },
+ "/?p=198": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=200": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=199": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=201": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=202": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=204": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/group-1597881229/"
+ },
+ "/?p=203": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=205": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=206": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/group-1000009394/"
+ },
+ "/?p=207": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=208": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=209": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=210": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=212": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=211": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=213": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=215": {
+  "status": 301,
+  "location": "https://cieloarlington.com/9dfa5025-d581-495b-bf3b-7b81edde2e74/"
+ },
+ "/?p=214": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=216": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=217": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=218": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=219": {
+  "status": 301,
+  "location": "https://cieloarlington.com/1be4ebe5-8a79-4c16-9542-e7f3d934f57a/"
+ },
+ "/?p=220": {
+  "status": 301,
+  "location": "https://cieloarlington.com/8c29d5c3-0ceb-478a-b20e-0e2f6ca8e6c5/"
+ },
+ "/?p=221": {
+  "status": 301,
+  "location": "https://cieloarlington.com/22b03116-dea9-4e8c-ba15-861605fffaa4/"
+ },
+ "/?p=222": {
+  "status": 301,
+  "location": "https://cieloarlington.com/6cf141de-579e-4ae4-ad9a-b5c90c4e7880/"
+ },
+ "/?p=223": {
+  "status": 301,
+  "location": "https://cieloarlington.com/92c92cb6-b049-409b-90e5-4c629735e3d9/"
+ },
+ "/?p=224": {
+  "status": 301,
+  "location": "https://cieloarlington.com/fa71aae5-56d1-4c84-9944-0aaf339a6713/"
+ },
+ "/?p=225": {
+  "status": 301,
+  "location": "https://cieloarlington.com/d87cb8c0-00ad-4438-a048-3554dee7d66f/"
+ },
+ "/?p=226": {
+  "status": 301,
+  "location": "https://cieloarlington.com/10e7bba1-c273-4c98-bb53-1e7e499ea9fa/"
+ },
+ "/?p=227": {
+  "status": 301,
+  "location": "https://cieloarlington.com/1e3a8af2-f9c9-4fae-8f21-3fd2719fc725/"
+ },
+ "/?p=228": {
+  "status": 301,
+  "location": "https://cieloarlington.com/0846cc6f-8260-4be6-b240-1d759ce7f79d/"
+ },
+ "/?p=229": {
+  "status": 301,
+  "location": "https://cieloarlington.com/ab332c4c-fef9-4ae3-8b4c-fe196a6f083a/"
+ },
+ "/?p=230": {
+  "status": 301,
+  "location": "https://cieloarlington.com/8d203bf1-8fbf-4c29-b5de-60c6d8411594/"
+ },
+ "/?p=231": {
+  "status": 301,
+  "location": "https://cieloarlington.com/beeab830-27eb-407f-accf-dad313e029e6/"
+ },
+ "/?p=232": {
+  "status": 301,
+  "location": "https://cieloarlington.com/f4f5082c-44e7-4a0b-9dee-5f73dc7654a7/"
+ },
+ "/?p=233": {
+  "status": 301,
+  "location": "https://cieloarlington.com/5cbf5a25-6cd8-4425-b990-5eb9a45c99b3/"
+ },
+ "/?p=234": {
+  "status": 301,
+  "location": "https://cieloarlington.com/b6d4b92e-9002-4613-97fc-5144fb93751e/"
+ },
+ "/?p=235": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=236": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=237": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=238": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/group-1000009394-2/"
+ },
+ "/?p=239": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/element-8127631/"
+ },
+ "/?p=240": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=241": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/element-891723/"
+ },
+ "/?p=242": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=243": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=244": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=245": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-8929323/"
+ },
+ "/?p=247": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=248": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=246": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=249": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/?p=250": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=252": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/attachment/img-8929323-2/"
+ },
+ "/?p=251": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=253": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/attachment/img-812936213/"
+ },
+ "/?p=254": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/attachment/img-919239823/"
+ },
+ "/?p=255": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=256": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=257": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=258": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=259": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=260": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=261": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=262": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=263": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=264": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/?p=265": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=266": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=267": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/map/"
+ },
+ "/?p=268": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=269": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=270": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=271": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=272": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=273": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=274": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=275": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=276": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=277": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=278": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=279": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=280": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=281": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=283": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=footer-2"
+ },
+ "/?p=282": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=284": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=285": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=285"
+ },
+ "/?p=286": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=287": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=288": {
+  "status": 301,
+  "location": "https://cieloarlington.com/footer-icon-1/"
+ },
+ "/?p=289": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=289"
+ },
+ "/?p=290": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=290"
+ },
+ "/?p=292": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=291": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=293": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=294": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=295": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=296": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=297": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=298": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=299": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=300": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=301": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=302": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=303": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=304": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=305": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=306": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=307": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=308": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=309": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=310": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=311": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=312": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=313": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=314": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=315": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=316": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=317": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=318": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=319": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=320": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=321": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=322": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=323": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=324": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=325": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=326": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=327": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=328": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=329": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=330": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=331": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=332": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=333": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=334": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=335": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=336": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=337": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=338": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=339": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=340": {
+  "status": 301,
+  "location": "https://cieloarlington.com/94bf9530-41ff-4f32-8d58-baa6fb987a6a/"
+ },
+ "/?p=341": {
+  "status": 301,
+  "location": "https://cieloarlington.com/67a5f3c5-718e-4add-b576-24fe27be843f/"
+ },
+ "/?p=342": {
+  "status": 301,
+  "location": "https://cieloarlington.com/f756768a-981b-425f-b02d-c0b14ccb7423/"
+ },
+ "/?p=343": {
+  "status": 301,
+  "location": "https://cieloarlington.com/499c41c1-0f59-43c3-87d9-9388a32fd42c/"
+ },
+ "/?p=344": {
+  "status": 301,
+  "location": "https://cieloarlington.com/6f0aaad2-bbeb-461c-929f-f80cd4be21e5/"
+ },
+ "/?p=345": {
+  "status": 301,
+  "location": "https://cieloarlington.com/3c6d9558-679a-482b-b2ee-4c1495042466/"
+ },
+ "/?p=346": {
+  "status": 301,
+  "location": "https://cieloarlington.com/67a5f3c5-718e-4add-b576-24fe27be843f-1/"
+ },
+ "/?p=347": {
+  "status": 301,
+  "location": "https://cieloarlington.com/0e886e9c-3911-43f4-903f-a93339a5f26f/"
+ },
+ "/?p=348": {
+  "status": 301,
+  "location": "https://cieloarlington.com/42b16c74-62ec-4ab2-939f-b7e4b822d6ef/"
+ },
+ "/?p=349": {
+  "status": 301,
+  "location": "https://cieloarlington.com/e630b468-efa6-4819-9455-9a68eb5be323/"
+ },
+ "/?p=350": {
+  "status": 301,
+  "location": "https://cieloarlington.com/90eda9f8-6dbe-425e-85b6-8c0623bf00ad/"
+ },
+ "/?p=351": {
+  "status": 301,
+  "location": "https://cieloarlington.com/90425179-cddc-4951-a0fe-d57051620f1f/"
+ },
+ "/?p=352": {
+  "status": 301,
+  "location": "https://cieloarlington.com/67a5f3c5-718e-4add-b576-24fe27be843f-2/"
+ },
+ "/?p=353": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=354": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=355": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=356": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=357": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=358": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=359": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=360": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=361": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=362": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=364": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=363": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=365": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=366": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=367": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=368": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=header"
+ },
+ "/?p=369": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=371": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/?p=370": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=372": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=374": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=373": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=375": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=376": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=378": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=377": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=379": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=380": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=381": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=382": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=383": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=384": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=385": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=386": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=387": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=388": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=389": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=390": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=391": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=392": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=393": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=394": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=395": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=396": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=397": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=398": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=399": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=400": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=401": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=402": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=404": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=403": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=405": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=407": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=406": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=408": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=410": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=409": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=411": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=413": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=412": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=414": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=415": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=416": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=417": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=418": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=419": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=420": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00713/"
+ },
+ "/?p=422": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00742/"
+ },
+ "/?p=421": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00714/"
+ },
+ "/?p=423": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00793/"
+ },
+ "/?p=425": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00833/"
+ },
+ "/?p=424": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00823/"
+ },
+ "/?p=426": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00838/"
+ },
+ "/?p=428": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00874/"
+ },
+ "/?p=427": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00850/"
+ },
+ "/?p=429": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00884/"
+ },
+ "/?p=430": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00901/"
+ },
+ "/?p=431": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00942/"
+ },
+ "/?p=432": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc00947/"
+ },
+ "/?p=434": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc01045/"
+ },
+ "/?p=433": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc01009/"
+ },
+ "/?p=435": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc01056/"
+ },
+ "/?p=436": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc01096/"
+ },
+ "/?p=437": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc01171/"
+ },
+ "/?p=438": {
+  "status": 301,
+  "location": "https://cieloarlington.com/dsc01210/"
+ },
+ "/?p=439": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy00008/"
+ },
+ "/?p=440": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy00011/"
+ },
+ "/?p=441": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy00032/"
+ },
+ "/?p=443": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy09840/"
+ },
+ "/?p=442": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy09838/"
+ },
+ "/?p=444": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy09865/"
+ },
+ "/?p=445": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy09890/"
+ },
+ "/?p=446": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy09900/"
+ },
+ "/?p=447": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy09972/"
+ },
+ "/?p=448": {
+  "status": 301,
+  "location": "https://cieloarlington.com/roy09980/"
+ },
+ "/?p=449": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=450": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=451": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=452": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=453": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=454": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=455": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=456": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=457": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=458": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=459": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=460": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=461": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=462": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=463": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=464": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=465": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=466": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=467": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=468": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=469": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=470": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=471": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=472": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=473": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=474": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=475": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=476": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=477": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=478": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=479": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=480": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=481": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=482": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=483": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=486": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=485": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=484": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=487": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=488": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=489": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=491": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=492": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=490": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=494": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=495": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=493": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=497": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=498": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=496": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=500": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=499": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=501": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=502": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=503": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=504": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=505": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=507": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=506": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=508": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=509": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=510": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=511": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=512": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=513": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=515": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=514": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=516": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=519": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/gal-6/"
+ },
+ "/?p=517": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=518": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=520": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/gal-5/"
+ },
+ "/?p=522": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/gal-3/"
+ },
+ "/?p=521": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/gal-4/"
+ },
+ "/?p=523": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/gal-2/"
+ },
+ "/?p=524": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/gal-1/"
+ },
+ "/?p=525": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=526": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=528": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/attachment/gal-51/"
+ },
+ "/?p=527": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=529": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=530": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=531": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=532": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=533": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=534": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=535": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=536": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=537": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=538": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=539": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=540": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=541": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=542": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=543": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=544": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=545": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=546": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=547": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=548": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=549": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=550": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=551": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=552": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=553": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=554": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=555": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=556": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=557": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=558": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=559": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=560": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=562": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=563": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=561": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=566": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-762343/"
+ },
+ "/?p=564": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=565": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=567": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-97623/"
+ },
+ "/?p=569": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-98634/"
+ },
+ "/?p=568": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/img-97623-2/"
+ },
+ "/?p=571": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=572": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=570": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=573": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=573"
+ },
+ "/?p=575": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=575"
+ },
+ "/?p=574": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=576": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=577": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=578": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=579": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=581": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=580": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=582": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=583": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=584": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cielo-food-menu/"
+ },
+ "/?p=585": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=586": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=587": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5851/"
+ },
+ "/?p=588": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5855/"
+ },
+ "/?p=589": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5854/"
+ },
+ "/?p=590": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5852/"
+ },
+ "/?p=591": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5853/"
+ },
+ "/?p=592": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5856/"
+ },
+ "/?p=593": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5858/"
+ },
+ "/?p=594": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5859/"
+ },
+ "/?p=595": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_5860/"
+ },
+ "/?p=596": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7353/"
+ },
+ "/?p=597": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7355copy/"
+ },
+ "/?p=598": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7360/"
+ },
+ "/?p=600": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7371/"
+ },
+ "/?p=599": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7359/"
+ },
+ "/?p=601": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7390/"
+ },
+ "/?p=603": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7411/"
+ },
+ "/?p=602": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7393/"
+ },
+ "/?p=604": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7430copy/"
+ },
+ "/?p=606": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7447/"
+ },
+ "/?p=605": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7440/"
+ },
+ "/?p=607": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7455/"
+ },
+ "/?p=608": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7472/"
+ },
+ "/?p=609": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7466/"
+ },
+ "/?p=612": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7520/"
+ },
+ "/?p=611": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7515/"
+ },
+ "/?p=610": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7509/"
+ },
+ "/?p=613": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7540/"
+ },
+ "/?p=614": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7528/"
+ },
+ "/?p=616": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7563/"
+ },
+ "/?p=617": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7570/"
+ },
+ "/?p=615": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7546/"
+ },
+ "/?p=618": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7599/"
+ },
+ "/?p=619": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7658/"
+ },
+ "/?p=620": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7672/"
+ },
+ "/?p=621": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7683/"
+ },
+ "/?p=622": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7701/"
+ },
+ "/?p=623": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7709/"
+ },
+ "/?p=624": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7738/"
+ },
+ "/?p=625": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7781/"
+ },
+ "/?p=626": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7812/"
+ },
+ "/?p=627": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7818/"
+ },
+ "/?p=628": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7897/"
+ },
+ "/?p=629": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7903/"
+ },
+ "/?p=630": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7937/"
+ },
+ "/?p=631": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7919/"
+ },
+ "/?p=632": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7954/"
+ },
+ "/?p=633": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7963/"
+ },
+ "/?p=634": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7971/"
+ },
+ "/?p=635": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7989/"
+ },
+ "/?p=636": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_7993/"
+ },
+ "/?p=637": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8026/"
+ },
+ "/?p=638": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8067copy/"
+ },
+ "/?p=639": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8085copy/"
+ },
+ "/?p=640": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8089/"
+ },
+ "/?p=641": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8094/"
+ },
+ "/?p=642": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8102/"
+ },
+ "/?p=643": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8098/"
+ },
+ "/?p=644": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8113/"
+ },
+ "/?p=645": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8111/"
+ },
+ "/?p=646": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8130/"
+ },
+ "/?p=647": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8134/"
+ },
+ "/?p=649": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8142/"
+ },
+ "/?p=648": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8139/"
+ },
+ "/?p=650": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8199/"
+ },
+ "/?p=652": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8202/"
+ },
+ "/?p=651": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8190copy/"
+ },
+ "/?p=653": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8214/"
+ },
+ "/?p=655": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8233/"
+ },
+ "/?p=654": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8223/"
+ },
+ "/?p=656": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8228/"
+ },
+ "/?p=658": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8267/"
+ },
+ "/?p=657": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8261/"
+ },
+ "/?p=659": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8319/"
+ },
+ "/?p=660": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8351/"
+ },
+ "/?p=661": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8363/"
+ },
+ "/?p=662": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8375/"
+ },
+ "/?p=663": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8381/"
+ },
+ "/?p=664": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8391/"
+ },
+ "/?p=666": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8467/"
+ },
+ "/?p=665": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8395/"
+ },
+ "/?p=667": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8410/"
+ },
+ "/?p=668": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8419/"
+ },
+ "/?p=669": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8503/"
+ },
+ "/?p=671": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8511/"
+ },
+ "/?p=670": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8506/"
+ },
+ "/?p=672": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8570/"
+ },
+ "/?p=673": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8552/"
+ },
+ "/?p=674": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8572/"
+ },
+ "/?p=675": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8591/"
+ },
+ "/?p=676": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8577/"
+ },
+ "/?p=677": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8585/"
+ },
+ "/?p=678": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8593copy/"
+ },
+ "/?p=679": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8620/"
+ },
+ "/?p=680": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8626/"
+ },
+ "/?p=681": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8634/"
+ },
+ "/?p=683": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8673/"
+ },
+ "/?p=682": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8647/"
+ },
+ "/?p=684": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8662/"
+ },
+ "/?p=685": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8690/"
+ },
+ "/?p=686": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8693/"
+ },
+ "/?p=687": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8753/"
+ },
+ "/?p=688": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8761/"
+ },
+ "/?p=689": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8758/"
+ },
+ "/?p=690": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8764/"
+ },
+ "/?p=691": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8772/"
+ },
+ "/?p=692": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cmb_8779/"
+ },
+ "/?p=693": {
+  "status": 301,
+  "location": "https://cieloarlington.com/img_5857/"
+ },
+ "/?p=694": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=695": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=696": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=697": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=698": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=699": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=700": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=701": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=702": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=703": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=704": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=705": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=707": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=706": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=710": {
+  "status": 301,
+  "location": "https://cieloarlington.com/home-2/attachment/chatgpt-image-jun-17-2026-06_55_20-pm/"
+ },
+ "/?p=708": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=709": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=711": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=712": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=713": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=714": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=715": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/about-herosection/"
+ },
+ "/?p=716": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=717": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=718": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=719": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=720": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=721": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=722": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=723": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=724": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=725": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=726": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=727": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=728": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=729": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=730": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=731": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=733": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=732": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=734": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=735": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=736": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=737": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=738": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=739": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=740": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=741": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=742": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/attachment/micheal/"
+ },
+ "/?p=743": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=744": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=745": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=746": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=747": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=748": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=750": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=749": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=751": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=752": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=753": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=754": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=755": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=756": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=757": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=758": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=759": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=760": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=762": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=761": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=763": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=765": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=764": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=766": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=767": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=768": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=769": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=770": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=771": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=772": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=773": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=774": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=775": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=777": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=776": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=778": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=779": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=780": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=781": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=783": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=782": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=784": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=785": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=786": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=787": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=788": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=789": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=790": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=791": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=792": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=793": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=794": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=795": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=796": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=797": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=798": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=799": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=800": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=801": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=802": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=803": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=804": {
+  "status": 301,
+  "location": "https://cieloarlington.com/home-2/attachment/cielo_hero_clean/"
+ },
+ "/?p=805": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=807": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=806": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=808": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=809": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=810": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=811": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=812": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=813": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=814": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=815": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=816": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=817": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=818": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=819": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=821": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=820": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=823": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/?p=822": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=824": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=825": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=826": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=827": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=828": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=829": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=830": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=831": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=832": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=833": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=835": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cielo-brunch-menu/"
+ },
+ "/?p=834": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=836": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cielo-dessert-menu/"
+ },
+ "/?p=837": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cielo-food-menu-updated/"
+ },
+ "/?p=838": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cielo-happy-hour-late-night-menu/"
+ },
+ "/?p=839": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=840": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=841": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=842": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=843": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=845": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=844": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=846": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=847": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=848": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=849": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=galley-template"
+ },
+ "/?p=850": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=851": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=852": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=853": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=855": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=gallery-temp"
+ },
+ "/?p=854": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=856": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=857": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=858": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=861": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=860": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=859": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=863": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=864": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=862": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=865": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=866": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=867": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=868": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=869": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=870": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=871": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=872": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=873": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=876": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=874": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=875": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=877": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=878": {
+  "status": 404,
+  "location": ""
+ },
+ "/?p=879": {
+  "status": 404,
+  "location": ""
+ },
+ "/?page_id=823": {
+  "status": 301,
+  "location": "https://cieloarlington.com/events/"
+ },
+ "/?p=880": {
+  "status": 404,
+  "location": ""
+ },
+ "/?page_id=371": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/?page_id=264": {
+  "status": 301,
+  "location": "https://cieloarlington.com/contact-us/"
+ },
+ "/?page_id=249": {
+  "status": 301,
+  "location": "https://cieloarlington.com/gallery/"
+ },
+ "/?page_id=162": {
+  "status": 301,
+  "location": "https://cieloarlington.com/about-us/"
+ },
+ "/?page_id=6": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=default-kit"
+ },
+ "/?page_id=27": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=elementor-footer-27"
+ },
+ "/?page_id=57": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=off-canvas"
+ },
+ "/?page_id=283": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=footer-2"
+ },
+ "/?page_id=368": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=header"
+ },
+ "/?page_id=855": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?elementor_library=gallery-temp"
+ },
+ "/?page_id=1": {
+  "status": 404,
+  "location": ""
+ },
+ "/?page_id=2": {
+  "status": 404,
+  "location": ""
+ },
+ "/?page_id=3": {
+  "status": 404,
+  "location": ""
+ },
+ "/?page_id=573": {
+  "status": 301,
+  "location": "https://cieloarlington.com/?attachment_id=573"
+ },
+ "/?page_id=100": {
+  "status": 404,
+  "location": ""
+ },
+ "/?page_id=838": {
+  "status": 301,
+  "location": "https://cieloarlington.com/cielo-happy-hour-late-night-menu/"
+ },
+ "/?author=1": {
+  "status": 404,
+  "location": ""
+ },
+ "/?author=3": {
+  "status": 403,
+  "location": ""
+ },
+ "/?author=2": {
+  "status": 403,
+  "location": ""
+ },
+ "/?author=4": {
+  "status": 403,
+  "location": ""
+ },
+ "/?author=5": {
+  "status": 403,
+  "location": ""
+ },
+ "/?author=6": {
+  "status": 403,
+  "location": ""
+ },
+ "/?cat=1": {
+  "status": 301,
+  "location": "https://cieloarlington.com/category/uncategorized/"
+ },
+ "/?cat=2": {
+  "status": 404,
+  "location": ""
+ },
+ "/?cat=3": {
+  "status": 404,
+  "location": ""
+ },
+ "/?cat=4": {
+  "status": 404,
+  "location": ""
+ },
+ "/?attachment_id=838": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Happy-Hour-Late-Night-Menu.pdf"
+ },
+ "/?attachment_id=837": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Food-Menu-UPDATED.pdf"
+ },
+ "/?attachment_id=836": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Dessert-Menu.pdf"
+ },
+ "/?attachment_id=835": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Brunch-Menu.pdf"
+ },
+ "/?attachment_id=804": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/cielo_hero_clean-scaled.png"
+ },
+ "/?attachment_id=742": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/micheal.webp"
+ },
+ "/?attachment_id=715": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/about-herosection.webp"
+ },
+ "/?attachment_id=710": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ChatGPT-Image-Jun-17-2026-06_55_20-PM.webp"
+ },
+ "/?attachment_id=693": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/IMG_5857.webp"
+ },
+ "/?attachment_id=692": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8779.webp"
+ },
+ "/?attachment_id=691": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8772.webp"
+ },
+ "/?attachment_id=690": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8764.webp"
+ },
+ "/cielo-happy-hour-late-night-menu/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Happy-Hour-Late-Night-Menu.pdf"
+ },
+ "/Cielo-Happy-Hour-Late-Night-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/Cielo-Happy-Hour-Late-Night-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Happy-Hour-Late-Night-Menu": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo-food-menu-updated/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Food-Menu-UPDATED.pdf"
+ },
+ "/wp-content/uploads/2026/08/cielo-happy-hour-late-night-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/Cielo-Food-Menu-UPDATED.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Food-Menu-UPDATED": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/Cielo-Food-Menu-UPDATED.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/cielo-food-menu-updated.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo-dessert-menu/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Dessert-Menu.pdf"
+ },
+ "/Cielo-Dessert-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/Cielo-Dessert-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Dessert-Menu": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/cielo-dessert-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo-brunch-menu/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/Cielo-Brunch-Menu.pdf"
+ },
+ "/wp-content/uploads/Cielo-Brunch-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Brunch-Menu": {
+  "status": 404,
+  "location": ""
+ },
+ "/Cielo-Brunch-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/cielo-brunch-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-8758/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-8585/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-8214/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-8395/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-8094/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-7903/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-7570/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cmb-7440/": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo-food-menu/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Cielo-Food-Menu.pdf"
+ },
+ "/cmb-5858/": {
+  "status": 404,
+  "location": ""
+ },
+ "/Cielo-Food-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/Cielo-Food-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo-Food-Menu": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/cielo-food-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/roy09890/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY09890.webp"
+ },
+ "/dsc01009/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC01009.webp"
+ },
+ "/img-97623/": {
+  "status": 404,
+  "location": ""
+ },
+ "/dsc00714/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00714.webp"
+ },
+ "/f756768a-981b-425f-b02d-c0b14ccb7423/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/f756768a-981b-425f-b02d-c0b14ccb7423.png"
+ },
+ "/element-891723/": {
+  "status": 404,
+  "location": ""
+ },
+ "/d87cb8c0-00ad-4438-a048-3554dee7d66f/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/d87cb8c0-00ad-4438-a048-3554dee7d66f.jpg"
+ },
+ "/img-617823/": {
+  "status": 404,
+  "location": ""
+ },
+ "/off-canvas-bg/": {
+  "status": 404,
+  "location": ""
+ },
+ "/menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/food-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/brunch-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/dessert-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/cocktail-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/happy-hour-menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo+Cocktail+Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo-Cocktail-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Food-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo-Food-Menu.pdf": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo%20Cocktail%20Menu.pdf": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo-Brunch-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo-Food-Menu-UPDATED.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo-Dessert-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/cielo-cocktail-menu/": {
+  "status": 404,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Cielo-Happy-Hour-Late-Night-Menu.pdf": {
+  "status": 404,
+  "location": ""
+ },
+ "/food-menu-pdf/": {
+  "status": 404,
+  "location": ""
+ },
+ "/": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/cielo-favicon-150x150.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/?attachment_id=16": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ceilo-logo.svg"
+ },
+ "/?elementor_library=default-kit": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/icon-humburger/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/icon-humburger.svg"
+ },
+ "/?elementor_library=elementor-footer-27": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/?attachment_id=31": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/bg-footer.png"
+ },
+ "/?attachment_id=32": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/phone.svg"
+ },
+ "/?attachment_id=35": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/icon-location.svg"
+ },
+ "/?attachment_id=37": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/footer-divider.svg"
+ },
+ "/?elementor_library=off-canvas": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/?attachment_id=58": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/off-canvas-bg.webp"
+ },
+ "/about-us/attachment/frame-1984078628/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Frame-1984078628.png"
+ },
+ "/about-us/attachment/frame-1984078629/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Frame-1984078629.png"
+ },
+ "/about-us/attachment/hero-element-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/hero-element-2.png"
+ },
+ "/about-us/attachment/hero-element/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/hero-element.png"
+ },
+ "/about-us/attachment/hero-element-2-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/hero-element-2-1.png"
+ },
+ "/about-us/attachment/about-img/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/about-img.png"
+ },
+ "/about-us/attachment/frame-1984078628-1/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Frame-1984078628-1.png"
+ },
+ "/about-us/attachment/about-cover/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/about-cover.png"
+ },
+ "/about-us/attachment/frame-1984078629-1/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Frame-1984078629-1.png"
+ },
+ "/about-us/attachment/image-3/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/image-3.jpg"
+ },
+ "/about-us/attachment/img-82739412/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-82739412.png"
+ },
+ "/about-us/attachment/img-617823/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-617823.png"
+ },
+ "/about-us/attachment/element-7628321/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/element-7628321.svg"
+ },
+ "/about-us/attachment/img-98234873/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-98234873.png"
+ },
+ "/about-us/attachment/group-1000009394/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Group-1000009394.png"
+ },
+ "/about-us/attachment/group-1597881229/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Group-1597881229.png"
+ },
+ "/9dfa5025-d581-495b-bf3b-7b81edde2e74/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/9dfa5025-d581-495b-bf3b-7b81edde2e74.png"
+ },
+ "/1be4ebe5-8a79-4c16-9542-e7f3d934f57a/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/1be4ebe5-8a79-4c16-9542-e7f3d934f57a.jpg"
+ },
+ "/22b03116-dea9-4e8c-ba15-861605fffaa4/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/22b03116-dea9-4e8c-ba15-861605fffaa4.jpg"
+ },
+ "/8c29d5c3-0ceb-478a-b20e-0e2f6ca8e6c5/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/8c29d5c3-0ceb-478a-b20e-0e2f6ca8e6c5.jpg"
+ },
+ "/6cf141de-579e-4ae4-ad9a-b5c90c4e7880/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/6cf141de-579e-4ae4-ad9a-b5c90c4e7880.jpg"
+ },
+ "/92c92cb6-b049-409b-90e5-4c629735e3d9/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/92c92cb6-b049-409b-90e5-4c629735e3d9.jpg"
+ },
+ "/fa71aae5-56d1-4c84-9944-0aaf339a6713/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/fa71aae5-56d1-4c84-9944-0aaf339a6713.jpg"
+ },
+ "/10e7bba1-c273-4c98-bb53-1e7e499ea9fa/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/10e7bba1-c273-4c98-bb53-1e7e499ea9fa.jpg"
+ },
+ "/1e3a8af2-f9c9-4fae-8f21-3fd2719fc725/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/1e3a8af2-f9c9-4fae-8f21-3fd2719fc725.jpg"
+ },
+ "/0846cc6f-8260-4be6-b240-1d759ce7f79d/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/0846cc6f-8260-4be6-b240-1d759ce7f79d.jpg"
+ },
+ "/ab332c4c-fef9-4ae3-8b4c-fe196a6f083a/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ab332c4c-fef9-4ae3-8b4c-fe196a6f083a.png"
+ },
+ "/8d203bf1-8fbf-4c29-b5de-60c6d8411594/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/8d203bf1-8fbf-4c29-b5de-60c6d8411594.png"
+ },
+ "/beeab830-27eb-407f-accf-dad313e029e6/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/beeab830-27eb-407f-accf-dad313e029e6.png"
+ },
+ "/f4f5082c-44e7-4a0b-9dee-5f73dc7654a7/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/f4f5082c-44e7-4a0b-9dee-5f73dc7654a7.png"
+ },
+ "/5cbf5a25-6cd8-4425-b990-5eb9a45c99b3/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/5cbf5a25-6cd8-4425-b990-5eb9a45c99b3.png"
+ },
+ "/b6d4b92e-9002-4613-97fc-5144fb93751e/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/b6d4b92e-9002-4613-97fc-5144fb93751e.png"
+ },
+ "/about-us/attachment/group-1000009394-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/Group-1000009394-1.png"
+ },
+ "/about-us/attachment/element-8127631/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/element-8127631.svg"
+ },
+ "/about-us/attachment/element-891723/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/element-891723.svg"
+ },
+ "/about-us/attachment/img-8929323/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-8929323.png"
+ },
+ "/gallery/attachment/img-8929323-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-8929323-1.png"
+ },
+ "/gallery/attachment/img-812936213/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-812936213.png"
+ },
+ "/gallery/attachment/img-919239823/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-919239823.png"
+ },
+ "/contact-us/attachment/map/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/map.png"
+ },
+ "/?elementor_library=footer-2": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/?attachment_id=285": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/footer-bg-v2.png"
+ },
+ "/footer-icon-1/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/footer-icon-1.png"
+ },
+ "/?attachment_id=289": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/footer-icon-1.svg"
+ },
+ "/?attachment_id=290": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/footer-icon-2.svg"
+ },
+ "/94bf9530-41ff-4f32-8d58-baa6fb987a6a/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/94bf9530-41ff-4f32-8d58-baa6fb987a6a.png"
+ },
+ "/67a5f3c5-718e-4add-b576-24fe27be843f/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/67a5f3c5-718e-4add-b576-24fe27be843f-scaled.png"
+ },
+ "/499c41c1-0f59-43c3-87d9-9388a32fd42c/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/499c41c1-0f59-43c3-87d9-9388a32fd42c.png"
+ },
+ "/6f0aaad2-bbeb-461c-929f-f80cd4be21e5/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/6f0aaad2-bbeb-461c-929f-f80cd4be21e5.png"
+ },
+ "/3c6d9558-679a-482b-b2ee-4c1495042466/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/3c6d9558-679a-482b-b2ee-4c1495042466.png"
+ },
+ "/67a5f3c5-718e-4add-b576-24fe27be843f-1/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/67a5f3c5-718e-4add-b576-24fe27be843f-1-scaled.png"
+ },
+ "/0e886e9c-3911-43f4-903f-a93339a5f26f/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/0e886e9c-3911-43f4-903f-a93339a5f26f.png"
+ },
+ "/42b16c74-62ec-4ab2-939f-b7e4b822d6ef/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/42b16c74-62ec-4ab2-939f-b7e4b822d6ef.png"
+ },
+ "/e630b468-efa6-4819-9455-9a68eb5be323/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/e630b468-efa6-4819-9455-9a68eb5be323.png"
+ },
+ "/90eda9f8-6dbe-425e-85b6-8c0623bf00ad/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/90eda9f8-6dbe-425e-85b6-8c0623bf00ad.png"
+ },
+ "/90425179-cddc-4951-a0fe-d57051620f1f/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/90425179-cddc-4951-a0fe-d57051620f1f.png"
+ },
+ "/67a5f3c5-718e-4add-b576-24fe27be843f-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/67a5f3c5-718e-4add-b576-24fe27be843f-2-scaled.png"
+ },
+ "/?elementor_library=header": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/dsc00713/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00713.webp"
+ },
+ "/dsc00793/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00793.webp"
+ },
+ "/dsc00742/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00742.webp"
+ },
+ "/dsc00833/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00833.webp"
+ },
+ "/dsc00838/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00838.webp"
+ },
+ "/dsc00823/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00823.webp"
+ },
+ "/dsc00874/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00874.webp"
+ },
+ "/dsc00884/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00884.webp"
+ },
+ "/dsc00901/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00901.webp"
+ },
+ "/dsc00942/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00942.webp"
+ },
+ "/dsc00947/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00947.webp"
+ },
+ "/dsc01045/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC01045.webp"
+ },
+ "/dsc01056/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC01056.webp"
+ },
+ "/dsc01096/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC01096.webp"
+ },
+ "/dsc01171/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC01171.webp"
+ },
+ "/roy00008/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY00008.webp"
+ },
+ "/dsc01210/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC01210.webp"
+ },
+ "/roy00011/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY00011.webp"
+ },
+ "/roy00032/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY00032.webp"
+ },
+ "/roy09838/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY09838.webp"
+ },
+ "/roy09840/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY09840.webp"
+ },
+ "/roy09865/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY09865.webp"
+ },
+ "/roy09900/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY09900.webp"
+ },
+ "/dsc00850/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/DSC00850.webp"
+ },
+ "/roy09972/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY09972.webp"
+ },
+ "/roy09980/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ROY09980.webp"
+ },
+ "/contact-us/attachment/gal-3/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/gal-3.png"
+ },
+ "/contact-us/attachment/gal-5/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/gal-5.png"
+ },
+ "/contact-us/attachment/gal-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/gal-2.png"
+ },
+ "/contact-us/attachment/gal-4/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/gal-4.png"
+ },
+ "/contact-us/attachment/gal-51/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/gal-51.png"
+ },
+ "/contact-us/attachment/gal-1/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/gal-1.png"
+ },
+ "/about-us/attachment/img-762343/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-762343.webp"
+ },
+ "/about-us/attachment/img-97623/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-97623.webp"
+ },
+ "/about-us/attachment/img-97623-2/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-97623-1.webp"
+ },
+ "/about-us/attachment/img-98634/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/img-98634.webp"
+ },
+ "/?attachment_id=573": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ceilo-logo-2.svg"
+ },
+ "/?attachment_id=575": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/cielo-favicon.png"
+ },
+ "/cmb_5851/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5851.webp"
+ },
+ "/cmb_5855/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5855.webp"
+ },
+ "/cmb_5854/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5854.webp"
+ },
+ "/cmb_5852/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5852.webp"
+ },
+ "/cmb_5856/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5856.webp"
+ },
+ "/cmb_5853/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5853.webp"
+ },
+ "/cmb_5859/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5859.webp"
+ },
+ "/cmb_5858/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5858.webp"
+ },
+ "/cmb_7353/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7353.webp"
+ },
+ "/contact-us/attachment/gal-6/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/gal-6.png"
+ },
+ "/cmb_5860/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_5860.webp"
+ },
+ "/cmb_7355copy/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7355copy.webp"
+ },
+ "/cmb_7360/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7360.webp"
+ },
+ "/cmb_7371/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7371.webp"
+ },
+ "/cmb_7359/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7359.webp"
+ },
+ "/cmb_7411/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7411.webp"
+ },
+ "/cmb_7390/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7390.webp"
+ },
+ "/cmb_7393/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7393.webp"
+ },
+ "/cmb_7430copy/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7430copy.webp"
+ },
+ "/cmb_7447/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7447.webp"
+ },
+ "/cmb_7440/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7440.webp"
+ },
+ "/cmb_7455/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7455.webp"
+ },
+ "/cmb_7472/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7472.webp"
+ },
+ "/cmb_7466/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7466.webp"
+ },
+ "/cmb_7515/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7515.webp"
+ },
+ "/cmb_7520/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7520.webp"
+ },
+ "/cmb_7509/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7509.webp"
+ },
+ "/cmb_7540/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7540.webp"
+ },
+ "/cmb_7528/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7528.webp"
+ },
+ "/cmb_7563/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7563.webp"
+ },
+ "/cmb_7570/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7570.webp"
+ },
+ "/cmb_7546/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7546.webp"
+ },
+ "/cmb_7599/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7599.webp"
+ },
+ "/cmb_7658/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7658.webp"
+ },
+ "/cmb_7672/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7672.webp"
+ },
+ "/cmb_7683/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7683.webp"
+ },
+ "/cmb_7701/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7701.webp"
+ },
+ "/cmb_7709/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7709.webp"
+ },
+ "/cmb_7738/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7738.webp"
+ },
+ "/cmb_7781/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7781.webp"
+ },
+ "/cmb_7812/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7812.webp"
+ },
+ "/cmb_7818/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7818.webp"
+ },
+ "/cmb_7897/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7897.webp"
+ },
+ "/cmb_7903/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7903.webp"
+ },
+ "/cmb_7937/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7937.webp"
+ },
+ "/cmb_7919/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7919.webp"
+ },
+ "/cmb_7954/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7954.webp"
+ },
+ "/cmb_7963/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7963.webp"
+ },
+ "/cmb_7971/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7971.webp"
+ },
+ "/cmb_7989/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7989.webp"
+ },
+ "/cmb_7993/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_7993.webp"
+ },
+ "/cmb_8026/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8026.webp"
+ },
+ "/cmb_8067copy/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8067copy.webp"
+ },
+ "/cmb_8085copy/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8085copy.webp"
+ },
+ "/cmb_8089/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8089.webp"
+ },
+ "/cmb_8094/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8094.webp"
+ },
+ "/cmb_8102/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8102.webp"
+ },
+ "/cmb_8098/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8098.webp"
+ },
+ "/cmb_8113/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8113.webp"
+ },
+ "/cmb_8111/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8111.webp"
+ },
+ "/cmb_8130/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8130.webp"
+ },
+ "/cmb_8134/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8134.webp"
+ },
+ "/cmb_8142/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8142.webp"
+ },
+ "/cmb_8139/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8139.webp"
+ },
+ "/cmb_8199/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8199.webp"
+ },
+ "/cmb_8202/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8202.webp"
+ },
+ "/cmb_8190copy/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8190copy.webp"
+ },
+ "/cmb_8214/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8214.webp"
+ },
+ "/cmb_8233/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8233.webp"
+ },
+ "/cmb_8223/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8223.webp"
+ },
+ "/cmb_8228/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8228.webp"
+ },
+ "/cmb_8267/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8267.webp"
+ },
+ "/cmb_8261/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8261.webp"
+ },
+ "/cmb_8319/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8319.webp"
+ },
+ "/cmb_8351/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8351.webp"
+ },
+ "/cmb_8363/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8363.webp"
+ },
+ "/cmb_8375/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8375.webp"
+ },
+ "/cmb_8381/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8381.webp"
+ },
+ "/cmb_8391/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8391.webp"
+ },
+ "/cmb_8467/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8467.webp"
+ },
+ "/cmb_8395/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8395.webp"
+ },
+ "/cmb_8410/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8410.webp"
+ },
+ "/cmb_8503/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8503.webp"
+ },
+ "/cmb_8419/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8419.webp"
+ },
+ "/cmb_8511/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8511.webp"
+ },
+ "/cmb_8506/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8506.webp"
+ },
+ "/cmb_8570/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8570.webp"
+ },
+ "/cmb_8552/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8552.webp"
+ },
+ "/cmb_8572/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8572.webp"
+ },
+ "/cmb_8591/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8591.webp"
+ },
+ "/cmb_8577/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8577.webp"
+ },
+ "/cmb_8593copy/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8593copy.webp"
+ },
+ "/cmb_8585/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8585.webp"
+ },
+ "/cmb_8620/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8620.webp"
+ },
+ "/cmb_8634/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8634.webp"
+ },
+ "/cmb_8626/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8626.webp"
+ },
+ "/cmb_8673/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8673.webp"
+ },
+ "/cmb_8647/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8647.webp"
+ },
+ "/cmb_8662/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8662.webp"
+ },
+ "/cmb_8690/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8690.webp"
+ },
+ "/cmb_8693/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8693.webp"
+ },
+ "/cmb_8753/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8753.webp"
+ },
+ "/cmb_8761/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8761.webp"
+ },
+ "/cmb_8758/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8758.webp"
+ },
+ "/cmb_8764/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8764.webp"
+ },
+ "/cmb_8772/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8772.webp"
+ },
+ "/img_5857/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/IMG_5857.webp"
+ },
+ "/cmb_8779/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/CMB_8779.webp"
+ },
+ "/home-2/attachment/chatgpt-image-jun-17-2026-06_55_20-pm/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/ChatGPT-Image-Jun-17-2026-06_55_20-PM.webp"
+ },
+ "/about-us/attachment/about-herosection/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/about-herosection.webp"
+ },
+ "/about-us/attachment/micheal/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/06/micheal.webp"
+ },
+ "/home-2/attachment/cielo_hero_clean/": {
+  "status": 301,
+  "location": "https://cieloarlington.com/wp-content/uploads/2026/08/cielo_hero_clean-scaled.png"
+ },
+ "/?elementor_library=galley-template": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/?elementor_library=gallery-temp": {
+  "status": 301,
+  "location": "https://cieloarlington.com/"
+ },
+ "/wp-content/uploads/2026/08/Cielo-Happy-Hour-Late-Night-Menu.pdf": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Dessert-Menu.pdf": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Food-Menu-UPDATED.pdf": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/Cielo-Brunch-Menu.pdf": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/micheal.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/08/cielo_hero_clean-scaled.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/about-herosection.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ChatGPT-Image-Jun-17-2026-06_55_20-PM.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8779.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/IMG_5857.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8772.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY09890.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8764.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC01009.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00714.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/d87cb8c0-00ad-4438-a048-3554dee7d66f.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/f756768a-981b-425f-b02d-c0b14ccb7423.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ceilo-logo.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/icon-humburger.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/phone.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/bg-footer.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/icon-location.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/off-canvas-bg.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/footer-divider.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Frame-1984078628.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/hero-element-2.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Frame-1984078629.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/hero-element.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/hero-element-2-1.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/about-img.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Frame-1984078628-1.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/about-cover.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Frame-1984078629-1.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/image-3.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-82739412.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-617823.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/element-7628321.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Group-1000009394.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-98234873.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Group-1597881229.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/1be4ebe5-8a79-4c16-9542-e7f3d934f57a.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/9dfa5025-d581-495b-bf3b-7b81edde2e74.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/22b03116-dea9-4e8c-ba15-861605fffaa4.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/8c29d5c3-0ceb-478a-b20e-0e2f6ca8e6c5.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/6cf141de-579e-4ae4-ad9a-b5c90c4e7880.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/92c92cb6-b049-409b-90e5-4c629735e3d9.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/10e7bba1-c273-4c98-bb53-1e7e499ea9fa.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/fa71aae5-56d1-4c84-9944-0aaf339a6713.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/1e3a8af2-f9c9-4fae-8f21-3fd2719fc725.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/0846cc6f-8260-4be6-b240-1d759ce7f79d.jpg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ab332c4c-fef9-4ae3-8b4c-fe196a6f083a.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/8d203bf1-8fbf-4c29-b5de-60c6d8411594.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/beeab830-27eb-407f-accf-dad313e029e6.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/f4f5082c-44e7-4a0b-9dee-5f73dc7654a7.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/5cbf5a25-6cd8-4425-b990-5eb9a45c99b3.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/Group-1000009394-1.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/b6d4b92e-9002-4613-97fc-5144fb93751e.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/element-8127631.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/element-891723.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-8929323.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-8929323-1.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-812936213.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-919239823.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/map.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/footer-bg-v2.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/footer-icon-1.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/footer-icon-1.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/footer-icon-2.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/94bf9530-41ff-4f32-8d58-baa6fb987a6a.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/499c41c1-0f59-43c3-87d9-9388a32fd42c.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/67a5f3c5-718e-4add-b576-24fe27be843f-scaled.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/6f0aaad2-bbeb-461c-929f-f80cd4be21e5.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/3c6d9558-679a-482b-b2ee-4c1495042466.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/0e886e9c-3911-43f4-903f-a93339a5f26f.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/67a5f3c5-718e-4add-b576-24fe27be843f-1-scaled.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/42b16c74-62ec-4ab2-939f-b7e4b822d6ef.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/e630b468-efa6-4819-9455-9a68eb5be323.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/90eda9f8-6dbe-425e-85b6-8c0623bf00ad.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/90425179-cddc-4951-a0fe-d57051620f1f.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/67a5f3c5-718e-4add-b576-24fe27be843f-2-scaled.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00713.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00793.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00742.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00833.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00838.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00823.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00874.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00884.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00901.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00942.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00947.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC01045.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC01056.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC01096.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC01171.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY00008.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC01210.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY00011.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY00032.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY09838.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY09840.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY09865.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY09900.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/DSC00850.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY09972.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ROY09980.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/gal-3.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/gal-5.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/gal-2.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/gal-4.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/gal-51.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/gal-1.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-762343.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-97623.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-97623-1.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/img-98634.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/ceilo-logo-2.svg": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/cielo-favicon.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5851.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5855.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5854.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5852.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5856.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5853.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5859.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7353.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5858.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7355copy.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_5860.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/gal-6.png": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7371.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7359.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7360.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7411.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7390.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7393.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7430copy.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7447.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7440.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7455.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7472.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7466.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7515.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7520.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7509.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7540.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7528.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7563.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7570.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7546.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7599.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7672.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7658.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7683.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7701.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7709.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7738.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7781.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7812.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7818.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7897.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7903.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7937.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7919.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7954.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7963.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7971.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7989.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_7993.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8026.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8067copy.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8085copy.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8089.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8094.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8102.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8098.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8113.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8111.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8130.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8134.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8142.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8139.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8199.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8202.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8190copy.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8214.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8233.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8223.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8228.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8267.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8261.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8319.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8351.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8363.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8375.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8381.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8391.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8467.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8395.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8410.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8503.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8419.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8511.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8506.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8570.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8552.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8572.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8591.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8577.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8593copy.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8585.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8620.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8634.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8626.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8673.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8647.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8690.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8662.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8693.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8753.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8761.webp": {
+  "status": 200,
+  "location": ""
+ },
+ "/wp-content/uploads/2026/06/CMB_8758.webp": {
+  "status": 200,
+  "location": ""
+ }
+}
