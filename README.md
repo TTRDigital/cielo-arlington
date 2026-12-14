@@ -48,9 +48,9 @@ npm run dev                  # http://localhost:3000, editor at /cms
 Never commit a webhook URL, key or token. The Sanity project ID is pinned in `sanity/env.ts`;
 `NEXT_PUBLIC_SANITY_PROJECT_ID` is deliberately never read (the hosting account sets it for another site).
 
-### Connecting Sanity (not done yet)
+### Connecting Sanity (done: project `wjmhffht`, dataset `production`)
 
-1. Put Cielo's project ID in `sanity/env.ts` (it holds a placeholder; until then `/cms` says so and the site serves the built-in copy).
+1. The project ID is pinned in `sanity/env.ts`.
 2. `SANITY_WRITE_TOKEN=… npm run seed` — loads `content/seed.json` (header and footers first, then pages, then settings). `-- --force` overwrites the CMS with the built-in copy; `-- --dry-run` validates only.
 3. `SANITY_WRITE_TOKEN=… npm run sanity-cors -- https://<project>.vercel.app` — allows `http://localhost:3000`, `https://cieloarlington.com`, `https://www.cieloarlington.com` and the Vercel address to open the editor (needs an admin token; otherwise add them in sanity.io/manage > API > CORS origins, with credentials).
 4. In sanity.io/manage > API > Webhooks: `POST https://cieloarlington.com/api/revalidate`, secret = `SANITY_REVALIDATE_SECRET`, so a publish shows at once (otherwise within 5 minutes).
@@ -149,5 +149,4 @@ because the fixes change the `<head>` on purpose.
 | Unit tests (`npm test`) | 18/18 |
 | Audit on the local production build | 0 problems |
 
-Not done from the build environment: seeding Sanity and the `X-Content-Source: cms` check (no project
-ID or token), the audit on a Vercel preview (no deployment yet).
+Sanity is seeded (15 documents) and the site reads from it (`X-Content-Source: cms`); the same checks pass on https://cielo-arlington.vercel.app.
