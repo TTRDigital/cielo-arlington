@@ -45,8 +45,14 @@ async function ask(url) {
   const hops = [];
   let at = url;
   for (let i = 0; i < 6; i++) {
-    const res = await fetch(SERVER + at, { redirect: "manual", headers: { "user-agent": "redirect-test" } });
-    await res.arrayBuffer();
+    let res;
+    // A host's rate limiter (403/429 on a burst) is not the site's answer: wait and ask again.
+    for (let attempt = 0; attempt < 6; attempt++) {
+      res = await fetch(SERVER + at, { redirect: "manual", headers: { "user-agent": "redirect-test" } });
+      await res.arrayBuffer();
+      if (res.status !== 403 && res.status !== 429) break;
+      await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+    }
     const loc = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && loc) {
       hops.push({ status: res.status, to: local(loc) });
@@ -115,7 +121,7 @@ async function worker() {
     }
   }
 }
-await Promise.all(Array.from({ length: 8 }, worker));
+await Promise.all(Array.from({ length: Number(arg("workers", "8")) }, worker));
 
 console.log(`URLs tested: ${urls.length}`);
 console.log(`  identical outcome: ${out.ok}   failed: ${out.fail.length}`);

@@ -36,6 +36,15 @@ const nextConfig: NextConfig = {
   async redirects() {
     return redirects;
   },
+  async rewrites() {
+    return {
+      // Some hosts read "+" in a file address as a space and serve "Cielo Cocktail Menu.pdf" for
+      // "Cielo+Cocktail+Menu.pdf"; WordPress answered 404 for it, and so does this.
+      beforeFiles: [{ source: "/wp-content/:path*/:file(.*\\+.*)", destination: "/not-found-404/" }],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
 };
 
 export default nextConfig;
