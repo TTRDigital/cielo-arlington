@@ -119,13 +119,14 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   // Postmark: the From address must be a verified sender signature or on a verified domain.
   // The token under the names people give it in their host's settings.
   const postmark = clean(process.env.POSTMARK_SERVER_TOKEN || process.env.POSTMARK_API_TOKEN || process.env.POSTMARK_API_KEY || process.env.POSTMARK_TOKEN || process.env.POSTMARK_SERVER_API_TOKEN);
+  let sentFrom = from;
   if (postmark && to.length) {
-    tasks.push(
+    const send = (sender: string) =>
       post(clean(process.env.POSTMARK_API_URL) || "https://api.postmarkapp.com/email", {
         method: "POST",
         headers: { "X-Postmark-Server-Token": postmark, Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
-          From: from,
+          From: sender,
           To: to.join(","),
           ReplyTo: email || undefined,
           Subject: subject,
@@ -134,6 +135,16 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
           MessageStream: clean(process.env.POSTMARK_MESSAGE_STREAM) || "outbound",
           Tag: "website-lead",
         }),
+      });
+    tasks.push(
+      send(from).catch(async (err) => {
+        // Test mode only: if the configured sender is not verified with Postmark, try the tester's own
+        // address as sender, to find out whether that domain is the verified one.
+        if (!test || !/Sender Signature/i.test(String(err?.message))) throw err;
+        sentFrom = `Cielo Website <${email}>`;
+        await send(sentFrom).catch((second) => {
+          throw new Error(`${err.message} | also tried ${email}: ${second?.message}`);
+        });
       }),
     );
   }
@@ -157,7 +168,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   const results = await Promise.allSettled(tasks);
   const failed = results.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
   for (const r of failed) console.error("[lead] delivery failed", r.reason);
-  return { ok: failed.length < results.length, test, detail: failed.map((r) => String(r.reason?.message || r.reason)).join(" | ") || `sent from ${from} to ${to.length} address(es)` };
+  return { ok: failed.length < results.length, test, detail: failed.map((r) => String(r.reason?.message || r.reason)).join(" | ") || `sent from ${sentFrom} to ${to.length} address(es)` };
 }
 
 function esc(s: string) {
