@@ -202,6 +202,8 @@ export const formSetting = defineType({
     }),
     defineField({ name: "redirect", title: "Thank-you page", type: "string", description: "Optional: a page to open after a successful submission, e.g. /thank-you/. Leave empty to show the message in place of the form." }),
     defineField({ name: "message", title: "Success message", type: "text", rows: 2, description: "Shown in place of the form after a successful submission (HTML allowed)." }),
+    defineField({ name: "emailTo", title: "Send submissions to", type: "array", of: [{ type: "string" }], description: "Every address here gets an email for each submission.", validation: (rule) => rule.unique() }),
+    defineField({ name: "emailFrom", title: "Sender", type: "string", description: "Optional, e.g. Cielo Website <website@cieloarlington.com>. Must be a sender verified with the email service." }),
     defineField({ name: "tag", title: "Lead tag", type: "string", description: "Sent to GoHighLevel with the lead." }),
   ],
   preview: { select: { title: "name", subtitle: "message" } },

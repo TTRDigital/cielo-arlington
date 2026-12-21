@@ -45,7 +45,7 @@ const BY_PATH = `*[_type in ["page", "archivePage"] && path == $path][0]${WITH_T
 const NOT_FOUND = `*[_id == "notFound"][0]${WITH_TEMPLATES}`;
 
 type Settings = { siteUrl?: string; forms?: FormSetting[] } & SiteData["settings"];
-export type FormSetting = { name?: string; formKey?: string; redirect?: string; message?: string; tag?: string };
+export type FormSetting = { name?: string; formKey?: string; redirect?: string; message?: string; tag?: string; emailTo?: string[]; emailFrom?: string };
 
 export async function getSite(): Promise<{ data: SiteData; settings: Settings; fromCms: boolean }> {
   // SITE_CONTENT=local forces the built-in copy (e.g. to compare with the CMS).

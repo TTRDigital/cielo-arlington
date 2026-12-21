@@ -82,14 +82,16 @@ export async function POST(req: Request) {
   const blocked = guardSubmission({ fields, honeypot: raw("website_url"), token: raw("ttr_ft"), ip: clientIp(req.headers), form: formName });
   if (blocked) return success();
 
-  const delivered = await deliverLead({ form: formName, fields, page, tag: setting?.tag });
-  if (!delivered) {
-    return Response.json({ errors: { restricted: [`Something went wrong and your message was not sent. Please call us at ${PHONE}.`] } }, { status: 423 });
+  const delivered = await deliverLead({ form: formName, fields, page, tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom });
+  if (!delivered.ok) {
+    // A "[TEST]" submission (lib/lead.ts) is told why; visitors are asked to call.
+    const why = delivered.test ? ` (${delivered.detail})` : "";
+    return Response.json({ errors: { restricted: [`Something went wrong and your message was not sent. Please call us at ${PHONE}.${why}`] } }, { status: 423 });
   }
   return success();
 }
 
 /** WordPress answers a plain "0" (400) to a GET without an action. */
 export function GET() {
-  return new Response("0", { status: 400, headers: { "X-Form-Handler": "3" } });
+  return new Response("0", { status: 400, headers: { "X-Form-Handler": "4" } });
 }

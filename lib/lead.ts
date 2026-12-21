@@ -17,7 +17,13 @@ export type Lead = {
   fields: Record<string, string>;
   page: string;
   tag?: string;
+  /** Who is emailed (Site settings > Forms > Send submissions to). LEAD_EMAIL_TO, when set, wins. */
+  emailTo?: string[];
+  /** Sender shown on the email (Site settings > Forms). LEAD_EMAIL_FROM, when set, wins. */
+  emailFrom?: string;
 };
+
+export type Delivery = { ok: boolean; test: boolean; detail: string };
 
 function clean(v: string | undefined) {
   return v?.trim().replace(/^["']|["']$/g, "").trim() || "";
@@ -52,7 +58,7 @@ function pick(fields: Record<string, string>, re: RegExp, not?: RegExp) {
   return key ? fields[key] : "";
 }
 
-export async function deliverLead(lead: Lead) {
+export async function deliverLead(lead: Lead): Promise<Delivery> {
   const f = lead.fields;
   const name = pick(f, /^(full )?name$/i) || f.name || "";
   const phone = pick(f, /phone/i);
@@ -99,10 +105,10 @@ export async function deliverLead(lead: Lead) {
 
   const to = test
     ? [email]
-    : clean(process.env.LEAD_EMAIL_TO)
+    : (clean(process.env.LEAD_EMAIL_TO) || (lead.emailTo || []).join(","))
         .split(/[,;\s]+/)
         .filter(Boolean);
-  const from = clean(process.env.LEAD_EMAIL_FROM);
+  const from = clean(process.env.LEAD_EMAIL_FROM) || clean(lead.emailFrom) || "Cielo Website <website@cieloarlington.com>";
   const subject = `${test ? "[TEST] " : ""}New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`;
   const rows = Object.entries(f)
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
@@ -111,8 +117,9 @@ export async function deliverLead(lead: Lead) {
   const text = `New submission on ${lead.page}\n\n${Object.entries(f).map(([k, v]) => `${k}: ${v}`).join("\n")}`;
 
   // Postmark: the From address must be a verified sender signature or on a verified domain.
-  const postmark = clean(process.env.POSTMARK_SERVER_TOKEN);
-  if (postmark && to.length && from) {
+  // The token under the names people give it in their host's settings.
+  const postmark = clean(process.env.POSTMARK_SERVER_TOKEN || process.env.POSTMARK_API_TOKEN || process.env.POSTMARK_API_KEY || process.env.POSTMARK_TOKEN || process.env.POSTMARK_SERVER_API_TOKEN);
+  if (postmark && to.length) {
     tasks.push(
       post(clean(process.env.POSTMARK_API_URL) || "https://api.postmarkapp.com/email", {
         method: "POST",
@@ -143,13 +150,14 @@ export async function deliverLead(lead: Lead) {
   }
 
   if (!tasks.length) {
-    console.warn("[lead] No delivery configured (no GHL_WEBHOOK_URL, and no POSTMARK_SERVER_TOKEN or RESEND_API_KEY with LEAD_EMAIL_TO). Lead:", JSON.stringify(lead));
-    return false;
+    const missing = [!postmark && !resendKey && !webhook ? "no Postmark token (POSTMARK_SERVER_TOKEN) in the environment" : "", !to.length ? "no recipients" : ""].filter(Boolean).join("; ");
+    console.warn(`[lead] No delivery configured: ${missing}. Lead:`, JSON.stringify({ form: lead.form, fields: lead.fields, page: lead.page }));
+    return { ok: false, test, detail: `Not configured: ${missing}.` };
   }
   const results = await Promise.allSettled(tasks);
-  const failed = results.filter((r) => r.status === "rejected");
-  for (const r of failed) console.error("[lead] delivery failed", (r as PromiseRejectedResult).reason);
-  return failed.length < results.length;
+  const failed = results.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
+  for (const r of failed) console.error("[lead] delivery failed", r.reason);
+  return { ok: failed.length < results.length, test, detail: failed.map((r) => String(r.reason?.message || r.reason)).join(" | ") || `sent from ${from} to ${to.length} address(es)` };
 }
 
 function esc(s: string) {
