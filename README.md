@@ -81,6 +81,14 @@ fetched after the page loads (too fast = bot, older than 3 hours = stale), conte
 spam and the like) and 3 submissions per address per day. A blocked submission gets the normal
 success answer and is not delivered.
 
+Recipients and the sender are in Site settings > Forms ("Send submissions to", "Sender"); `LEAD_EMAIL_TO` /
+`LEAD_EMAIL_FROM`, when set, win. Only the Postmark token has to be in the host's environment. The sender
+must be verified with Postmark.
+
+Checking delivery on a deployed site without emailing the restaurant: submit the form from a
+`@ttrdigitalmarketing.com` address (or a domain in `LEAD_TEST_DOMAINS`) with a message starting `[TEST]`.
+It is emailed to that address only, skips the CRM, and a failure answers with the reason.
+
 Test (never against the real destination):
 
 ```bash
