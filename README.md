@@ -38,7 +38,8 @@ npm run dev                  # http://localhost:3000, editor at /cms
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | The site's address (canonical URLs, sitemap, social images). Default `https://cieloarlington.com` |
 | `GHL_WEBHOOK_URL` | GoHighLevel inbound webhook for contact form leads |
-| `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Lead email through Resend (instead of, or as well as, the webhook) |
+| `POSTMARK_SERVER_TOKEN`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Lead email through Postmark (`LEAD_EMAIL_FROM` must be a verified sender; optional `POSTMARK_MESSAGE_STREAM`, default `outbound`) |
+| `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Lead email through Resend instead |
 | `FORM_TOKEN_SECRET` | Any long random string: signs the form's anti-spam token |
 | `SANITY_REVALIDATE_SECRET` | Secret of the Sanity publish webhook (`/api/revalidate`) |
 | `SANITY_WRITE_TOKEN` | Only on your machine, for `npm run seed` / `npm run sanity-cors` |
@@ -72,7 +73,7 @@ The Fluent Forms form on `/contact-us/` is unchanged and still posts to `/wp-adm
 The route answers in Fluent Forms' own format (success message / field errors with status 423), so
 the plugin's script behaves as before. A lead is delivered with labelled fields — Full Name, Email,
 Phone Number, Message — plus the page and the form name, to `GHL_WEBHOOK_URL` and/or by email
-(`RESEND_API_KEY` + `LEAD_EMAIL_TO`). If no destination is configured, or delivery fails, the visitor
+(`POSTMARK_SERVER_TOKEN` or `RESEND_API_KEY`, with `LEAD_EMAIL_TO`). If no destination is configured, or delivery fails, the visitor
 is told to call (571) 728-2444.
 
 Spam protection (`lib/form-guard.ts`, invisible): a hidden field people never fill, a signed token

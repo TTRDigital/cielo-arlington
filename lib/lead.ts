@@ -3,7 +3,8 @@ import "server-only";
 /**
  * Delivers a website form submission:
  * - GHL_WEBHOOK_URL: GoHighLevel inbound webhook (flat JSON)
- * - RESEND_API_KEY + LEAD_EMAIL_TO (+ LEAD_EMAIL_FROM): optional email notification
+ * - POSTMARK_SERVER_TOKEN + LEAD_EMAIL_TO + LEAD_EMAIL_FROM: email notification through Postmark
+ * - RESEND_API_KEY + LEAD_EMAIL_TO (+ LEAD_EMAIL_FROM): email notification through Resend
  */
 
 /**
@@ -91,29 +92,51 @@ export async function deliverLead(lead: Lead) {
     );
   }
 
-  const resendKey = clean(process.env.RESEND_API_KEY);
-  const to = clean(process.env.LEAD_EMAIL_TO);
-  if (resendKey && to) {
-    const rows = Object.entries(f)
-      .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0"><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`)
-      .join("");
+  const to = clean(process.env.LEAD_EMAIL_TO)
+    .split(/[,;\s]+/)
+    .filter(Boolean);
+  const from = clean(process.env.LEAD_EMAIL_FROM);
+  const subject = `New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`;
+  const rows = Object.entries(f)
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
+    .join("");
+  const html = `<p>New submission on <a href="${esc(lead.page)}">${esc(lead.page)}</a></p><table>${rows}</table>`;
+  const text = `New submission on ${lead.page}\n\n${Object.entries(f).map(([k, v]) => `${k}: ${v}`).join("\n")}`;
+
+  // Postmark: the From address must be a verified sender signature or on a verified domain.
+  const postmark = clean(process.env.POSTMARK_SERVER_TOKEN);
+  if (postmark && to.length && from) {
     tasks.push(
-      post("https://api.resend.com/emails", {
+      post(clean(process.env.POSTMARK_API_URL) || "https://api.postmarkapp.com/email", {
         method: "POST",
-        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        headers: { "X-Postmark-Server-Token": postmark, Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
-          from: clean(process.env.LEAD_EMAIL_FROM) || "Cielo Website <onboarding@resend.dev>",
-          to: to.split(/[,;]\s*/),
-          reply_to: email || undefined,
-          subject: `New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`,
-          html: `<p>New submission on <a href="${esc(lead.page)}">${esc(lead.page)}</a></p><table>${rows}</table>`,
+          From: from,
+          To: to.join(","),
+          ReplyTo: email || undefined,
+          Subject: subject,
+          HtmlBody: html,
+          TextBody: text,
+          MessageStream: clean(process.env.POSTMARK_MESSAGE_STREAM) || "outbound",
+          Tag: "website-lead",
         }),
       }),
     );
   }
 
+  const resendKey = clean(process.env.RESEND_API_KEY);
+  if (resendKey && to.length) {
+    tasks.push(
+      post("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: from || "Cielo Website <onboarding@resend.dev>", to, reply_to: email || undefined, subject, html }),
+      }),
+    );
+  }
+
   if (!tasks.length) {
-    console.warn("[lead] No delivery configured (GHL_WEBHOOK_URL is not a URL and no RESEND_API_KEY + LEAD_EMAIL_TO). Lead:", JSON.stringify(lead));
+    console.warn("[lead] No delivery configured (no GHL_WEBHOOK_URL, and no POSTMARK_SERVER_TOKEN or RESEND_API_KEY with LEAD_EMAIL_TO). Lead:", JSON.stringify(lead));
     return false;
   }
   const results = await Promise.allSettled(tasks);
