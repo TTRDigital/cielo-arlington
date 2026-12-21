@@ -64,8 +64,13 @@ export async function deliverLead(lead: Lead) {
   const [first, ...rest] = name.trim().split(/\s+/);
   const tasks: Promise<void>[] = [];
 
+  // Test mode: a message starting with "[TEST]" from the agency's own address goes to that address
+  // only (not to the restaurant, not to the CRM), so delivery can be checked without bothering anyone.
+  const testDomains = (clean(process.env.LEAD_TEST_DOMAINS) || "ttrdigitalmarketing.com").toLowerCase().split(/[,\s]+/).filter(Boolean);
+  const test = /^\s*\[TEST\]/i.test(pick(f, /message|comment|question/i)) && testDomains.includes(email.toLowerCase().split("@")[1] || "");
+
   const webhook = clean(process.env.GHL_WEBHOOK_URL);
-  if (/^https?:\/\//.test(webhook)) {
+  if (!test && /^https?:\/\//.test(webhook)) {
     tasks.push(
       post(webhook, {
         method: "POST",
@@ -92,11 +97,13 @@ export async function deliverLead(lead: Lead) {
     );
   }
 
-  const to = clean(process.env.LEAD_EMAIL_TO)
-    .split(/[,;\s]+/)
-    .filter(Boolean);
+  const to = test
+    ? [email]
+    : clean(process.env.LEAD_EMAIL_TO)
+        .split(/[,;\s]+/)
+        .filter(Boolean);
   const from = clean(process.env.LEAD_EMAIL_FROM);
-  const subject = `New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`;
+  const subject = `${test ? "[TEST] " : ""}New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`;
   const rows = Object.entries(f)
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("");

@@ -91,5 +91,5 @@ export async function POST(req: Request) {
 
 /** WordPress answers a plain "0" (400) to a GET without an action. */
 export function GET() {
-  return new Response("0", { status: 400 });
+  return new Response("0", { status: 400, headers: { "X-Form-Handler": "3" } });
 }
