@@ -37,7 +37,8 @@ npm run dev                  # http://localhost:3000, editor at /cms
 | Variable | For |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | The site's address (canonical URLs, sitemap, social images). Default `https://cieloarlington.com` |
-| `GHL_WEBHOOK_URL` | GoHighLevel inbound webhook for contact form leads |
+| `TTR_SITE_KEY`, `TTR_FORM_SECRET` | Hands every contact form lead to TTR OS (both are needed; see Contact form) |
+| `GHL_WEBHOOK_URL` | Optional: GoHighLevel inbound webhook for contact form leads |
 | `POSTMARK_SERVER_TOKEN`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Lead email through Postmark (`LEAD_EMAIL_FROM` must be a verified sender; optional `POSTMARK_MESSAGE_STREAM`, default `outbound`) |
 | `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Lead email through Resend instead |
 | `FORM_TOKEN_SECRET` | Any long random string: signs the form's anti-spam token |
@@ -69,30 +70,56 @@ addresses. An editor changes an image by pasting another path/URL or with the im
 
 ## Contact form
 
-The Fluent Forms form on `/contact-us/` is unchanged and still posts to `/wp-admin/admin-ajax.php`.
+The Fluent Forms form on `/contact-us/` still posts to `/wp-admin/admin-ajax.php`. One thing differs from WordPress: the phone
+number stays as the guest types it. The plugin's pattern, (000) 000-0000, garbled +1 numbers and cut foreign ones and extensions
+(`lib/site/form-guard-html.ts` takes it out).
 The route answers in Fluent Forms' own format (success message / field errors with status 423), so
 the plugin's script behaves as before. A lead is delivered with labelled fields — Full Name, Email,
-Phone Number, Message — plus the page and the form name, to `GHL_WEBHOOK_URL` and/or by email
-(`POSTMARK_SERVER_TOKEN` or `RESEND_API_KEY`, with `LEAD_EMAIL_TO`). If no destination is configured, or delivery fails, the visitor
-is told to call (571) 728-2444.
+Phone Number, Message — plus the page and the form name, by email (`POSTMARK_SERVER_TOKEN` or
+`RESEND_API_KEY`, with `LEAD_EMAIL_TO`), to TTR OS and, if `GHL_WEBHOOK_URL` is set, to GoHighLevel. All are sent at the same time,
+so none waits for another. If no destination is configured, or every one fails, the visitor is told to call (571) 728-2444.
 
-Spam protection (`lib/form-guard.ts`, invisible): a hidden field people never fill, a signed token
-fetched after the page loads (too fast = bot, older than 3 hours = stale), content checks (link
-spam and the like) and 3 submissions per address per day. A blocked submission gets the normal
-success answer and is not delivered.
+**TTR OS** (`lib/ttr-os.ts`) needs two values from Cielo's Integrations page there: the site key (`TTR_SITE_KEY`) and
+the form secret (`TTR_FORM_SECRET`, server only). Make them in TTR OS first, then add them to the host for Production and
+Preview, then redeploy. The message is signed with the secret, and only TTR OS's own "kept" counts. If TTR OS refuses it or is
+down, the email still goes out, and the log has a `[lead] delivery failed` line with the reason: look for that lead in
+TTR OS, and enter it by hand from the email if it isn't there. With a wrong secret every lead is refused (`401 (refused, signature)`).
+
+Spam protection (`lib/form-guard.ts`): a hidden field people never fill, a signed token fetched as
+the page loads (too fast = bot), content checks and 10 submissions per address per hour, 30 per day (guests in
+one office, hotel or phone network share an address). No message disappears without a trace:
+
+- **Clearly spam or a bot** (sales pitches, link markup, no token …): not delivered. The sender sees "your message was not sent" with the phone number, in case it was a guest.
+- **Might be spam** (a web link, a word such as "casino", an odd phone number, a page that slept for over 3 hours): delivered as usual, with "[Possible spam]" in the email's subject and the tag `possible-spam` in the CRM.
+
+Both are logged as a `[form-guard]` line with the reason, without personal details.
+
+A press on Send before the form is ready (the plugin's script is late, or the token is under 3 seconds old) is kept and sent
+once as soon as it is; a line under the button says so, with the phone number after 15 seconds. Without JavaScript the
+phone number takes the button's place. A form post to a page itself gets a redirect to that page (`proxy.ts`).
+
+If the connection drops or the site crashes, the sender reads that the message may not have been sent, with the
+phone number (`lib/site/form-guard-html.ts`). If TTR OS or the CRM took the message but nobody was emailed (Postmark
+failed, or no recipients are set), they read that it is there but may be seen late, so they needn't send it again. TTR OS alone counts only if it has the whole message among
+the leads: if it cut it at 2,000 characters or took it for a sales pitch, the sender is told that it was not sent.
 
 Recipients and the sender are in Site settings > Forms ("Send submissions to", "Sender"); `LEAD_EMAIL_TO` /
-`LEAD_EMAIL_FROM`, when set, win. Only the Postmark token has to be in the host's environment. The sender
+`LEAD_EMAIL_FROM`, when set, win. Only the Postmark token and the two TTR OS values have to be in the host's environment. The sender
 must be verified with Postmark.
 
 Checking delivery on a deployed site without emailing the restaurant: submit the form from a
 `@ttrdigitalmarketing.com` address (or a domain in `LEAD_TEST_DOMAINS`) with a message starting `[TEST]`.
-It is emailed to that address only, skips the CRM, and a failure answers with the reason.
+It is emailed to that address only, filed in TTR OS as a test, and skips the CRM. The form then says what happened at each
+destination, and to how many addresses a guest's message would go. It passes only if a guest's message would
+be emailed and reach TTR OS (GoHighLevel is not part of the test). It cannot show that the restaurant's own inboxes let the email in: for that, send one ordinary message.
 
 Test (never against the real destination):
 
 ```bash
-GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead FORM_TOKEN_SECRET=local-test-secret npm run start
+SITE_CONTENT=local GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead POSTMARK_SERVER_TOKEN=fake \
+  POSTMARK_API_URL=http://127.0.0.1:4010/email LEAD_EMAIL_TO=staff@example.com \
+  TTR_OS_URL=http://127.0.0.1:4010 TTR_SITE_KEY=local-key TTR_FORM_SECRET=local-form-secret \
+  FORM_TOKEN_SECRET=local-test-secret npm run start
 ```
 
 ```bash
@@ -154,8 +181,8 @@ because the fixes change the `<head>` on purpose.
 | Same, after fixes | 20/20 identical |
 | `npm run verify -- --fixed` after fixes | 12/12 |
 | Redirects on the production build | 1,772/1,772 URLs answer like the live site; all 521 rules tested |
-| Contact form in a browser, 1440px and 390px, local webhook catcher | all checks pass (validation, success, one lead with labelled fields, bots dropped, failure message) |
-| Unit tests (`npm test`) | 18/18 |
+| Contact form in a browser, 1440px and 390px, local webhook catcher | all checks pass (validation, success, one lead with labelled fields, bots stopped, failure message) |
+| Unit tests (`npm test`) | all pass |
 | Audit on the local production build | 0 problems |
 
 Sanity is seeded (15 documents) and the site reads from it (`X-Content-Source: cms`); the same checks pass on https://cielo-arlington.vercel.app.
