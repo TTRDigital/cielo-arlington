@@ -9,7 +9,8 @@
  *
  * Checks: Fluent Forms' own validation errors appear; a real submission shows the success message,
  * hides the form and arrives at the catcher once, with labelled fields, page and form name;
- * bots (honeypot, no token, too fast) get the normal answer but nothing is delivered;
+ * a message that might be spam arrives, marked; a stopped one shows the sender that it was not sent, with
+ * the phone number, and keeps their text; bots (honeypot, no token, too fast) are stopped, nothing is delivered;
  * a failed delivery shows the error with the phone number.
  */
 import { createServer } from "node:http";
@@ -92,11 +93,31 @@ for (const width of [1440, 390]) {
   check(lead.form === "Contact Form" && /\/contact-us\/$/.test(lead.page_url || ""), `${width}px: form name and page`, `${lead.form} | ${lead.page_url}`);
   check(lead.phone === "+15715550123" && lead.first_name === "Test" && lead.last_name === "Visitor", `${width}px: name split and phone in E.164 for the CRM`, `${lead.phone}`);
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-${width}.png` }).catch(() => {});
+
+  // 2b. A message the filter stops: the sender sees that it was not sent, and it is still in the form.
+  const count = leads.length;
+  const pitch = "We offer SEO and backlinks for restaurants";
+  await page.goto(`${SERVER}/contact-us/`, { waitUntil: "load" });
+  await page.waitForFunction(() => document.querySelector("input[name=ttr_ft]")?.value);
+  await form.locator('input[name="names[first_name]"]').fill("Test Visitor");
+  await form.locator('input[name="email"]').fill("test@example.com");
+  await form.locator('input[name="input_mask"]').click();
+  await form.locator('input[name="input_mask"]').pressSequentially("5715550123", { delay: 30 });
+  await form.locator('textarea[name="description"]').fill(pitch);
+  await wait(3500);
+  await form.locator("button[type=submit]").click();
+  const notice = page.getByText(/your message was not sent/i);
+  await notice.waitFor({ timeout: 20000 });
+  check(/\(571\) 728-2444/.test(await notice.innerText()), `${width}px: stopped message: the sender is told, with the phone number`, JSON.stringify(await notice.innerText()));
+  check((await form.locator('textarea[name="description"]').inputValue()) === pitch && !(await page.locator(".ff-message-success").count()), `${width}px: stopped message: text kept, no thank-you`);
+  check(leads.length === count, `${width}px: stopped message: nothing delivered`);
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-stopped-${width}.png` }).catch(() => {});
   await context.close();
 }
 
 // 3. Bots, posting directly.
 const token = async () => (await (await fetch(`${SERVER}/api/form-token/`)).json()).token;
+const told = (r) => r.status === 423 && /not sent.*\(571\) 728-2444/.test(r.text);
 const submit = async (fields, ip) => {
   const data = new URLSearchParams({ "names[first_name]": "Bot Test", email: "bot@example.com", input_mask: "(571) 555-0100", description: "hello there", _wp_http_referer: "/contact-us/", ...fields });
   const res = await fetch(`${SERVER}/wp-admin/admin-ajax.php?t=${Date.now()}`, {
@@ -115,17 +136,24 @@ let before = leads.length;
   const t = await token();
   await wait(3500);
   r = await submit({ ttr_ft: t, website_url: "https://spam.example", description: "honeypot-case" }, "203.0.113.50");
-  check(r.status === 200 && /"success":true/.test(r.text) && leads.length === before, "bot filling the hidden field: normal answer, nothing delivered");
+  check(told(r) && leads.length === before, "bot filling the hidden field: told, nothing delivered", r.text.slice(0, 160));
   r = await submit({ description: "no-token-case" }, "203.0.113.51");
-  check(r.status === 200 && leads.length === before, "submission without a token: nothing delivered");
+  check(told(r) && leads.length === before, "submission without a token: told, nothing delivered");
   r = await submit({ ttr_ft: await token(), description: "too-fast-case" }, "203.0.113.52");
-  check(r.status === 200 && leads.length === before, "submission within 3 seconds of opening the page: nothing delivered");
+  check(told(r) && leads.length === before, "submission within 3 seconds of opening the page: told, nothing delivered");
   r = await submit({ ttr_ft: t, description: "Great offer buy cheap pills http://a.example http://b.example http://c.example" }, "203.0.113.53");
-  check(r.status === 200 && leads.length === before, "link spam: nothing delivered");
-  // Rate limit: the 4th real submission from one address in a day is dropped.
+  check(told(r) && leads.length === before, "link spam: told, nothing delivered");
+  // Ordinary guests, and one the filter is not sure about.
+  for (const [i, description] of ["Please reply to my work email, dana@acme.com", "Reach me on WhatsApp please", "Does the birthday package come with a free gift?"].entries()) {
+    r = await submit({ ttr_ft: t, description }, `203.0.113.${60 + i}`);
+    check(r.status === 200 && leads.at(-1)?.message === description && !leads.at(-1).tags.includes("possible-spam"), "guest message delivered, unmarked", description);
+  }
+  r = await submit({ ttr_ft: t, description: "Our wedding page: https://weddings.example/tessa" }, "203.0.113.63");
+  check(r.status === 200 && /"success":true/.test(r.text) && /wedding page/.test(leads.at(-1)?.message) && leads.at(-1).tags.includes("possible-spam"), "message with a link: delivered, marked", JSON.stringify(leads.at(-1)?.tags));
+  // Rate limit: the 11th submission from one address in an hour is stopped.
   before = leads.length;
-  for (let i = 0; i < 4; i++) await submit({ ttr_ft: t, description: `rate-limit-case ${i}` }, "203.0.113.54");
-  check(leads.length === before + 3, "rate limit: 3 submissions per address per day delivered, the 4th dropped", `(${leads.length - before})`);
+  for (let i = 0; i < 11; i++) r = await submit({ ttr_ft: t, description: `rate-limit-case ${i}` }, "203.0.113.54");
+  check(leads.length === before + 10 && told(r), "rate limit: 10 submissions per address per hour delivered, the 11th told", `(${leads.length - before})`);
   // Delivery failure: the visitor is told, with the phone number.
   r = await submit({ ttr_ft: t, description: "FAIL-DELIVERY" }, "203.0.113.55");
   check(r.status === 423 && /\(571\) 728-2444/.test(r.text), "failed delivery: error with the phone number", r.text.slice(0, 140));

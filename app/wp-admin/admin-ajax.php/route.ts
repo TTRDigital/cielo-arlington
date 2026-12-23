@@ -1,6 +1,6 @@
 import { getSite } from "@/lib/site/data";
 import { deliverLead } from "@/lib/lead";
-import { clientIp, guardSubmission } from "@/lib/form-guard";
+import { clientIp, EMAIL, guardSubmission } from "@/lib/form-guard";
 import formFields from "@/content/form-fields.json";
 
 /**
@@ -24,7 +24,6 @@ type FormDef = { name: string; fields: Record<string, string>; rules?: Record<st
 const FORMS = formFields as Record<string, FormDef>;
 
 const PHONE = "(571) 728-2444";
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: Request) {
   let body: URLSearchParams;
@@ -77,12 +76,14 @@ export async function POST(req: Request) {
       },
     });
 
-  // Invisible spam protection (lib/form-guard.ts). A blocked submission gets the normal success answer,
-  // is not delivered and is logged, so a bot learns nothing.
-  const blocked = guardSubmission({ fields, honeypot: raw("website_url"), token: raw("ttr_ft"), ip: clientIp(req.headers), form: formName });
-  if (blocked) return success();
+  // Spam protection (lib/form-guard.ts). The filter can be wrong, so a stopped message is never answered
+  // with "thank you": the sender is told that it was not sent, and how to reach the restaurant.
+  const verdict = guardSubmission({ fields, honeypot: raw("website_url"), token: raw("ttr_ft"), ip: clientIp(req.headers), form: formName });
+  if (verdict?.action === "block") {
+    return Response.json({ errors: { restricted: [`Sorry, your message was not sent. Please call us at ${PHONE}, or reload this page and try again.`] } }, { status: 423 });
+  }
 
-  const delivered = await deliverLead({ form: formName, fields, page, tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom });
+  const delivered = await deliverLead({ form: formName, fields, page, possibleSpam: verdict?.action === "mark", tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom });
   if (!delivered.ok) {
     // A "[TEST]" submission (lib/lead.ts) is told why; visitors are asked to call.
     const why = delivered.test ? ` (${delivered.detail})` : "";

@@ -76,10 +76,14 @@ Phone Number, Message — plus the page and the form name, to `GHL_WEBHOOK_URL` 
 (`POSTMARK_SERVER_TOKEN` or `RESEND_API_KEY`, with `LEAD_EMAIL_TO`). If no destination is configured, or delivery fails, the visitor
 is told to call (571) 728-2444.
 
-Spam protection (`lib/form-guard.ts`, invisible): a hidden field people never fill, a signed token
-fetched after the page loads (too fast = bot, older than 3 hours = stale), content checks (link
-spam and the like) and 3 submissions per address per day. A blocked submission gets the normal
-success answer and is not delivered.
+Spam protection (`lib/form-guard.ts`): a hidden field people never fill, a signed token fetched after
+the page loads (too fast = bot), content checks and 10 submissions per address per hour (guests in one
+office or on one phone network share an address). No message disappears without a trace:
+
+- **Clearly spam or a bot** (sales pitches, link markup, no token …): not delivered. The sender sees "your message was not sent" with the phone number, in case it was a guest.
+- **Might be spam** (a web link, a word such as "casino", an odd phone number, a page left open for over 3 hours): delivered as usual, with "[Possible spam]" in the email's subject and the tag `possible-spam` in the CRM.
+
+Both are logged as a `[form-guard]` line with the reason, without personal details.
 
 Recipients and the sender are in Site settings > Forms ("Send submissions to", "Sender"); `LEAD_EMAIL_TO` /
 `LEAD_EMAIL_FROM`, when set, win. Only the Postmark token has to be in the host's environment. The sender
@@ -154,8 +158,8 @@ because the fixes change the `<head>` on purpose.
 | Same, after fixes | 20/20 identical |
 | `npm run verify -- --fixed` after fixes | 12/12 |
 | Redirects on the production build | 1,772/1,772 URLs answer like the live site; all 521 rules tested |
-| Contact form in a browser, 1440px and 390px, local webhook catcher | all checks pass (validation, success, one lead with labelled fields, bots dropped, failure message) |
-| Unit tests (`npm test`) | 18/18 |
+| Contact form in a browser, 1440px and 390px, local webhook catcher | all checks pass (validation, success, one lead with labelled fields, bots stopped, failure message) |
+| Unit tests (`npm test`) | 15/15 |
 | Audit on the local production build | 0 problems |
 
 Sanity is seeded (15 documents) and the site reads from it (`X-Content-Source: cms`); the same checks pass on https://cielo-arlington.vercel.app.

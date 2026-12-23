@@ -17,6 +17,8 @@ export type Lead = {
   fields: Record<string, string>;
   page: string;
   tag?: string;
+  /** The spam filter was not sure (lib/form-guard.ts): delivered as usual, but marked. */
+  possibleSpam?: boolean;
   /** Who is emailed (Site settings > Forms > Send submissions to). LEAD_EMAIL_TO, when set, wins. */
   emailTo?: string[];
   /** Sender shown on the email (Site settings > Forms). LEAD_EMAIL_FROM, when set, wins. */
@@ -84,7 +86,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
         body: JSON.stringify({
           source: "Website form",
           form: lead.form,
-          tags: ["website-lead", ...(lead.tag ? [lead.tag] : [])],
+          tags: ["website-lead", ...(lead.tag ? [lead.tag] : []), ...(lead.possibleSpam ? ["possible-spam"] : [])],
           submitted_at: new Date().toISOString(),
           name,
           first_name: first || "",
@@ -109,12 +111,13 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
         .split(/[,;\s]+/)
         .filter(Boolean);
   const from = clean(process.env.LEAD_EMAIL_FROM) || clean(lead.emailFrom) || "Cielo Website <website@cieloarlington.com>";
-  const subject = `${test ? "[TEST] " : ""}New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`;
+  const subject = `${test ? "[TEST] " : ""}${lead.possibleSpam ? "[Possible spam] " : ""}New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`;
   const rows = Object.entries(f)
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("");
-  const html = `<p>New submission on <a href="${esc(lead.page)}">${esc(lead.page)}</a></p><table>${rows}</table>`;
-  const text = `New submission on ${lead.page}\n\n${Object.entries(f).map(([k, v]) => `${k}: ${v}`).join("\n")}`;
+  const note = lead.possibleSpam ? "The website's spam filter was not sure about this message. It may be from a real guest, so please read it." : "";
+  const html = `${note && `<p><b>${note}</b></p>`}<p>New submission on <a href="${esc(lead.page)}">${esc(lead.page)}</a></p><table>${rows}</table>`;
+  const text = `${note && `${note}\n\n`}New submission on ${lead.page}\n\n${Object.entries(f).map(([k, v]) => `${k}: ${v}`).join("\n")}`;
 
   // Postmark: the From address must be a verified sender signature or on a verified domain.
   // The token under the names people give it in their host's settings.
