@@ -3,6 +3,7 @@ import { feedXml, sitemapXml } from "@/lib/site/sitemaps";
 import { guessRedirect } from "@/lib/site/guess";
 import { renderDocument } from "@/lib/site/render";
 import { withFormGuard } from "@/lib/site/form-guard-html";
+import { withTtrTracker } from "@/lib/site/ttr-tracker-html";
 import { dataset, projectId } from "@/sanity/env";
 
 /**
@@ -62,7 +63,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ path?: string[
     const target = guessRedirect(path, await allPaths(site.fromCms));
     if (target) return permanent(target);
   }
-  const html = withFormGuard(renderDocument(resolved, site.data, path, { projectId, dataset, origin }));
+  const html = withTtrTracker(withFormGuard(renderDocument(resolved, site.data, path, { projectId, dataset, origin })));
   return new Response(html, {
     status: resolved.kind === "notFound" ? 404 : 200,
     headers: {
