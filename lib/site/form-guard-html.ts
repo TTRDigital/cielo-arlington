@@ -7,11 +7,13 @@ export const NO_ANSWER = `Sorry, your message may not have been sent. Please try
  * Adds the invisible parts of the form protection (lib/form-guard.ts) to every Fluent Forms form:
  * a honeypot input people never see and a token input filled by a small script after the page loads.
  * Both are inside the <form>, so Fluent Forms sends them with the other fields.
+ * data-ttr-skip keeps the TTR OS tracker, if it is ever put on the site, from sending a second copy: the
+ * server hands every message over (lib/ttr-os.ts).
  *
  * The script also gives Fluent Forms a text to show when the site gives no proper answer. The plugin fires
  * this event just before it prints the answer's text, which would be nothing or "Internal Server Error".
  */
-const FORM = /(<form\b[^>]*\bclass="[^"]*\bfrm-fluent-form\b[^"]*"[^>]*>)/g;
+const FORM = /(<form\b[^>]*\bclass="[^"]*\bfrm-fluent-form\b[^"]*"[^>]*)>/g;
 const FIELDS =
   '<input type="hidden" name="ttr_ft" value="">' +
   '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">' +
@@ -31,5 +33,5 @@ export function withFormGuard(html: string) {
   FORM.lastIndex = 0;
   if (!FORM.test(html)) return html;
   FORM.lastIndex = 0;
-  return html.replace(FORM, `$1${FIELDS}`).replace("</body>", `${SCRIPT}</body>`);
+  return html.replace(FORM, `$1 data-ttr-skip>${FIELDS}`).replace("</body>", `${SCRIPT}</body>`);
 }

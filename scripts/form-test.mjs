@@ -4,6 +4,7 @@
  *
  *   # 1. start the site with the catcher as its destination
  *   SITE_CONTENT=local GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead POSTMARK_SERVER_TOKEN=fake \
+ *     TTR_OS_URL=http://127.0.0.1:4010 TTR_SITE_KEY=local-key TTR_FORM_SECRET=local-form-secret \
  *     POSTMARK_API_URL=http://127.0.0.1:4010/email LEAD_EMAIL_TO=staff@example.com \
  *     FORM_TOKEN_SECRET=local-test-secret npm run start
  *   # 2. run the test (it starts the catcher on port 4010 itself)
@@ -14,9 +15,12 @@
  * a message that might be spam arrives, marked; a stopped one shows the sender that it was not sent, with
  * the phone number, and keeps their text; bots (honeypot, no token, too fast) are stopped, nothing is delivered;
  * a failed delivery, a dropped connection and a crash show an error with the phone number; if only the
- * email failed, the sender hears that the message is there but may be seen late.
+ * email failed, the sender hears that the message is there but may be seen late; every delivered message is
+ * handed to TTR OS once, signed, and TTR OS failing changes nothing for the guest or the email; a [TEST] message
+ * says what happened at each destination.
  * The browser can reach nothing but the site under test.
  */
+import { createHmac } from "node:crypto";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
 
@@ -27,10 +31,20 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 const leads = [];
 const emails = [];
+const handed = []; // what TTR OS kept
 const catcher = createServer((req, res) => {
   let body = "";
   req.on("data", (c) => (body += c));
   req.on("end", () => {
+    if (req.url === "/api/site/form") {
+      const answer = (status, json) => res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(json));
+      const p = Object.fromEntries(new URLSearchParams(body));
+      const signed = req.headers["x-ttr-signature"] === createHmac("sha256", "local-form-secret").update(body, "utf8").digest("hex");
+      if (!signed || p.k !== "local-key" || Math.abs(Date.now() - Number(p.ttr_ts)) > 300_000) return answer(401, { ok: false, outcome: "refused", reason: "signature" });
+      if (/FAIL-(DELIVERY|TTR-OS)/.test(p.f_message)) return answer(200, { ok: false, outcome: "refused", reason: "rate_limit" });
+      handed.push(p);
+      return answer(200, { ok: true, outcome: "lead", reason: null });
+    }
     const lead = JSON.parse(body || "{}");
     if (req.url === "/email") {
       emails.push(lead);
@@ -100,12 +114,19 @@ for (const width of [1440, 390]) {
     `${width}px: labelled fields (Full Name, Email, Phone Number, Message)`,
     JSON.stringify(lead.fields),
   );
+  const inOs = handed.filter((l) => l.f_message.includes(stamp));
+  check(
+    inOs.length === 1 && inOs[0].f_name === "Test Visitor" && inOs[0].f_email === `test-${stamp}@example.com` && /571.*555.*0123/.test(inOs[0].f_phone) && inOs[0].p === "/contact-us/" && inOs[0].ttr_ip === `203.0.113.${10 + n}` && !inOs[0].f_test,
+    `${width}px: handed to TTR OS exactly once, signed, with the guest's address`,
+    JSON.stringify(inOs),
+  );
   check(lead.form === "Contact Form" && /\/contact-us\/$/.test(lead.page_url || ""), `${width}px: form name and page`, `${lead.form} | ${lead.page_url}`);
   check(lead.phone === "+15715550123" && lead.first_name === "Test" && lead.last_name === "Visitor", `${width}px: name split and phone in E.164 for the CRM`, `${lead.phone}`);
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-${width}.png` }).catch(() => {});
 
   // 2b. A message the filter stops: the sender sees that it was not sent, and it is still in the form.
   const count = leads.length;
+  const countOs = handed.length;
   const pitch = "We offer SEO and backlinks for restaurants";
   await page.goto(`${SERVER}/contact-us/`, { waitUntil: "load" });
   await page.waitForFunction(() => document.querySelector("input[name=ttr_ft]")?.value);
@@ -120,7 +141,7 @@ for (const width of [1440, 390]) {
   await notice.waitFor({ timeout: 20000 });
   check(/\(571\) 728-2444/.test(await notice.innerText()), `${width}px: stopped message: the sender is told, with the phone number`, JSON.stringify(await notice.innerText()));
   check((await form.locator('textarea[name="description"]').inputValue()) === pitch && !(await page.locator(".ff-message-success").count()), `${width}px: stopped message: text kept, no thank-you`);
-  check(leads.length === count, `${width}px: stopped message: nothing delivered`);
+  check(leads.length === count && handed.length === countOs, `${width}px: stopped message: nothing delivered`);
 
   // 2c. The site crashes, or the connection drops as they press Send: told, with the phone number.
   await form.locator('textarea[name="description"]').fill("Table for two?");
@@ -190,6 +211,16 @@ let before = leads.length;
   before = leads.length;
   r = await submit({ ttr_ft: t, description: "FAIL-EMAIL" }, "203.0.113.56");
   check(r.status === 200 && leads.length === before + 1 && /no need to send it again.*\(571\) 728-2444/.test(r.text) && !/thank you/i.test(r.text), "email failed, CRM has it: told not to send it again, with the phone number", r.text.slice(60, 330));
+  // TTR OS refuses it: the email went out, so the guest gets the usual thank-you.
+  const [mailed, kept] = [emails.length, handed.length];
+  r = await submit({ ttr_ft: t, description: "FAIL-TTR-OS" }, "203.0.113.58");
+  check(r.status === 200 && /thank you/i.test(r.text) && emails.length === mailed + 1 && handed.length === kept, "TTR OS refused it: emailed all the same, usual thank-you");
+  // Test mode: only the tester is emailed, TTR OS files it as a test, the CRM gets nothing, and the answer says so.
+  before = leads.length;
+  r = await submit({ ttr_ft: t, email: "tester@ttrdigitalmarketing.com", description: "[TEST] all good" }, "203.0.113.59");
+  check(r.status === 200 && /Test complete.*TTR OS: kept, marked as a test.*emailed to 1 address/.test(r.text) && emails.at(-1).To === "tester@ttrdigitalmarketing.com" && handed.at(-1).f_test === "1" && leads.length === before, "[TEST]: each destination reported, restaurant and CRM untouched", r.text.slice(60, 400));
+  r = await submit({ ttr_ft: t, email: "tester@ttrdigitalmarketing.com", description: "[TEST] FAIL-TTR-OS" }, "203.0.113.59");
+  check(r.status === 423 && /TTR OS: answered 200 \(refused, rate_limit\)/.test(r.text), "[TEST]: a refusal by TTR OS is shown to the tester", r.text.slice(0, 300));
   r = await submit({ ttr_ft: t, "names[first_name]": `Dana\r\nBcc: x@example.com ${"a ".repeat(2000)}`, description: "long name" }, "203.0.113.57");
   check(!/[\r\n]/.test(emails.at(-1)?.Subject) && emails.at(-1)?.Subject.length < 150, "a script's long name with a line break: one short subject", JSON.stringify(emails.at(-1)?.Subject));
   const bad = await fetch(`${SERVER}/wp-admin/admin-ajax.php`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "action=heartbeat" });

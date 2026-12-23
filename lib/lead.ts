@@ -1,7 +1,10 @@
 import "server-only";
+import { sendToTtrOs, ttrOsSettings } from "./ttr-os.ts";
 
 /**
- * Delivers a website form submission:
+ * Delivers a website form submission. Every destination gets it at the same time, so a slow or failing one
+ * never keeps it from the others:
+ * - TTR_SITE_KEY + TTR_FORM_SECRET: TTR OS, where the agency keeps every lead (lib/ttr-os.ts)
  * - GHL_WEBHOOK_URL: GoHighLevel inbound webhook (flat JSON)
  * - POSTMARK_SERVER_TOKEN + LEAD_EMAIL_TO + LEAD_EMAIL_FROM: email notification through Postmark
  * - RESEND_API_KEY + LEAD_EMAIL_TO (+ LEAD_EMAIL_FROM): email notification through Resend
@@ -23,9 +26,15 @@ export type Lead = {
   emailTo?: string[];
   /** Sender shown on the email (Site settings > Forms). LEAD_EMAIL_FROM, when set, wins. */
   emailFrom?: string;
+  /** For TTR OS, which limits floods per visitor and drops known bots. */
+  ip?: string;
+  userAgent?: string;
 };
 
-/** ok: at least one destination took it. emailFailed: the CRM took it, but no email went out. */
+/**
+ * ok: at least one destination took it (a test: all of them did). emailFailed: it is in TTR OS or the CRM, but no
+ * email went out. detail: what happened at each destination, for the tester and the log.
+ */
 export type Delivery = { ok: boolean; emailFailed: boolean; test: boolean; detail: string };
 
 function clean(v: string | undefined) {
@@ -77,13 +86,19 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   const zip = pick(f, /zip|postal/i);
   const service = pick(f, /service|treatment/i);
   const [first, ...rest] = name.trim().split(/\s+/);
+  const message = pick(f, /message|comment|question/i);
   const tasks: Promise<void>[] = [];
   const emails: Promise<void>[] = [];
 
-  // Test mode: a message starting with "[TEST]" from the agency's own address goes to that address
-  // only (not to the restaurant, not to the CRM), so delivery can be checked without bothering anyone.
+  // Test mode: a message starting with "[TEST]" from the agency's own address is emailed to that address
+  // only (not to the restaurant, not to the CRM) and filed in TTR OS as a test, so both can be checked
+  // without bothering anyone.
   const testDomains = (clean(process.env.LEAD_TEST_DOMAINS) || "ttrdigitalmarketing.com").toLowerCase().split(/[,\s]+/).filter(Boolean);
-  const test = /^\s*\[TEST\]/i.test(pick(f, /message|comment|question/i)) && testDomains.includes(email.toLowerCase().split("@")[1] || "");
+  const test = /^\s*\[TEST\]/i.test(message) && testDomains.includes(email.toLowerCase().split("@")[1] || "");
+
+  const { settings: ttrOs, missing: ttrOsMissing } = ttrOsSettings();
+  const handOver = ttrOs && sendToTtrOs({ form: lead.form, name, email, phone, message, page: lead.page, possibleSpam: lead.possibleSpam, test, ip: lead.ip, userAgent: lead.userAgent }, ttrOs);
+  if (handOver) tasks.push(handOver);
 
   const webhook = clean(process.env.GHL_WEBHOOK_URL);
   if (!test && /^https?:\/\//.test(webhook)) {
@@ -105,7 +120,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
           address,
           postal_code: zip,
           service_needed: service,
-          message: pick(f, /message|comment|question/i),
+          message,
           page_url: lead.page,
           fields: f,
         }),
@@ -113,11 +128,8 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
     );
   }
 
-  const to = test
-    ? [email]
-    : (clean(process.env.LEAD_EMAIL_TO) || (lead.emailTo || []).join(","))
-        .split(/[,;\s]+/)
-        .filter(Boolean);
+  const recipients = (clean(process.env.LEAD_EMAIL_TO) || (lead.emailTo || []).join(",")).split(/[,;\s]+/).filter(Boolean);
+  const to = test ? [email] : recipients;
   const from = clean(process.env.LEAD_EMAIL_FROM) || clean(lead.emailFrom) || "Cielo Website <website@cieloarlington.com>";
   const subject = `${test ? "[TEST] " : ""}${lead.possibleSpam ? "[Possible spam] " : ""}New ${lead.form || "website"} submission${name ? ` from ${subjectName(name)}` : ""}`;
   const rows = Object.entries(f)
@@ -171,16 +183,26 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
     );
   }
 
-  if (!tasks.length && !emails.length) {
-    const missing = [!postmark && !resendKey && !webhook ? "no Postmark token (POSTMARK_SERVER_TOKEN) in the environment" : "", !to.length ? "no recipients" : ""].filter(Boolean).join("; ");
-    console.warn(`[lead] No delivery configured: ${missing}. Lead:`, JSON.stringify({ form: lead.form, fields: lead.fields, page: lead.page }));
-    return { ok: false, emailFailed: false, test, detail: `Not configured: ${missing}.` };
-  }
-  const [results, mailed] = await Promise.all([Promise.allSettled([...tasks, ...emails]), Promise.allSettled(emails)]);
+  const noEmail = [!postmark && !resendKey ? "no Postmark token (POSTMARK_SERVER_TOKEN) in the environment" : "", !to.length ? "no recipients" : ""].filter(Boolean).join(", ");
+  const [results, mailed, handedOver] = await Promise.all([Promise.allSettled([...tasks, ...emails]), Promise.allSettled(emails), Promise.allSettled(handOver ? [handOver] : [])]);
   const failed = results.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
   for (const r of failed) console.error("[lead] delivery failed", r.reason);
-  const ok = failed.length < results.length;
-  return { ok, emailFailed: ok && mailed.length > 0 && mailed.every((r) => r.status === "rejected"), test, detail: failed.map((r) => String(r.reason?.message || r.reason)).join(" | ") || `sent from ${sentFrom} to ${to.length} address(es)` };
+  if (!emails.length) console.error(`[lead] nobody was emailed: ${noEmail}`);
+  if (!ttrOs) console.error(`[lead] not sent to TTR OS: ${ttrOsMissing.join(" and ")} missing in the environment`);
+
+  const emailed = mailed.some((r) => r.status === "fulfilled");
+  // A test passes only if a guest's message would arrive everywhere too.
+  const guests = sentFrom !== from ? `refused, because Postmark has not verified the sender ${from}` : recipients.length ? `emailed to ${recipients.length} address(es)` : "emailed to nobody: no recipients are set";
+  const ok = test ? emailed && Boolean(ttrOs) && !failed.length && recipients.length > 0 && sentFrom === from : failed.length < results.length;
+  if (!results.length) console.warn("[lead] No destination is set up. Lead:", JSON.stringify({ form: lead.form, fields: lead.fields, page: lead.page }));
+
+  const why = (settled: PromiseSettledResult<void>[]) => settled.flatMap((r) => (r.status === "rejected" ? [String(r.reason?.message || r.reason)] : [])).join(" | ");
+  const detail = [
+    `Email: ${emails.length ? why(mailed) || `sent from ${sentFrom} to ${to.length} address(es)` : noEmail}.`,
+    `TTR OS: ${ttrOs ? why(handedOver).replace(/^TTR OS /, "") || `kept${test ? ", marked as a test" : ""}` : `not connected, ${ttrOsMissing.join(" and ")} missing in the environment`}.`,
+    ...(test ? [`Guests' messages would be ${guests}.`] : []),
+  ].join(" ");
+  return { ok, emailFailed: ok && !emailed, test, detail };
 }
 
 function esc(s: string) {

@@ -38,6 +38,7 @@ function prep(html: string) {
     (wrap.length ? wrap : $(el)).remove();
   });
   $("script#ttr-form-guard").remove();
+  $("form[data-ttr-skip]").removeAttr("data-ttr-skip");
   return $;
 }
 
