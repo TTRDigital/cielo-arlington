@@ -69,6 +69,9 @@ test("a guest's message that could be spam is delivered, marked", () => {
   assert.equal(content({ ...guest, "Full Name": "Dana 2" }), "mark bad_name");
   assert.equal(content({ ...guest, "Phone Number": "(571) 555-____" }), "mark bad_phone");
   assert.equal(content({ ...guest, "Phone Number": "000-0000" }), "mark bad_phone");
+  for (const phone of ["+1 571-555-0123", "15715550123", "571.555.0123", "+1 (571) 555-0123 ext. 45678", "571-555-0123 x4567", "Cell # 571-555-0123", "+44 20 7946 0958", "+44 (0)20 7946 0958", "+49 1512 3456789"]) {
+    assert.equal(content({ ...guest, "Phone Number": phone }), "deliver", phone);
+  }
 });
 
 test("typical spam is blocked", () => {

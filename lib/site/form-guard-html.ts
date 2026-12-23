@@ -11,7 +11,11 @@ const LATE_MS = 15_000;
 export const TOKEN_WAIT_MS = 3500;
 
 /**
- * Adds to every Fluent Forms form what the plugin doesn't have:
+ * Takes one thing out of every Fluent Forms form: the number pattern (data-mask) of the phone field. The plugin fits
+ * whatever is typed to "(000) 000-0000", so +1 571-555-0123 became (157) 155-5012, and numbers from abroad and
+ * extensions were cut. Without it a number stays as the guest typed it.
+ *
+ * And adds what the plugin doesn't have:
  *
  * - The invisible parts of the form protection (lib/form-guard.ts): a honeypot input people never see and a token
  *   input, filled by a small script as the page loads. Both are inside the <form>, so Fluent Forms sends them
@@ -27,6 +31,7 @@ export const TOKEN_WAIT_MS = 3500;
  *   "Internal Server Error".
  */
 const FORM = /(<form\b[^>]*\bclass="[^"]*\bfrm-fluent-form\b[^"]*"[^>]*)>([\s\S]*?)<\/form>/g;
+const MASK = / data-mask="[^"]*"/g;
 const FIELDS =
   '<input type="hidden" name="ttr_ft" value="">' +
   '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">' +
@@ -73,7 +78,7 @@ export function withFormGuard(html: string) {
   // The script goes in once, at the start of the first form.
   let script = `<script id="ttr-form-guard">${FORM_SCRIPT}</script>`;
   return html.replace(FORM, (_, tag: string, inside: string) => {
-    const form = `${tag} data-ttr-skip>${script}${FIELDS}${inside}${NOTES}</form>`;
+    const form = `${tag} data-ttr-skip>${script}${FIELDS}${inside.replace(MASK, "")}${NOTES}</form>`;
     script = "";
     return form;
   });

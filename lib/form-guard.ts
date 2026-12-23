@@ -118,7 +118,8 @@ export function checkContent(f: Fields): Verdict {
   if (/([\p{L}\p{N}])\1{9,}/u.test(text)) return mark("bot_pattern");
   if (name !== undefined && (name.length > 100 || /[\d@<>\\{}[\]|=]/.test(name) || !/\p{L}/u.test(name))) return mark("bad_name");
   if (phone !== undefined) {
-    const digits = phone.replace(/\D/g, "");
+    // Without an extension after the number: "571-555-0123 ext. 4567".
+    const digits = phone.replace(/(?<=(?:\d\D*){7})(?:ext|x|#).*$/i, "").replace(/\D/g, "");
     if (digits.length < 7 || digits.length > 15 || /^(\d)\1+$/.test(digits)) return mark("bad_phone");
   }
   return null;

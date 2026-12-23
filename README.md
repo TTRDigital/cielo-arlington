@@ -70,7 +70,9 @@ addresses. An editor changes an image by pasting another path/URL or with the im
 
 ## Contact form
 
-The Fluent Forms form on `/contact-us/` is unchanged and still posts to `/wp-admin/admin-ajax.php`.
+The Fluent Forms form on `/contact-us/` still posts to `/wp-admin/admin-ajax.php`. One thing differs from WordPress: the phone
+number stays as the guest types it. The plugin's pattern, (000) 000-0000, garbled +1 numbers and cut foreign ones and extensions
+(`lib/site/form-guard-html.ts` takes it out).
 The route answers in Fluent Forms' own format (success message / field errors with status 423), so
 the plugin's script behaves as before. A lead is delivered with labelled fields — Full Name, Email,
 Phone Number, Message — plus the page and the form name, by email (`POSTMARK_SERVER_TOKEN` or

@@ -14,6 +14,7 @@
  * hides the form and arrives at the catcher once, with labelled fields, page and form name;
  * a message that might be spam arrives, marked; a stopped one shows the sender that it was not sent, with
  * the phone number, and keeps their text; bots (honeypot, no token, too fast) are stopped, nothing is delivered;
+ * a phone number arrives everywhere as it was typed;
  * a press on Send before the page's scripts are there is kept, says so, and arrives once; without JavaScript the
  * guest reads the phone number; a form post to a page is answered with a redirect to that page;
  * a failed delivery, a dropped connection and a crash show an error with the phone number; if only the
@@ -126,6 +127,52 @@ for (const width of [1440, 390]) {
   check(lead.phone === "+15715550123" && lead.first_name === "Test" && lead.last_name === "Visitor", `${width}px: name split and phone in E.164 for the CRM`, `${lead.phone}`);
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-${width}.png` }).catch(() => {});
 
+  // 2a. A phone number arrives as the guest wrote it: typed, corrected in the middle, pasted, or filled in by the browser.
+  const phone = form.locator('input[name="input_mask"]');
+  const at = (el, i) => el.setSelectionRange(i, i);
+  const ways = {
+    typed: async (v) => phone.pressSequentially(v, { delay: 15 }),
+    corrected: async (v) => {
+      await phone.pressSequentially(v.slice(0, 5) + "9" + v.slice(5), { delay: 15 });
+      await phone.evaluate(at, 6);
+      await phone.press("Backspace");
+    },
+    pasted: async (v) => phone.evaluate((el, text) => {
+      if (el.dispatchEvent(new ClipboardEvent("paste", { bubbles: true, cancelable: true }))) document.execCommand("insertText", false, text);
+    }, v),
+    "filled in": async (v) => phone.evaluate((el, text) => {
+      el.value = text;
+      for (const type of ["input", "change"]) el.dispatchEvent(new Event(type, { bubbles: true }));
+    }, v),
+  };
+  const numbers = ["+1 571-555-0123", "1 571 555 0123", "15715550123", "5715550123", "(571) 555-0123", "571.555.0123", "571-555-0123 ext. 4567", "+44 20 7946 0958"];
+  await page.goto(`${SERVER}/contact-us/`, { waitUntil: "load" });
+  await page.waitForFunction(() => document.querySelector(".ff-form-loaded input[name=ttr_ft]")?.value);
+  for (const [way, enter] of Object.entries(ways)) {
+    const shown = [];
+    for (const number of numbers) {
+      await phone.fill("");
+      await phone.focus();
+      await enter(number);
+      if (way === "pasted") await wait(150);
+      await phone.blur();
+      shown.push(await phone.inputValue());
+    }
+    check(JSON.stringify(shown) === JSON.stringify(numbers), `${width}px: phone number, ${way}: stays as it is`, JSON.stringify(shown.filter((v, i) => v !== numbers[i])));
+  }
+  for (const number of width === 390 ? ["+1 571-555-0123", "571-555-0123 ext. 4567"] : ["+44 20 7946 0958"]) {
+    await page.goto(`${SERVER}/contact-us/`, { waitUntil: "load" });
+    await form.locator('input[name="names[first_name]"]').fill("Test Visitor");
+    await form.locator('input[name="email"]').fill("test@example.com");
+    await phone.pressSequentially(number, { delay: 15 });
+    await form.locator('textarea[name="description"]').fill(`Phone ${number}`);
+    await form.locator("button[type=submit]").click();
+    await page.waitForSelector(".ff-message-success", { timeout: 20000 });
+    await wait(300);
+    const [mail, crm, os] = [emails.at(-1), leads.at(-1), handed.at(-1)];
+    check(mail.TextBody.includes(`Phone Number: ${number}\n`) && !/Possible spam/.test(mail.Subject) && crm.message === `Phone ${number}` && crm.phone_raw === number && os.f_message === `Phone ${number}` && os.f_phone === number, `${width}px: phone number in the email, the CRM and TTR OS: ${number}`, `${crm.phone_raw} | ${crm.phone} | ${os.f_phone}`);
+  }
+
   // 2b. A message the filter stops: the sender sees that it was not sent, and it is still in the form.
   const count = leads.length;
   const countOs = handed.length;
@@ -175,7 +222,7 @@ for (const width of [1440, 390]) {
   await send.waitFor();
   await form.locator('input[name="names[first_name]"]').fill("Early Visitor");
   await form.locator('input[name="email"]').fill("early@example.com");
-  await form.locator('input[name="input_mask"]').fill("5715550123");
+  await form.locator('input[name="input_mask"]').fill("+1 571-555-0123");
   await form.locator('textarea[name="description"]').fill(early);
   await send.click();
   await send.click();
@@ -186,7 +233,7 @@ for (const width of [1440, 390]) {
   await page.waitForSelector(".ff-message-success", { timeout: 20000 });
   await wait(500);
   const kept = [leads.filter((l) => l.message === early), emails.filter((e) => e.TextBody.includes(early)), handed.filter((l) => l.f_message === early)];
-  check(kept.every((k) => k.length === 1) && kept[0][0].phone === "+15715550123" && kept[0][0].name === "Early Visitor", `${width}px: early press: arrives once at each destination, thanked`, JSON.stringify(kept.map((k) => k.length)));
+  check(kept.every((k) => k.length === 1) && kept[0][0].phone === "+15715550123" && kept[2][0].f_phone === "+1 571-555-0123" && kept[0][0].name === "Early Visitor", `${width}px: early press: arrives once at each destination, thanked`, JSON.stringify(kept.map((k) => k.length)));
   await context.close();
 
   // 2e. JavaScript switched off: the phone number instead of a button that sends nothing.

@@ -15,6 +15,12 @@ test("page markup: the script comes before the fields, once; every form gets the
   assert.equal(withFormGuard("<body>no form</body>"), "<body>no form</body>");
 });
 
+test("the phone field loses its number pattern, and nothing else", () => {
+  const field = (mask: string) => `<input type="text" name="input_mask"${mask} data-name="input_mask" inputmode="tel">`;
+  const out = withFormGuard(`<form class="frm-fluent-form">${field(' data-mask="(000) 000-0000"')}</form>`);
+  assert.ok(out.includes(field("")));
+});
+
 test("whoever reads that a message is not sent also reads the phone number", () => {
   for (const text of [NO_ANSWER, LATE, NO_SCRIPT]) assert.match(text, PHONE);
 });

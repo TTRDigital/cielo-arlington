@@ -63,11 +63,12 @@ function subjectName(name: string) {
   return line.length > 80 ? `${line.slice(0, 79).join("")}…` : line.join("");
 }
 
+/** A number that can only be American, as +15715550123. Any other (from abroad, with an extension, incomplete) stays as typed. */
 function phoneE164(raw = "") {
-  const d = raw.replace(/\D/g, "");
-  if (d.length === 10) return `+1${d}`;
-  if (d.length === 11 && d.startsWith("1")) return `+${d}`;
-  return raw.trim();
+  // Numbers copied from a phone's contacts can come with invisible marks.
+  const typed = raw.replace(/\p{Cf}/gu, "").trim();
+  const digits = typed.replace(/\D/g, "");
+  return /^\+?[\d\s()./\p{Pd}]+$/u.test(typed) && (typed.startsWith("+") ? /^1[2-9]\d{9}$/ : /^1?[2-9]\d{9}$/).test(digits) ? `+1${digits.slice(-10)}` : typed;
 }
 
 /** First field whose label matches (and does not match `not`). */
