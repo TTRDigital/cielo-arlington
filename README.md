@@ -163,3 +163,7 @@ Sanity is seeded (15 documents) and the site reads from it (`X-Content-Source: c
 ## Menus (PDF)
 
 The menu links point at PDF files in `public/wp-content/uploads/...`. To update a menu, replace the file under the same name so existing links (search results, QR codes) keep working. December 2026: Food (dinner), Cocktail and Dessert were replaced; the print spreads the restaurant sent were split into single pages in reading order. Brunch and Happy Hour are still the August files.
+
+## Gallery photos added (December 2026)
+
+`node --experimental-strip-types scripts/gallery-add.mjs` added two rows (16 photos: venue, food, cocktails, brunch) to the Gallery page from the restaurant's shared photo folder. The images are in `public/wp-content/uploads/2026/12/`; the script is repeatable and also updates the CMS when `SANITY_WRITE_TOKEN` is set. Because of this the Gallery page no longer matches the old WordPress page, so `npm run verify` reports that page as different.

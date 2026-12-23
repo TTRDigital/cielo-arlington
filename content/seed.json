@@ -2464,6 +2464,342 @@
        }
       ],
       "tpl": "<div class=\"elementor-element elementor-element-22271a7 e-con-full e-flex e-con e-child\" data-id=\"22271a7\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "ca5b0938acf8",
+      "elId": "d26c0aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "96c4226127ab",
+        "elId": "d26c0ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-bar-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-bar-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-bar-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-bar-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-bar.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Bar at Cielo with teal velvet stools and pendant lights",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c0ab elementor-widget elementor-widget-image\" data-id=\"d26c0ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "4c05e45716e3",
+        "elId": "d26c0ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-ceviche-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-ceviche-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-ceviche-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-ceviche-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-ceviche.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Ceviche served in a black bowl",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c0ac elementor-widget elementor-widget-image\" data-id=\"d26c0ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c0aa e-con-full e-flex e-con e-child\" data-id=\"d26c0aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "1d10f9a84b1f",
+      "elId": "d26c1aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "3def98d80652",
+        "elId": "d26c1ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-martini-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-martini-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-martini-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-martini-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-martini.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Martini with olives and a sidecar on ice",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c1ab elementor-widget elementor-widget-image\" data-id=\"d26c1ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "bfb2dd4b405f",
+        "elId": "d26c1ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-dining-room-booths-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-dining-room-booths-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-dining-room-booths-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-dining-room-booths-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-dining-room-booths.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Dining room booths beside the cloud video wall",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c1ac elementor-widget elementor-widget-image\" data-id=\"d26c1ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c1aa e-con-full e-flex e-con e-child\" data-id=\"d26c1aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "cf5161d6a236",
+      "elId": "d26c2aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "e09e141ede9d",
+        "elId": "d26c2ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-branzino-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-branzino-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-branzino-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-branzino-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-branzino.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Whole grilled branzino with herbs",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c2ab elementor-widget elementor-widget-image\" data-id=\"d26c2ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "93928d42259e",
+        "elId": "d26c2ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-blue-cocktail-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-blue-cocktail-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-blue-cocktail-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-blue-cocktail-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-blue-cocktail.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Blue cocktail topped with edible flowers",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c2ac elementor-widget elementor-widget-image\" data-id=\"d26c2ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c2aa e-con-full e-flex e-con e-child\" data-id=\"d26c2aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "7a2b5c2aaa19",
+      "elId": "d26c3aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "2f053fdfa754",
+        "elId": "d26c3ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-lounge-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-lounge-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-lounge-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-lounge-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-lounge.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Lounge with a round tufted sofa and cocktail tables",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c3ab elementor-widget elementor-widget-image\" data-id=\"d26c3ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "ec409466a665",
+        "elId": "d26c3ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-yucca-pave-caviar-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-yucca-pave-caviar-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-yucca-pave-caviar-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-yucca-pave-caviar-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-yucca-pave-caviar.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Crispy yucca topped with caviar",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c3ac elementor-widget elementor-widget-image\" data-id=\"d26c3ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c3aa e-con-full e-flex e-con e-child\" data-id=\"d26c3aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "4b693f7e4cea",
+      "elId": "d26c4aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "cae4992c655b",
+        "elId": "d26c4ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-brunch-toast-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-brunch-toast-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-brunch-toast-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-brunch-toast-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-brunch-toast.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Guests toasting with brunch cocktails",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c4ab elementor-widget elementor-widget-image\" data-id=\"d26c4ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "a3fe6e433d82",
+        "elId": "d26c4ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-tomahawk-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-tomahawk-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-tomahawk-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-tomahawk-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-tomahawk.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Dry-aged tomahawk steak on a wooden board with sauces",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c4ac elementor-widget elementor-widget-image\" data-id=\"d26c4ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c4aa e-con-full e-flex e-con e-child\" data-id=\"d26c4aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "85484820fe58",
+      "elId": "d26c5aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "dd3cd7e3ee1d",
+        "elId": "d26c5ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-tableside-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-tableside-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-tableside-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-tableside-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-tableside.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Guest spooning sauce over a plated dish",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c5ab elementor-widget elementor-widget-image\" data-id=\"d26c5ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "1f9e49ca2fcd",
+        "elId": "d26c5ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-dining-room-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-dining-room-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-dining-room-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-dining-room-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-dining-room.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Dining room tables beneath the cloud video wall",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c5ac elementor-widget elementor-widget-image\" data-id=\"d26c5ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c5aa e-con-full e-flex e-con e-child\" data-id=\"d26c5aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "9e653d79da46",
+      "elId": "d26c6aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "60da24285a56",
+        "elId": "d26c6ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-brunch-spread-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-brunch-spread-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-brunch-spread-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-brunch-spread-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-brunch-spread.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Brunch spread with a mimosa",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c6ab elementor-widget elementor-widget-image\" data-id=\"d26c6ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "933c31123518",
+        "elId": "d26c6ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-pink-cocktail-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-pink-cocktail-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-pink-cocktail-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-pink-cocktail-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-pink-cocktail.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Pink cocktail garnished with edible flowers",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c6ac elementor-widget elementor-widget-image\" data-id=\"d26c6ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c6aa e-con-full e-flex e-con e-child\" data-id=\"d26c6aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
+     },
+     {
+      "_key": "17826cb35e5b",
+      "elId": "d26c7aa",
+      "_type": "elContainer",
+      "children": [
+       {
+        "_key": "10be0ed892c4",
+        "elId": "d26c7ab",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-mural-hallway-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-mural-hallway-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-mural-hallway-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-mural-hallway-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-mural-hallway.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Hallway with a floral mural and neon light",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c7ab elementor-widget elementor-widget-image\" data-id=\"d26c7ab\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       },
+       {
+        "_key": "54c2ba12add3",
+        "elId": "d26c7ac",
+        "_type": "elImage",
+        "widget": "image",
+        "image": {
+         "_type": "wpImage",
+         "src": "/wp-content/uploads/2026/12/cielo-brunch-eggs-683x1024.webp",
+         "srcset": "/wp-content/uploads/2026/12/cielo-brunch-eggs-683x1024.webp 683w, /wp-content/uploads/2026/12/cielo-brunch-eggs-200x300.webp 200w, /wp-content/uploads/2026/12/cielo-brunch-eggs-768x1152.webp 768w, /wp-content/uploads/2026/12/cielo-brunch-eggs.webp 1024w",
+         "sizes": "(max-width: 683px) 100vw, 683px",
+         "width": "683",
+         "height": "1024",
+         "alt": "Brunch plate with a poached egg and potatoes",
+         "attrs": "loading=\"lazy\" decoding=\"async\" class=\"attachment-large size-large\""
+        },
+        "tpl": "<div class=\"elementor-element elementor-element-d26c7ac elementor-widget elementor-widget-image\" data-id=\"d26c7ac\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"image.default\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t[[@img:image]]\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>"
+       }
+      ],
+      "tpl": "<div class=\"elementor-element elementor-element-d26c7aa e-con-full e-flex e-con e-child\" data-id=\"d26c7aa\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t[[@nodes:children]]</div>"
      }
     ],
     "tpl": "<div class=\"elementor-element elementor-element-eeb68c9 e-grid e-con-boxed e-con e-parent\" data-id=\"eeb68c9\" data-element_type=\"container\" data-e-type=\"container\">\n\t\t\t\t\t<div class=\"e-con-inner\">\n\t\t[[@nodes:children]]</div>\n\t\t\t\t</div>"
