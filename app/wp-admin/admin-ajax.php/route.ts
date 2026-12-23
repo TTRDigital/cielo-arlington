@@ -1,6 +1,7 @@
 import { getSite } from "@/lib/site/data";
 import { deliverLead } from "@/lib/lead";
 import { clientIp, guardSubmission } from "@/lib/form-guard";
+import { sendToTtrOs } from "@/lib/ttr-os";
 import formFields from "@/content/form-fields.json";
 
 /**
@@ -82,13 +83,20 @@ export async function POST(req: Request) {
   const blocked = guardSubmission({ fields, honeypot: raw("website_url"), token: raw("ttr_ft"), ip: clientIp(req.headers), form: formName });
   if (blocked) return success();
 
-  const delivered = await deliverLead({ form: formName, fields, page, tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom });
-  if (!delivered.ok) {
+  // Two destinations at once: the restaurant's email (lib/lead.ts) and TTR OS, where it becomes a lead (lib/ttr-os.ts).
+  // The visitor is told it was sent when either one took it; only when both failed are they asked to call.
+  const [delivered, os] = await Promise.all([
+    deliverLead({ form: formName, fields, page, tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom }),
+    sendToTtrOs({ form: formName, fields, page, ip: clientIp(req.headers), userAgent: req.headers.get("user-agent") || "" }),
+  ]);
+  if (!os.ok) console.error("[lead] TTR OS:", os.detail);
+  if (!delivered.ok && os.ok) console.error("[lead] email not sent, lead saved in TTR OS:", delivered.detail);
+  if (!delivered.ok && (!os.ok || delivered.test)) {
     // A "[TEST]" submission (lib/lead.ts) is told why; visitors are asked to call.
     const why = delivered.test ? ` (${delivered.detail})` : "";
     return Response.json({ errors: { restricted: [`Something went wrong and your message was not sent. Please call us at ${PHONE}.${why}`] } }, { status: 423 });
   }
-  if (delivered.test) console.log("[lead] test delivery:", delivered.detail);
+  if (delivered.test) console.log("[lead] test delivery:", delivered.detail, "|", os.detail);
   return success();
 }
 
