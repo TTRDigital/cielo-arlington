@@ -3,7 +3,9 @@
  * webhook catcher (never the real lead destination).
  *
  *   # 1. start the site with the catcher as its destination
- *   GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead FORM_TOKEN_SECRET=local-test-secret npm run start
+ *   SITE_CONTENT=local GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead POSTMARK_SERVER_TOKEN=fake \
+ *     POSTMARK_API_URL=http://127.0.0.1:4010/email LEAD_EMAIL_TO=staff@example.com \
+ *     FORM_TOKEN_SECRET=local-test-secret npm run start
  *   # 2. run the test (it starts the catcher on port 4010 itself)
  *   NODE_PATH=/opt/node22/lib/node_modules node scripts/form-test.mjs [--server=http://localhost:3000]
  *
@@ -11,7 +13,9 @@
  * hides the form and arrives at the catcher once, with labelled fields, page and form name;
  * a message that might be spam arrives, marked; a stopped one shows the sender that it was not sent, with
  * the phone number, and keeps their text; bots (honeypot, no token, too fast) are stopped, nothing is delivered;
- * a failed delivery shows the error with the phone number.
+ * a failed delivery, a dropped connection and a crash show an error with the phone number; if only the
+ * email failed, the sender hears that the message is there but may be seen late.
+ * The browser can reach nothing but the site under test.
  */
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
@@ -22,11 +26,17 @@ const SERVER = process.argv.find((a) => a.startsWith("--server="))?.slice(9) || 
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
 
 const leads = [];
+const emails = [];
 const catcher = createServer((req, res) => {
   let body = "";
   req.on("data", (c) => (body += c));
   req.on("end", () => {
     const lead = JSON.parse(body || "{}");
+    if (req.url === "/email") {
+      emails.push(lead);
+      res.writeHead(/FAIL-(DELIVERY|EMAIL)/.test(lead.TextBody) ? 422 : 200).end("{}");
+      return;
+    }
     if (/FAIL-DELIVERY/.test(lead.message || "")) {
       res.writeHead(400).end("refused");
       return;
@@ -48,7 +58,7 @@ let n = 0;
 for (const width of [1440, 390]) {
   n++;
   const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, userAgent: UA, extraHTTPHeaders: { "x-forwarded-for": `203.0.113.${10 + n}` } });
-  await context.route(/elfsight|google\.com\/maps|googleapis|gstatic/, (r) => r.abort());
+  await context.route((url) => url.hostname !== new URL(SERVER).hostname, (r) => r.abort());
   const page = await context.newPage();
   const posts = [];
   page.on("response", async (r) => {
@@ -111,6 +121,25 @@ for (const width of [1440, 390]) {
   check(/\(571\) 728-2444/.test(await notice.innerText()), `${width}px: stopped message: the sender is told, with the phone number`, JSON.stringify(await notice.innerText()));
   check((await form.locator('textarea[name="description"]').inputValue()) === pitch && !(await page.locator(".ff-message-success").count()), `${width}px: stopped message: text kept, no thank-you`);
   check(leads.length === count, `${width}px: stopped message: nothing delivered`);
+
+  // 2c. The site crashes, or the connection drops as they press Send: told, with the phone number.
+  await form.locator('textarea[name="description"]').fill("Table for two?");
+  const ajax = "**/wp-admin/admin-ajax.php*";
+  for (const [what, answer] of [
+    ["crash", (r) => r.fulfill({ status: 500, contentType: "text/plain", body: "Internal Server Error" })],
+    ["dropped connection", (r) => r.abort("internetdisconnected")],
+  ]) {
+    await wait(1600); // Fluent Forms ignores a second press within 1.5 seconds
+    await page.route(ajax, answer);
+    const failed = page.waitForEvent(what === "crash" ? "requestfinished" : "requestfailed", (r) => r.url().includes("admin-ajax.php"));
+    await form.locator("button[type=submit]").click();
+    await failed;
+    await page.getByText(/your message may not have been sent.*\(571\) 728-2444/i).waitFor({ timeout: 20000 });
+    const shown = await page.locator(".ff-errors-in-stack").innerText();
+    check(!/Internal Server Error/.test(shown) && (await form.locator('textarea[name="description"]').inputValue()) === "Table for two?", `${width}px: ${what}: told, with the phone number, text kept`, JSON.stringify(shown));
+    await page.unroute(ajax);
+  }
+  check(leads.length === count, `${width}px: crash and dropped connection: nothing delivered`);
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-stopped-${width}.png` }).catch(() => {});
   await context.close();
 }
@@ -157,6 +186,12 @@ let before = leads.length;
   // Delivery failure: the visitor is told, with the phone number.
   r = await submit({ ttr_ft: t, description: "FAIL-DELIVERY" }, "203.0.113.55");
   check(r.status === 423 && /\(571\) 728-2444/.test(r.text), "failed delivery: error with the phone number", r.text.slice(0, 140));
+  // Only the email fails: the CRM has the message, so no error, but no plain thank-you either.
+  before = leads.length;
+  r = await submit({ ttr_ft: t, description: "FAIL-EMAIL" }, "203.0.113.56");
+  check(r.status === 200 && leads.length === before + 1 && /no need to send it again.*\(571\) 728-2444/.test(r.text) && !/thank you/i.test(r.text), "email failed, CRM has it: told not to send it again, with the phone number", r.text.slice(60, 330));
+  r = await submit({ ttr_ft: t, "names[first_name]": `Dana\r\nBcc: x@example.com ${"a ".repeat(2000)}`, description: "long name" }, "203.0.113.57");
+  check(!/[\r\n]/.test(emails.at(-1)?.Subject) && emails.at(-1)?.Subject.length < 150, "a script's long name with a line break: one short subject", JSON.stringify(emails.at(-1)?.Subject));
   const bad = await fetch(`${SERVER}/wp-admin/admin-ajax.php`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "action=heartbeat" });
   check(bad.status === 400 && (await bad.text()) === "0", "unknown action: 400 and \"0\", like WordPress");
 }

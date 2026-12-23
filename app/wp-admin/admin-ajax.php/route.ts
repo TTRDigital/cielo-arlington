@@ -1,6 +1,7 @@
 import { getSite } from "@/lib/site/data";
 import { deliverLead } from "@/lib/lead";
 import { clientIp, EMAIL, guardSubmission } from "@/lib/form-guard";
+import { PHONE } from "@/lib/site/form-guard-html";
 import formFields from "@/content/form-fields.json";
 
 /**
@@ -22,8 +23,6 @@ export const dynamic = "force-dynamic";
 type Rule = { value?: boolean; message?: string };
 type FormDef = { name: string; fields: Record<string, string>; rules?: Record<string, Record<string, Rule>> };
 const FORMS = formFields as Record<string, FormDef>;
-
-const PHONE = "(571) 728-2444";
 
 export async function POST(req: Request) {
   let body: URLSearchParams;
@@ -65,12 +64,13 @@ export async function POST(req: Request) {
   const setting = (settings.forms || []).find((f) => f.formKey === formId);
   const formName = setting?.name || def.name || `Form ${formId}`;
   const message = setting?.message || "Thank you for your message. We will get in touch with you shortly";
-  const success = () =>
+  /** The thank-you of Site settings, or `notice` in its place. */
+  const success = (notice?: string) =>
     Response.json({
       success: true,
       data: {
         insert_id: Math.floor(Date.now() / 1000),
-        result: setting?.redirect ? { redirectUrl: new URL(setting.redirect, origin).toString(), message } : { redirectTo: "samePage", message, action: "hide_form" },
+        result: setting?.redirect && !notice ? { redirectUrl: new URL(setting.redirect, origin).toString(), message } : { redirectTo: "samePage", message: notice || message, action: "hide_form" },
         error: "",
         iframe: "",
       },
@@ -91,6 +91,8 @@ export async function POST(req: Request) {
     const why = delivered.test ? ` (${delivered.detail})` : "";
     return Response.json({ errors: { restricted: [`Something went wrong and your message was not sent. Please call us at ${PHONE}.${why}`] } }, { status: 423 });
   }
+  // The CRM has the message, but nobody was emailed: no plain thank-you, and no reason to send it twice.
+  if (delivered.emailFailed) return success(`We have your message, but it may take us longer than usual to see it. There is no need to send it again. If you need an answer soon, please call us at ${PHONE}.`);
   if (delivered.test) console.log("[lead] test delivery:", delivered.detail);
   return success();
 }

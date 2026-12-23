@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkContent, checkToken, guardSubmission, issueToken, resetRateLimit, MAX_LENGTH, MIN_SECONDS, RATE_LIMIT, RATE_WINDOW_MS, TOKEN_TTL_SECONDS } from "../lib/form-guard.ts";
+import { checkContent, checkToken, guardSubmission, issueToken, resetRateLimit, MAX_LENGTH, MIN_SECONDS, HOUR_LIMIT, DAY_LIMIT, TOKEN_TTL_SECONDS } from "../lib/form-guard.ts";
 type Env = Record<string, string | undefined>;
-import { withFormGuard } from "../lib/site/form-guard-html.ts";
+import { NO_ANSWER, withFormGuard } from "../lib/site/form-guard-html.ts";
 
 const env = { FORM_TOKEN_SECRET: "test-secret-not-real" } as Env;
 const T0 = 1_800_000_000_000;
@@ -59,6 +59,7 @@ test("a guest's message that could be spam is delivered, marked", () => {
     ["I'd like to host a casino night for my husband's 50th birthday.", "spam_words"],
     ["Our SEO team is in town. Do you have a table for eleven?", "spam_words"],
     ["We offer our digital marketing clients a yearly dinner. Do you have a private room?", "spam_words"],
+    ["We'd like a casino theme for our office party, and we can help you set up the tables.", "spam_words"],
     ["Our budget is pre-approved for up to $4,000.", "spam_words"],
     ["Found you on the first page of Google! Your food is pure porn.", "spam_words"],
     ["Our casino night is a fundraiser, all profits go to charity.", "spam_words"],
@@ -112,11 +113,18 @@ test("without any secret the token checks are off but content checks still run",
 });
 
 test("guests who share a connection all get through; a flood from one address is blocked", () => {
-  for (let i = 0; i < RATE_LIMIT; i++) assert.equal(submit(), null);
+  for (let i = 0; i < HOUR_LIMIT; i++) assert.equal(submit(), null);
   assert.deepEqual(submit(), blocked("rate_limit"));
   assert.equal(submit({ ip: "198.51.100.9" }), null);
-  const later = T0 + RATE_WINDOW_MS + 60_000;
+  const later = T0 + 3600_000 + 60_000;
   assert.equal(submit({ now: later, token: issueToken(later - 10_000, env)! }), null);
+});
+test("one address has a daily limit too, and starts afresh after a day", () => {
+  // One message every 10 minutes stays under the hour's limit.
+  const at = (n: number) => submit({ now: T0 + n * 600_000, token: issueToken(T0 + n * 600_000 - 10_000, env)! });
+  for (let i = 0; i < DAY_LIMIT; i++) assert.equal(at(i), null);
+  assert.deepEqual(at(DAY_LIMIT), blocked("rate_limit"));
+  assert.equal(at(6 * 24 + 1), null);
 });
 
 test("blocked and marked submissions are logged without personal details", () => {
@@ -142,4 +150,20 @@ test("page markup gets the hidden fields and the token script, once per form", (
   assert.match(out, /name="website_url"[^>]*tabindex="-1"/);
   assert.match(out, /\/api\/form-token\//);
   assert.equal(withFormGuard("<body>no form</body>"), "<body>no form</body>");
+});
+
+test("no proper answer from the site: Fluent Forms gets a text with the phone number; its own errors stay", () => {
+  const out = withFormGuard('<body><form class="frm-fluent-form"></form></body>');
+  const script = out.match(/<script id="ttr-form-guard">(.*?)<\/script>/)![1];
+  let failed: (e: unknown) => void = () => {};
+  const document = { readyState: "complete", querySelectorAll: () => [], addEventListener: (_: string, f: typeof failed) => (failed = f) };
+  new Function("document", "fetch", "setInterval", script)(document, () => Promise.resolve({ json: () => null }), () => {});
+  const shown = (response: Record<string, unknown>) => {
+    failed({ detail: { response } });
+    return response.responseText;
+  };
+  assert.match(NO_ANSWER, /\(571\) 728-2444/);
+  assert.equal(shown({ status: 0 }), NO_ANSWER);
+  assert.equal(shown({ status: 500, responseText: "Internal Server Error" }), NO_ANSWER);
+  assert.equal(shown({ status: 423, responseText: "{}", responseJSON: { errors: { email: {} } } }), "{}");
 });

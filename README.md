@@ -77,13 +77,17 @@ Phone Number, Message — plus the page and the form name, to `GHL_WEBHOOK_URL` 
 is told to call (571) 728-2444.
 
 Spam protection (`lib/form-guard.ts`): a hidden field people never fill, a signed token fetched after
-the page loads (too fast = bot), content checks and 10 submissions per address per hour (guests in one
-office or on one phone network share an address). No message disappears without a trace:
+the page loads (too fast = bot), content checks and 10 submissions per address per hour, 30 per day (guests in
+one office, hotel or phone network share an address). No message disappears without a trace:
 
 - **Clearly spam or a bot** (sales pitches, link markup, no token …): not delivered. The sender sees "your message was not sent" with the phone number, in case it was a guest.
 - **Might be spam** (a web link, a word such as "casino", an odd phone number, a page that slept for over 3 hours): delivered as usual, with "[Possible spam]" in the email's subject and the tag `possible-spam` in the CRM.
 
 Both are logged as a `[form-guard]` line with the reason, without personal details.
+
+If the connection drops or the site crashes, the sender reads that the message may not have been sent, with the
+phone number (`lib/site/form-guard-html.ts`). If the CRM took the message but the email failed, they read that it
+is there but may be seen late, so they needn't send it again.
 
 Recipients and the sender are in Site settings > Forms ("Send submissions to", "Sender"); `LEAD_EMAIL_TO` /
 `LEAD_EMAIL_FROM`, when set, win. Only the Postmark token has to be in the host's environment. The sender
@@ -96,7 +100,9 @@ It is emailed to that address only, skips the CRM, and a failure answers with th
 Test (never against the real destination):
 
 ```bash
-GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead FORM_TOKEN_SECRET=local-test-secret npm run start
+SITE_CONTENT=local GHL_WEBHOOK_URL=http://127.0.0.1:4010/lead POSTMARK_SERVER_TOKEN=fake \
+  POSTMARK_API_URL=http://127.0.0.1:4010/email LEAD_EMAIL_TO=staff@example.com \
+  FORM_TOKEN_SECRET=local-test-secret npm run start
 ```
 
 ```bash
@@ -159,7 +165,7 @@ because the fixes change the `<head>` on purpose.
 | `npm run verify -- --fixed` after fixes | 12/12 |
 | Redirects on the production build | 1,772/1,772 URLs answer like the live site; all 521 rules tested |
 | Contact form in a browser, 1440px and 390px, local webhook catcher | all checks pass (validation, success, one lead with labelled fields, bots stopped, failure message) |
-| Unit tests (`npm test`) | 15/15 |
+| Unit tests (`npm test`) | 19/19 |
 | Audit on the local production build | 0 problems |
 
 Sanity is seeded (15 documents) and the site reads from it (`X-Content-Source: cms`); the same checks pass on https://cielo-arlington.vercel.app.

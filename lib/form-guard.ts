@@ -17,9 +17,11 @@ type Env = Record<string, string | undefined>;
 
 export const MIN_SECONDS = 3;
 export const TOKEN_TTL_SECONDS = 3 * 3600;
-/** Guests in one office or on one phone network share an address, so this only stops a flood. */
-export const RATE_LIMIT = 10;
-export const RATE_WINDOW_MS = 3600 * 1000;
+/** Guests in one office, hotel or phone network share an address, so these only stop a flood. */
+export const HOUR_LIMIT = 10;
+export const DAY_LIMIT = 30;
+const HOUR_MS = 3600 * 1000;
+const DAY_MS = 24 * HOUR_MS;
 export const MAX_LENGTH = 10_000;
 
 export type BlockReason = "honeypot" | "no_token" | "bad_token" | "too_fast" | "bad_email" | "message_too_long" | "spam_words" | "bot_pattern" | "rate_limit";
@@ -88,7 +90,7 @@ const OFFER = words(
   "sign up (?:now|today)", "welcome bonus", "free (?:audit|quote)", "act now",
 );
 /** A message about a visit is never blocked for a PITCH word. */
-const VISIT = words("table for", "reserv(?:e|ation|ations)", "party of", "dinner", "lunch", "brunch", "birthday", "wedding", "guests", "gift cards?", "refund");
+const VISIT = words("table for", "reserv(?:e|ation|ations)", "party", "dinner", "lunch", "brunch", "birthday", "wedding", "guests", "gift cards?", "refund");
 export const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
 /** Link markup and template code. */
 const MARKUP = /<(?:a\s+href|\/a>|\/?(?:script|iframe|img|html|body)\b)|\[(?:url|link)=|\[\/(?:url|link)\]|\$\{|\{\{/i;
@@ -129,11 +131,11 @@ export function checkContent(f: Fields): Verdict {
 
 const hits = new Map<string, number[]>();
 
-/** Records one submission for this key and says whether it is over the limit. */
-export function rateLimited(key: string, now = Date.now(), limit = RATE_LIMIT) {
-  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < RATE_WINDOW_MS)) hits.delete(k);
-  const recent = (hits.get(key) || []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (recent.length >= limit) {
+/** Records one submission for this key and says whether it is over the hour's or the day's limit. */
+export function rateLimited(key: string, now = Date.now()) {
+  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => now - t < DAY_MS)) hits.delete(k);
+  const recent = (hits.get(key) || []).filter((t) => now - t < DAY_MS);
+  if (recent.length >= DAY_LIMIT || recent.filter((t) => now - t < HOUR_MS).length >= HOUR_LIMIT) {
     hits.set(key, recent);
     return true;
   }

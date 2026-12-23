@@ -25,7 +25,8 @@ export type Lead = {
   emailFrom?: string;
 };
 
-export type Delivery = { ok: boolean; test: boolean; detail: string };
+/** ok: at least one destination took it. emailFailed: the CRM took it, but no email went out. */
+export type Delivery = { ok: boolean; emailFailed: boolean; test: boolean; detail: string };
 
 function clean(v: string | undefined) {
   return v?.trim().replace(/^["']|["']$/g, "").trim() || "";
@@ -45,6 +46,12 @@ async function post(url: string, init: RequestInit) {
     await new Promise((r) => setTimeout(r, 600));
   }
   throw last;
+}
+
+/** One short line for the subject: a script can send line breaks or pages of text as a name. */
+function subjectName(name: string) {
+  const line = [...name.replace(/[\s\p{Cc}]+/gu, " ").trim()];
+  return line.length > 80 ? `${line.slice(0, 79).join("")}…` : line.join("");
 }
 
 function phoneE164(raw = "") {
@@ -71,6 +78,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   const service = pick(f, /service|treatment/i);
   const [first, ...rest] = name.trim().split(/\s+/);
   const tasks: Promise<void>[] = [];
+  const emails: Promise<void>[] = [];
 
   // Test mode: a message starting with "[TEST]" from the agency's own address goes to that address
   // only (not to the restaurant, not to the CRM), so delivery can be checked without bothering anyone.
@@ -111,7 +119,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
         .split(/[,;\s]+/)
         .filter(Boolean);
   const from = clean(process.env.LEAD_EMAIL_FROM) || clean(lead.emailFrom) || "Cielo Website <website@cieloarlington.com>";
-  const subject = `${test ? "[TEST] " : ""}${lead.possibleSpam ? "[Possible spam] " : ""}New ${lead.form || "website"} submission${name ? ` from ${name}` : ""}`;
+  const subject = `${test ? "[TEST] " : ""}${lead.possibleSpam ? "[Possible spam] " : ""}New ${lead.form || "website"} submission${name ? ` from ${subjectName(name)}` : ""}`;
   const rows = Object.entries(f)
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top"><b>${esc(k)}</b></td><td>${esc(v).replace(/\n/g, "<br>")}</td></tr>`)
     .join("");
@@ -139,7 +147,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
           Tag: "website-lead",
         }),
       });
-    tasks.push(
+    emails.push(
       send(from).catch(async (err) => {
         // Test mode only: if the configured sender is not verified with Postmark, try the tester's own
         // address as sender, to find out whether that domain is the verified one.
@@ -154,7 +162,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
 
   const resendKey = clean(process.env.RESEND_API_KEY);
   if (resendKey && to.length) {
-    tasks.push(
+    emails.push(
       post("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
@@ -163,15 +171,16 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
     );
   }
 
-  if (!tasks.length) {
+  if (!tasks.length && !emails.length) {
     const missing = [!postmark && !resendKey && !webhook ? "no Postmark token (POSTMARK_SERVER_TOKEN) in the environment" : "", !to.length ? "no recipients" : ""].filter(Boolean).join("; ");
     console.warn(`[lead] No delivery configured: ${missing}. Lead:`, JSON.stringify({ form: lead.form, fields: lead.fields, page: lead.page }));
-    return { ok: false, test, detail: `Not configured: ${missing}.` };
+    return { ok: false, emailFailed: false, test, detail: `Not configured: ${missing}.` };
   }
-  const results = await Promise.allSettled(tasks);
+  const [results, mailed] = await Promise.all([Promise.allSettled([...tasks, ...emails]), Promise.allSettled(emails)]);
   const failed = results.filter((r) => r.status === "rejected") as PromiseRejectedResult[];
   for (const r of failed) console.error("[lead] delivery failed", r.reason);
-  return { ok: failed.length < results.length, test, detail: failed.map((r) => String(r.reason?.message || r.reason)).join(" | ") || `sent from ${sentFrom} to ${to.length} address(es)` };
+  const ok = failed.length < results.length;
+  return { ok, emailFailed: ok && mailed.length > 0 && mailed.every((r) => r.status === "rejected"), test, detail: failed.map((r) => String(r.reason?.message || r.reason)).join(" | ") || `sent from ${sentFrom} to ${to.length} address(es)` };
 }
 
 function esc(s: string) {
