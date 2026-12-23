@@ -14,6 +14,8 @@
  * hides the form and arrives at the catcher once, with labelled fields, page and form name;
  * a message that might be spam arrives, marked; a stopped one shows the sender that it was not sent, with
  * the phone number, and keeps their text; bots (honeypot, no token, too fast) are stopped, nothing is delivered;
+ * a press on Send before the page's scripts are there is kept, says so, and arrives once; without JavaScript the
+ * guest reads the phone number; a form post to a page is answered with a redirect to that page;
  * a failed delivery, a dropped connection and a crash show an error with the phone number; if only the
  * email failed, the sender hears that the message is there but may be seen late; every delivered message is
  * handed to TTR OS once, signed, and TTR OS failing changes nothing for the guest or the email; a [TEST] message
@@ -162,7 +164,40 @@ for (const width of [1440, 390]) {
   }
   check(leads.length === count, `${width}px: crash and dropped connection: nothing delivered`);
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-stopped-${width}.png` }).catch(() => {});
+
+  // 2d. A weak signal: they fill in the form and press Send, twice, before the page's scripts are there.
+  const early = `early-${stamp}`;
+  let arrive;
+  const scripts = new Promise((r) => (arrive = r));
+  await page.route(/\/wp-content\/.*\.js(\?|$)/, async (r) => (await scripts, r.continue()));
+  await page.goto(`${SERVER}/contact-us/`, { waitUntil: "commit" });
+  const send = form.locator("button[type=submit]");
+  await send.waitFor();
+  await form.locator('input[name="names[first_name]"]').fill("Early Visitor");
+  await form.locator('input[name="email"]').fill("early@example.com");
+  await form.locator('input[name="input_mask"]').fill("5715550123");
+  await form.locator('textarea[name="description"]').fill(early);
+  await send.click();
+  await send.click();
+  const line = page.locator("div.ttr-form-note");
+  check(/sending your message/i.test(await line.innerText()) && !leads.some((l) => l.message === early), `${width}px: early press: kept, and the guest reads that it is on its way`, JSON.stringify(await line.innerText()));
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/form-early-${width}.png` }).catch(() => {});
+  arrive();
+  await page.waitForSelector(".ff-message-success", { timeout: 20000 });
+  await wait(500);
+  const kept = [leads.filter((l) => l.message === early), emails.filter((e) => e.TextBody.includes(early)), handed.filter((l) => l.f_message === early)];
+  check(kept.every((k) => k.length === 1) && kept[0][0].phone === "+15715550123" && kept[0][0].name === "Early Visitor", `${width}px: early press: arrives once at each destination, thanked`, JSON.stringify(kept.map((k) => k.length)));
   await context.close();
+
+  // 2e. JavaScript switched off: the phone number instead of a button that sends nothing.
+  const plain = await browser.newContext({ viewport: { width, height: 900 }, userAgent: UA, javaScriptEnabled: false });
+  await plain.route((url) => url.hostname !== new URL(SERVER).hostname, (r) => r.abort());
+  const still = await plain.newPage();
+  await still.goto(`${SERVER}/contact-us/`);
+  const told = still.locator("form.frm-fluent-form noscript p");
+  check(/\(571\) 728-2444/.test(await told.innerText()) && (await told.isVisible()) && !(await still.locator("form.frm-fluent-form button[type=submit]").isVisible()), `${width}px: no JavaScript: the phone number, no button`, JSON.stringify(await told.innerText()));
+  if (process.env.SHOT_DIR) await told.scrollIntoViewIfNeeded().then(() => still.screenshot({ path: `${process.env.SHOT_DIR}/form-no-js-${width}.png` }));
+  await plain.close();
 }
 
 // 3. Bots, posting directly.
@@ -227,6 +262,8 @@ let before = sent();
   check(!/[\r\n]/.test(emails.at(-1)?.Subject) && emails.at(-1)?.Subject.length < 150, "a script's long name with a line break: one short subject", JSON.stringify(emails.at(-1)?.Subject));
   const bad = await fetch(`${SERVER}/wp-admin/admin-ajax.php`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "action=heartbeat" });
   check(bad.status === 400 && (await bad.text()) === "0", "unknown action: 400 and \"0\", like WordPress");
+  const own = await fetch(`${SERVER}/contact-us/`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "email=dana%40example.com", redirect: "manual" });
+  check(own.status === 303 && new URL(own.headers.get("location"), SERVER).pathname === "/contact-us/", "form post to a page: a redirect to that page", `${own.status} ${own.headers.get("location")}`);
 }
 
 await browser.close();

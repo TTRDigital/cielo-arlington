@@ -83,7 +83,7 @@ Preview, then redeploy. The message is signed with the secret, and only TTR OS's
 down, the email still goes out, and the log has a `[lead] delivery failed` line with the reason: look for that lead in
 TTR OS, and enter it by hand from the email if it isn't there. With a wrong secret every lead is refused (`401 (refused, signature)`).
 
-Spam protection (`lib/form-guard.ts`): a hidden field people never fill, a signed token fetched after
+Spam protection (`lib/form-guard.ts`): a hidden field people never fill, a signed token fetched as
 the page loads (too fast = bot), content checks and 10 submissions per address per hour, 30 per day (guests in
 one office, hotel or phone network share an address). No message disappears without a trace:
 
@@ -91,6 +91,10 @@ one office, hotel or phone network share an address). No message disappears with
 - **Might be spam** (a web link, a word such as "casino", an odd phone number, a page that slept for over 3 hours): delivered as usual, with "[Possible spam]" in the email's subject and the tag `possible-spam` in the CRM.
 
 Both are logged as a `[form-guard]` line with the reason, without personal details.
+
+A press on Send before the form is ready (the plugin's script is late, or the token is under 3 seconds old) is kept and sent
+once as soon as it is; a line under the button says so, with the phone number after 15 seconds. Without JavaScript the
+phone number takes the button's place. A form post to a page itself gets a redirect to that page (`proxy.ts`).
 
 If the connection drops or the site crashes, the sender reads that the message may not have been sent, with the
 phone number (`lib/site/form-guard-html.ts`). If TTR OS or the CRM took the message but nobody was emailed (Postmark

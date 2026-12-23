@@ -37,7 +37,7 @@ function prep(html: string) {
     const wrap = $(el).parent('div[aria-hidden="true"]');
     (wrap.length ? wrap : $(el)).remove();
   });
-  $("script#ttr-form-guard").remove();
+  $("script#ttr-form-guard, .ttr-form-note").remove();
   $("form[data-ttr-skip]").removeAttr("data-ttr-skip");
   return $;
 }

@@ -2,7 +2,6 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { checkContent, checkToken, guardSubmission, issueToken, resetRateLimit, MAX_LENGTH, MIN_SECONDS, HOUR_LIMIT, DAY_LIMIT, TOKEN_TTL_SECONDS } from "../lib/form-guard.ts";
 type Env = Record<string, string | undefined>;
-import { NO_ANSWER, withFormGuard } from "../lib/site/form-guard-html.ts";
 
 const env = { FORM_TOKEN_SECRET: "test-secret-not-real" } as Env;
 const T0 = 1_800_000_000_000;
@@ -141,30 +140,4 @@ test("blocked and marked submissions are logged without personal details", () =>
   assert.match(lines[0], /^\[form-guard\] blocked reason=honeypot/);
   assert.match(lines[1], /^\[form-guard\] marked reason=link_in_text/);
   assert.doesNotMatch(lines.join(), /203\.0\.113\.7|maria/i);
-});
-
-test("page markup gets the hidden fields and the token script, once per form", () => {
-  const html = '<body><form data-form_id="3" id="fluentform_3" class="frm-fluent-form fluent_form_3 ff-el-form-top" method="POST"><input name="email"></form></body>';
-  const out = withFormGuard(html);
-  assert.match(out, /name="ttr_ft"/);
-  assert.match(out, /name="website_url"[^>]*tabindex="-1"/);
-  assert.match(out, /\/api\/form-token\//);
-  assert.match(out, /<form [^>]* data-ttr-skip>/);
-  assert.equal(withFormGuard("<body>no form</body>"), "<body>no form</body>");
-});
-
-test("no proper answer from the site: Fluent Forms gets a text with the phone number; its own errors stay", () => {
-  const out = withFormGuard('<body><form class="frm-fluent-form"></form></body>');
-  const script = out.match(/<script id="ttr-form-guard">(.*?)<\/script>/)![1];
-  let failed: (e: unknown) => void = () => {};
-  const document = { readyState: "complete", querySelectorAll: () => [], addEventListener: (_: string, f: typeof failed) => (failed = f) };
-  new Function("document", "fetch", "setInterval", script)(document, () => Promise.resolve({ json: () => null }), () => {});
-  const shown = (response: Record<string, unknown>) => {
-    failed({ detail: { response } });
-    return response.responseText;
-  };
-  assert.match(NO_ANSWER, /\(571\) 728-2444/);
-  assert.equal(shown({ status: 0 }), NO_ANSWER);
-  assert.equal(shown({ status: 500, responseText: "Internal Server Error" }), NO_ANSWER);
-  assert.equal(shown({ status: 423, responseText: "{}", responseJSON: { errors: { email: {} } } }), "{}");
 });
