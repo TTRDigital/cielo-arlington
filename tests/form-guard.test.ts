@@ -34,6 +34,10 @@ test("ordinary messages from a restaurant's guests go through, unmarked", () => 
     "Can someone escort my grandmother from the car? She uses a walker.",
     "We all work from home, so a weekday lunch is fine. Do you take Cash App?",
     "I take blood pressure pills, so please go easy on the salt.",
+    "Êtes-vous spécialisé dans les mariages ?",
+    "Can our credit union select a set menu for 30 people?",
+    "Is the minimum <a dozen guests?",
+    "Is the patio guaranteed if it rains?",
     "Can we buy out the restaurant for a wedding dinner in May? About 60 guests.",
     "Thank you so much!!!!!!!!!!!!\n--------------------\nDana Smith",
     "Yesterday.Thanks, I can come in Monday.",
@@ -45,7 +49,7 @@ test("ordinary messages from a restaurant's guests go through, unmarked", () => 
     "سلام، برای جمعه شب یک میز چهار نفره می‌خواهم. ممنون",
   ])
     assert.equal(content(says(m)), "deliver", m);
-  for (const name of ["José Peña", "Li Wei", "Q", "Dana & Tom Smith", "김민준", "محمد العلي", "Mary O'Neil-Smith Jr."]) assert.equal(content({ ...guest, "Full Name": name }), "deliver", name);
+  for (const name of ["José Peña", "Li Wei", "Q", "Dana & Tom Smith", "김민준", "محمد العلي", "Mary O'Neil-Smith Jr.", "Minjun Seo", "Porn Suwan"]) assert.equal(content({ ...guest, "Full Name": name }), "deliver", name);
 });
 
 test("a guest's message that could be spam is delivered, marked", () => {
@@ -54,6 +58,11 @@ test("a guest's message that could be spam is delivered, marked", () => {
     ["Our digital marketing agency would like to book its holiday dinner, 28 guests. www.larkfield.example", "spam_words"],
     ["I'd like to host a casino night for my husband's 50th birthday.", "spam_words"],
     ["Our SEO team is in town. Do you have a table for eleven?", "spam_words"],
+    ["We offer our digital marketing clients a yearly dinner. Do you have a private room?", "spam_words"],
+    ["Our budget is pre-approved for up to $4,000.", "spam_words"],
+    ["Found you on the first page of Google! Your food is pure porn.", "spam_words"],
+    ["Our casino night is a fundraiser, all profits go to charity.", "spam_words"],
+    ["I think someone hacked your website, the menu link opens a strange page.", "spam_words"],
     ["We are soooooooooooo excited!", "bot_pattern"],
   ])
     assert.equal(content(says(m)), `mark ${reason}`, m);
@@ -67,14 +76,14 @@ test("typical spam is blocked", () => {
     "We offer SEO and digital marketing to local restaurants. Interested?",
     "I noticed your site is not on the first page of Google. Can I send you a free audit?",
     "Get 500 high DA backlinks for $49 https://links.example",
-    "I'd like to contribute a guest post to your website.",
+    "We offer search engine optimization to improve your site.",
+    "I'm a web designer and I can improve your website.",
     "We can help you with web design at a low price.",
     "Best online casino, 300% welcome bonus! https://spins.example",
     "Our bitcoin trading robot does everything for you: https://robot.example",
     "Buy cheap pills now, no prescription",
     '<a href="https://slots.example">slots</a>',
     "[url=https://pharm.example]cheap meds[/url]",
-    "1' UNION SELECT password",
   ])
     assert.match(content(says(m)), /^block (spam_words|bot_pattern)$/, m);
   assert.equal(content({ ...guest, "Full Name": "Win now https://spam.example" }), "block spam_words");

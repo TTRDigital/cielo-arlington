@@ -142,7 +142,7 @@ let before = leads.length;
   r = await submit({ ttr_ft: await token(), description: "too-fast-case" }, "203.0.113.52");
   check(told(r) && leads.length === before, "submission within 3 seconds of opening the page: told, nothing delivered");
   r = await submit({ ttr_ft: t, description: "Great offer buy cheap pills http://a.example http://b.example http://c.example" }, "203.0.113.53");
-  check(told(r) && leads.length === before, "link spam: told, nothing delivered");
+  check(told(r) && leads.length === before, "pill spam: told, nothing delivered");
   // Ordinary guests, and one the filter is not sure about.
   for (const [i, description] of ["Please reply to my work email, dana@acme.com", "Reach me on WhatsApp please", "Does the birthday package come with a free gift?"].entries()) {
     r = await submit({ ttr_ft: t, description }, `203.0.113.${60 + i}`);

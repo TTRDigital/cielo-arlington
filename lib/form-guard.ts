@@ -69,17 +69,29 @@ export function checkToken(token: string, now = Date.now(), env: Env = process.e
 // ---- Content checks -------------------------------------------------------------------------
 
 const LINK = /(?:https?:\/\/|ftp:|www\.|\bt\.me\/|\bbit\.ly)/i;
-/** Never written by a guest: blocked on their own. */
-const SPAM =
-  /\b(?:back\s?links?|guest\s+post(?:s|ing)?|link\s+building|rank(?:ing)?\s+(?:higher|#\s?1)|first\s+page\s+of\s+google|google(?:'s)?\s+first\s+page|usdt|viagra|cialis|porn|adult\s+dating|(?:buy|cheap)\s+pills|replica\s+(?:watch|bag)\w*|payday\s+loans?|weight\s+loss\s+(?:pill|supplement)s?|no\s+prescription|investment\s+opportunit\w*|earn\s+\$\s?\d+|trading\s+(?:ro)?bot|forex\s+account|free\s+spins|pre-?approved\s+for|no\s+collateral|email\s+list\s+of|real\s+instagram\s+followers|sexy\s+girls|hacked\s+your\s+(?:web)?site)\b/i;
-/** Words from sales pitches that guests use too ("our SEO team's dinner", "casino night"): blocked only next to an OFFER. */
-const PITCH_WORDS =
-  /\b(?:seo|crypto(?:currency)?|bitcoin|btc|forex|casino|(?:business|unsecured|quick)\s+(?:loans?|funding)|web\s?(?:site)?\s?(?:design|development|redesign)|(?:mobile\s+)?app\s+development|digital\s+marketing|lead\s+generation|google\s+rankings?|explainer\s+videos?|business\s+proposal|make\s+money|free\s+money|click\s+here)\b/i;
-const OFFER =
-  /\b(?:we\s+(?:offer|provide|speciali[sz]e)|our\s+services|(?:i|we)\s+(?:can|will|could)\s+(?:help\s+you|offer\s+you|improve|increase|boost)|(?:increase|improve|boost|grow|redesign)\s+your|sign\s+up\s+(?:now|today)|prices?\s+starts?\s+at|bonus|guaranteed|profits?|act\s+now|limited\s+time)\b/i;
+/** Whole words in any script: \b takes the é of "spécialisé" for the edge of a word. */
+const words = (...w: string[]) => new RegExp(`(?<![\\p{L}\\p{N}])(?:${w.join("|")})(?![\\p{L}\\p{N}])`, "iu");
+/** Blocked on their own. A phrase that a guest could write in any sentence belongs in PITCH. */
+const SPAM = words(
+  "back\\s?links?", "usdt", "viagra", "cialis", "(?:buy|cheap) pills", "no prescription needed", "replica watch(?:es)?", "weight loss (?:pill|supplement)s?",
+  "adult dating", "sexy girls", "free spins", "forex account", "trading (?:ro)?bot", "real instagram followers",
+);
+/** Words of sales pitches and scams that guests use too ("our SEO team's dinner", "casino night"): marked, and blocked only next to an OFFER. */
+const PITCH = words(
+  "seo", "search engine optimi[sz]ation", "rank(?:ing)? (?:higher|#\\s?1)", "first page of google", "google rankings?", "guest post(?:s|ing)?", "link building",
+  "web\\s?(?:site)?\\s?(?:design(?:er)?|develop(?:er|ment)|redesign)", "app development", "digital marketing", "social media (?:marketing|management)", "lead generation", "explainer videos?",
+  "crypto(?:currency)?", "bitcoin", "btc", "forex", "casino", "porn", "(?:business|payday|unsecured|quick) (?:loans?|funding)", "working capital", "no collateral", "pre-?approved for",
+  "investment opportunit(?:y|ies)", "business proposal", "email list of", "hacked your (?:web)?site", "(?:earn|make) (?:money|\\$\\s?\\d+)", "free money", "click here",
+);
+const OFFER = words(
+  "we (?:offer|speciali[sz]e)", "our services", "(?:i|we) (?:can|will|could) (?:help you|offer you|improve your|increase your|boost your)", "(?:increase|improve|boost|grow|redesign) your",
+  "sign up (?:now|today)", "welcome bonus", "free (?:audit|quote)", "act now",
+);
+/** A message about a visit is never blocked for a PITCH word. */
+const VISIT = words("table for", "reserv(?:e|ation|ations)", "party of", "dinner", "lunch", "brunch", "birthday", "wedding", "guests", "gift cards?", "refund");
 export const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/;
-/** Markup and code that only programs send. */
-const MARKUP = /<\/?(?:a\s|script|iframe|img|html|body)|\[(?:url|link)=|\[\/(?:url|link)\]|\bunion\s+select\b|\$\{|\{\{/i;
+/** Link markup and template code. */
+const MARKUP = /<(?:a\s+href|\/a>|\/?(?:script|iframe|img|html|body)\b)|\[(?:url|link)=|\[\/(?:url|link)\]|\$\{|\{\{/i;
 
 type Fields = Record<string, string>;
 const find = (f: Fields, re: RegExp) => Object.keys(f).find((k) => re.test(k));
@@ -90,12 +102,14 @@ export function checkContent(f: Fields): Verdict {
   const name = f[find(f, /^(full )?name$/i) ?? ""]?.trim();
   const email = f[find(f, /e-?mail/i) ?? ""]?.trim();
   const phone = f[find(f, /phone/i) ?? ""]?.trim();
+  // Not the name or email: Seo is a Korean family name. One space, however it was typed.
+  const message = Object.entries(f).filter(([k]) => !/^(full )?name$|e-?mail|phone/i.test(k)).map(([, v]) => v).join("\n").replace(/[^\S\n]+/g, " ");
 
   if (text.length > MAX_LENGTH) return block("message_too_long");
   if (email !== undefined && (email.length > 254 || !EMAIL.test(email))) return block("bad_email");
   if (MARKUP.test(text)) return block("bot_pattern");
-  const pitch = PITCH_WORDS.test(text);
-  if (SPAM.test(text) || (pitch && OFFER.test(text)) || LINK.test(name ?? "")) return block("spam_words");
+  const pitch = PITCH.test(message);
+  if (SPAM.test(message) || (pitch && OFFER.test(message) && !VISIT.test(message)) || LINK.test(name ?? "")) return block("spam_words");
 
   if (pitch) return mark("spam_words");
   if (LINK.test(text)) return mark("link_in_text");
@@ -160,7 +174,7 @@ export function guardSubmission(i: GuardInput): Verdict {
   if (i.honeypot.trim()) verdict = block("honeypot");
   else if (tokenConfigured(env)) {
     const t = i.token ? checkToken(i.token, now, env) : "no_token";
-    // A stale token is still ours: the page was left open, on a phone overnight for example.
+    // A stale token is still ours: the page slept, on a phone overnight for example, and missed the refresh.
     if (t !== "ok") verdict = t === "expired_token" ? mark(t) : block(t);
   } else if (!warnedNoSecret) {
     warnedNoSecret = true;

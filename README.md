@@ -81,7 +81,7 @@ the page loads (too fast = bot), content checks and 10 submissions per address p
 office or on one phone network share an address). No message disappears without a trace:
 
 - **Clearly spam or a bot** (sales pitches, link markup, no token …): not delivered. The sender sees "your message was not sent" with the phone number, in case it was a guest.
-- **Might be spam** (a web link, a word such as "casino", an odd phone number, a page left open for over 3 hours): delivered as usual, with "[Possible spam]" in the email's subject and the tag `possible-spam` in the CRM.
+- **Might be spam** (a web link, a word such as "casino", an odd phone number, a page that slept for over 3 hours): delivered as usual, with "[Possible spam]" in the email's subject and the tag `possible-spam` in the CRM.
 
 Both are logged as a `[form-guard]` line with the reason, without personal details.
 

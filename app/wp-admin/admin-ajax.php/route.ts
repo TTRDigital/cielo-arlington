@@ -80,7 +80,9 @@ export async function POST(req: Request) {
   // with "thank you": the sender is told that it was not sent, and how to reach the restaurant.
   const verdict = guardSubmission({ fields, honeypot: raw("website_url"), token: raw("ttr_ft"), ip: clientIp(req.headers), form: formName });
   if (verdict?.action === "block") {
-    return Response.json({ errors: { restricted: [`Sorry, your message was not sent. Please call us at ${PHONE}, or reload this page and try again.`] } }, { status: 423 });
+    // A fresh page helps only when the form's token was the reason.
+    const retry = ["no_token", "bad_token", "too_fast"].includes(verdict.reason) ? ", or reload this page and try again" : "";
+    return Response.json({ errors: { restricted: [`Sorry, your message was not sent. Please call us at ${PHONE}${retry}.`] } }, { status: 423 });
   }
 
   const delivered = await deliverLead({ form: formName, fields, page, possibleSpam: verdict?.action === "mark", tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom });
