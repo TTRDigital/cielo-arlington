@@ -159,3 +159,7 @@ because the fixes change the `<head>` on purpose.
 | Audit on the local production build | 0 problems |
 
 Sanity is seeded (15 documents) and the site reads from it (`X-Content-Source: cms`); the same checks pass on https://cielo-arlington.vercel.app.
+
+## Menus (PDF)
+
+The menu links point at PDF files in `public/wp-content/uploads/...`. To update a menu, replace the file under the same name so existing links (search results, QR codes) keep working. December 2026: Food (dinner), Cocktail and Dessert were replaced; the print spreads the restaurant sent were split into single pages in reading order. Brunch and Happy Hour are still the August files.
