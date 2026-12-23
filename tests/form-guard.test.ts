@@ -149,6 +149,7 @@ test("page markup gets the hidden fields and the token script, once per form", (
   assert.match(out, /name="ttr_ft"/);
   assert.match(out, /name="website_url"[^>]*tabindex="-1"/);
   assert.match(out, /\/api\/form-token\//);
+  assert.match(out, /<form [^>]* data-ttr-skip>/);
   assert.equal(withFormGuard("<body>no form</body>"), "<body>no form</body>");
 });
 

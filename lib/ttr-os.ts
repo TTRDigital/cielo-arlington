@@ -83,11 +83,15 @@ export const ttrOsSignature = (body: string, secret: string) => createHmac("sha2
 /** TTR OS's own short words only: an answer must never carry a guest's details into the log. */
 const word = (v: unknown) => (typeof v === "string" && /^[a-z0-9_]{1,40}$/i.test(v) ? v : "");
 
+/** What TTR OS did with a message it kept. whole: nothing was cut. "not_customer": it took it for a sales pitch and filed it apart. */
+export type Kept = { outcome: string; whole: boolean };
+
 /**
- * Hands the lead to TTR OS, with one more try when it is busy, down or silent. Resolves when TTR OS says that it
- * kept the lead; otherwise rejects with a reason that is safe to log.
+ * Hands the lead to TTR OS, with one more try when it is busy, down or out of reach. A silent TTR OS gets no second
+ * try: it may have the lead, and the guest is waiting. Resolves when TTR OS says that it kept the lead; otherwise
+ * rejects with a reason that is safe to log.
  */
-export async function sendToTtrOs(lead: TtrOsLead, { url, key, secret }: { url: string; key: string; secret: string }): Promise<void> {
+export async function sendToTtrOs(lead: TtrOsLead, { url, key, secret }: { url: string; key: string; secret: string }): Promise<Kept> {
   let why = "";
   for (let attempt = 0; attempt < 2; attempt++) {
     if (attempt) await new Promise((r) => setTimeout(r, 600));
@@ -107,13 +111,15 @@ export async function sendToTtrOs(lead: TtrOsLead, { url, key, secret }: { url: 
         cache: "no-store",
       });
       const answer = ((await res.json().catch(() => null)) || {}) as { ok?: unknown; outcome?: unknown; reason?: unknown };
-      if (res.status === 200 && answer.ok === true) return;
+      if (res.status === 200 && answer.ok === true) return { outcome: word(answer.outcome), whole: lead.message.length <= MAX_MESSAGE };
       const words = [word(answer.outcome), word(answer.reason)].filter(Boolean).join(", ");
       why = `answered ${res.status}${words ? ` (${words})` : ""}`;
       if (res.status !== 429 && res.status < 500) break;
     } catch (err) {
-      why = `could not be reached (${word((err as Error)?.name) || "error"})`;
+      const name = word((err as Error)?.name) || "error";
+      why = name === "TimeoutError" ? "did not answer in time" : `could not be reached (${name})`;
+      if (name === "TimeoutError") break;
     }
   }
-  throw new Error(`TTR OS ${why}: the lead is not in TTR OS`);
+  throw new Error(`TTR OS ${why}: look whether the lead is there`);
 }

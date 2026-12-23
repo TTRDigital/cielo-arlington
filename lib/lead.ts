@@ -32,8 +32,8 @@ export type Lead = {
 };
 
 /**
- * ok: at least one destination took it (a test: all of them did). emailFailed: it is in TTR OS or the CRM, but no
- * email went out. detail: what happened at each destination, for the tester and the log.
+ * ok: a destination where a person will find it took it (a test: email and TTR OS both did). emailFailed: it is in
+ * TTR OS or the CRM, but no email went out. detail: what happened at each destination, for the tester and the log.
  */
 export type Delivery = { ok: boolean; emailFailed: boolean; test: boolean; detail: string };
 
@@ -87,7 +87,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   const service = pick(f, /service|treatment/i);
   const [first, ...rest] = name.trim().split(/\s+/);
   const message = pick(f, /message|comment|question/i);
-  const tasks: Promise<void>[] = [];
+  const tasks: Promise<unknown>[] = [];
   const emails: Promise<void>[] = [];
 
   // Test mode: a message starting with "[TEST]" from the agency's own address is emailed to that address
@@ -190,16 +190,20 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   if (!emails.length) console.error(`[lead] nobody was emailed: ${noEmail}`);
   if (!ttrOs) console.error(`[lead] not sent to TTR OS: ${ttrOsMissing.join(" and ")} missing in the environment`);
 
+  const kept = handedOver[0]?.status === "fulfilled" ? handedOver[0].value : null;
+  const pitch = kept?.outcome === "not_customer";
+  // Without an email, TTR OS alone is enough only if it has the whole message, among the leads.
+  const lostInTtrOs = kept && (pitch || !kept.whole) ? 1 : 0;
   const emailed = mailed.some((r) => r.status === "fulfilled");
   // A test passes only if a guest's message would arrive everywhere too.
   const guests = sentFrom !== from ? `refused, because Postmark has not verified the sender ${from}` : recipients.length ? `emailed to ${recipients.length} address(es)` : "emailed to nobody: no recipients are set";
-  const ok = test ? emailed && Boolean(ttrOs) && !failed.length && recipients.length > 0 && sentFrom === from : failed.length < results.length;
+  const ok = test ? emailed && Boolean(ttrOs) && !failed.length && recipients.length > 0 && sentFrom === from : emailed || failed.length + lostInTtrOs < results.length;
   if (!results.length) console.warn("[lead] No destination is set up. Lead:", JSON.stringify({ form: lead.form, fields: lead.fields, page: lead.page }));
 
-  const why = (settled: PromiseSettledResult<void>[]) => settled.flatMap((r) => (r.status === "rejected" ? [String(r.reason?.message || r.reason)] : [])).join(" | ");
+  const why = (settled: PromiseSettledResult<unknown>[]) => settled.flatMap((r) => (r.status === "rejected" ? [String(r.reason?.message || r.reason)] : [])).join(" | ");
   const detail = [
     `Email: ${emails.length ? why(mailed) || `sent from ${sentFrom} to ${to.length} address(es)` : noEmail}.`,
-    `TTR OS: ${ttrOs ? why(handedOver).replace(/^TTR OS /, "") || `kept${test ? ", marked as a test" : ""}` : `not connected, ${ttrOsMissing.join(" and ")} missing in the environment`}.`,
+    `TTR OS: ${ttrOs ? why(handedOver).replace(/^TTR OS /, "") || `kept${test ? ", marked as a test" : ""}${pitch ? ", but filed under Not a customer" : ""}` : `not connected, ${ttrOsMissing.join(" and ")} missing in the environment`}.`,
     ...(test ? [`Guests' messages would be ${guests}.`] : []),
   ].join(" ");
   return { ok, emailFailed: ok && !emailed, test, detail };

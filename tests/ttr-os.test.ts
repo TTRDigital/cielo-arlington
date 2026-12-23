@@ -81,6 +81,7 @@ test("whatever TTR OS does, the restaurant gets its email and the guest the usua
     ["gives an empty answer", () => new Response(null, { status: 204 }), 1, /answered 204/],
     ["answers with a page", () => new Response("<html>dana@example.com</html>"), 1, /answered 200:/],
     ["is down", () => Response.json({ ok: false, outcome: "error" }, { status: 500 }), 2, /answered 500 \(error\)/],
+    ["never answers", () => Promise.reject(new DOMException("timed out", "TimeoutError")), 1, /did not answer in time/],
     ["cannot be reached", () => Promise.reject(new TypeError("fetch failed for dana@example.com")), 2, /could not be reached \(TypeError\)/],
   ];
   for (const [what, answer, tries, reason] of cases) {
@@ -93,7 +94,7 @@ test("whatever TTR OS does, the restaurant gets its email and the guest the usua
     assert.equal(emails.length, 1, what);
     assert.equal(handed.length, tries, what);
     assert.match(log, reason, what);
-    assert.match(log, /the lead is not in TTR OS/, what);
+    assert.match(log, /look whether the lead is there/, what);
     assert.doesNotMatch(log, /dana|555/i, `${what}: no guest details in the log`);
   }
 });
@@ -102,10 +103,16 @@ test("the email fails: TTR OS having it is told apart from nobody having it", as
   mail = () => new Response("{}", { status: 422 });
   let d = await guest();
   assert.deepEqual([d.ok, d.emailFailed], [true, true]);
-  // "Not a customer" is kept too, in a folder of its own.
+  // Cut, or filed among the sales pitches: nobody would see the whole of it, so the guest must hear that.
+  d = await guest({}, { Message: "Allergies: ".repeat(300) });
+  assert.deepEqual([d.ok, d.emailFailed], [false, false]);
   os = () => Response.json({ ok: true, outcome: "not_customer" });
   d = await guest();
-  assert.deepEqual([d.ok, d.emailFailed], [true, true]);
+  assert.deepEqual([d.ok, d.emailFailed], [false, false]);
+  mail = () => new Response("{}");
+  d = await guest();
+  assert.deepEqual([d.ok, d.emailFailed], [true, false], "the email went out");
+  mail = () => new Response("{}", { status: 422 });
   os = () => Response.json({ ok: false, outcome: "refused", reason: "rate_limit" });
   d = await guest();
   assert.deepEqual([d.ok, d.emailFailed], [false, false]);

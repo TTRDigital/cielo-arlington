@@ -80,8 +80,8 @@ so none waits for another. If no destination is configured, or every one fails, 
 **TTR OS** (`lib/ttr-os.ts`) needs two values from Cielo's Integrations page there: the site key (`TTR_SITE_KEY`) and
 the form secret (`TTR_FORM_SECRET`, server only). Make them in TTR OS first, then add them to the host for Production and
 Preview, then redeploy. The message is signed with the secret, and only TTR OS's own "kept" counts. If TTR OS refuses it or is
-down, the email still goes out, and the log has a `[lead] delivery failed` line with the reason: that lead has to be
-entered in TTR OS by hand, from the email. With a wrong secret every lead is refused (`401 (refused, signature)`).
+down, the email still goes out, and the log has a `[lead] delivery failed` line with the reason: look for that lead in
+TTR OS, and enter it by hand from the email if it isn't there. With a wrong secret every lead is refused (`401 (refused, signature)`).
 
 Spam protection (`lib/form-guard.ts`): a hidden field people never fill, a signed token fetched after
 the page loads (too fast = bot), content checks and 10 submissions per address per hour, 30 per day (guests in
@@ -94,17 +94,18 @@ Both are logged as a `[form-guard]` line with the reason, without personal detai
 
 If the connection drops or the site crashes, the sender reads that the message may not have been sent, with the
 phone number (`lib/site/form-guard-html.ts`). If TTR OS or the CRM took the message but nobody was emailed (Postmark
-failed, or no recipients are set), they read that it is there but may be seen late, so they needn't send it again.
+failed, or no recipients are set), they read that it is there but may be seen late, so they needn't send it again. TTR OS alone counts only if it has the whole message among
+the leads: if it cut it at 2,000 characters or took it for a sales pitch, the sender is told that it was not sent.
 
 Recipients and the sender are in Site settings > Forms ("Send submissions to", "Sender"); `LEAD_EMAIL_TO` /
-`LEAD_EMAIL_FROM`, when set, win. Only the Postmark token has to be in the host's environment. The sender
+`LEAD_EMAIL_FROM`, when set, win. Only the Postmark token and the two TTR OS values have to be in the host's environment. The sender
 must be verified with Postmark.
 
 Checking delivery on a deployed site without emailing the restaurant: submit the form from a
 `@ttrdigitalmarketing.com` address (or a domain in `LEAD_TEST_DOMAINS`) with a message starting `[TEST]`.
 It is emailed to that address only, filed in TTR OS as a test, and skips the CRM. The form then says what happened at each
-destination, and to how many addresses a guest's message would go. It passes only if a guest's message would arrive
-everywhere. It cannot show that the restaurant's own inboxes let the email in: for that, send one ordinary message.
+destination, and to how many addresses a guest's message would go. It passes only if a guest's message would
+be emailed and reach TTR OS (GoHighLevel is not part of the test). It cannot show that the restaurant's own inboxes let the email in: for that, send one ordinary message.
 
 Test (never against the real destination):
 
@@ -175,7 +176,7 @@ because the fixes change the `<head>` on purpose.
 | `npm run verify -- --fixed` after fixes | 12/12 |
 | Redirects on the production build | 1,772/1,772 URLs answer like the live site; all 521 rules tested |
 | Contact form in a browser, 1440px and 390px, local webhook catcher | all checks pass (validation, success, one lead with labelled fields, bots stopped, failure message) |
-| Unit tests (`npm test`) | 19/19 |
+| Unit tests (`npm test`) | all pass |
 | Audit on the local production build | 0 problems |
 
 Sanity is seeded (15 documents) and the site reads from it (`X-Content-Source: cms`); the same checks pass on https://cielo-arlington.vercel.app.

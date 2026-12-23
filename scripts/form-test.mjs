@@ -178,21 +178,23 @@ const submit = async (fields, ip) => {
   return { status: res.status, text: await res.text() };
 };
 {
-let before = leads.length;
+// Everything that left the site, wherever it went.
+const sent = () => leads.length + emails.length + handed.length;
+let before = sent();
   // Fluent Forms checks required fields in the browser first; the server checks again, in the plugin's format.
   let r = await submit({ "names[first_name]": "", email: "not-an-email", input_mask: "", description: "" }, "203.0.113.49");
   const errs = JSON.parse(r.text).errors || {};
-  check(r.status === 423 && errs["names[first_name]"]?.required && errs.email?.email && errs.input_mask?.required && errs.description?.required && leads.length === before, "server-side validation: 423 with Fluent Forms' errors per field", r.text.slice(0, 200));
+  check(r.status === 423 && errs["names[first_name]"]?.required && errs.email?.email && errs.input_mask?.required && errs.description?.required && sent() === before, "server-side validation: 423 with Fluent Forms' errors per field", r.text.slice(0, 200));
   const t = await token();
   await wait(3500);
   r = await submit({ ttr_ft: t, website_url: "https://spam.example", description: "honeypot-case" }, "203.0.113.50");
-  check(told(r) && leads.length === before, "bot filling the hidden field: told, nothing delivered", r.text.slice(0, 160));
+  check(told(r) && sent() === before, "bot filling the hidden field: told, nothing delivered", r.text.slice(0, 160));
   r = await submit({ description: "no-token-case" }, "203.0.113.51");
-  check(told(r) && leads.length === before, "submission without a token: told, nothing delivered");
+  check(told(r) && sent() === before, "submission without a token: told, nothing delivered");
   r = await submit({ ttr_ft: await token(), description: "too-fast-case" }, "203.0.113.52");
-  check(told(r) && leads.length === before, "submission within 3 seconds of opening the page: told, nothing delivered");
+  check(told(r) && sent() === before, "submission within 3 seconds of opening the page: told, nothing delivered");
   r = await submit({ ttr_ft: t, description: "Great offer buy cheap pills http://a.example http://b.example http://c.example" }, "203.0.113.53");
-  check(told(r) && leads.length === before, "pill spam: told, nothing delivered");
+  check(told(r) && sent() === before, "pill spam: told, nothing delivered");
   // Ordinary guests, and one the filter is not sure about.
   for (const [i, description] of ["Please reply to my work email, dana@acme.com", "Reach me on WhatsApp please", "Does the birthday package come with a free gift?"].entries()) {
     r = await submit({ ttr_ft: t, description }, `203.0.113.${60 + i}`);
