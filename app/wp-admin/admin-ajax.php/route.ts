@@ -1,6 +1,7 @@
 import { getSite } from "@/lib/site/data";
 import { deliverLead } from "@/lib/lead";
-import { clientIp, guardSubmission } from "@/lib/form-guard";
+import { clientIp, EMAIL, guardSubmission } from "@/lib/form-guard";
+import { PHONE } from "@/lib/site/form-guard-html";
 import formFields from "@/content/form-fields.json";
 
 /**
@@ -18,13 +19,12 @@ import formFields from "@/content/form-fields.json";
  */
 
 export const dynamic = "force-dynamic";
+/** Each destination may be tried twice, for 8 seconds at a time. The guest must hear the answer. */
+export const maxDuration = 60;
 
 type Rule = { value?: boolean; message?: string };
 type FormDef = { name: string; fields: Record<string, string>; rules?: Record<string, Record<string, Rule>> };
 const FORMS = formFields as Record<string, FormDef>;
-
-const PHONE = "(571) 728-2444";
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export async function POST(req: Request) {
   let body: URLSearchParams;
@@ -66,29 +66,38 @@ export async function POST(req: Request) {
   const setting = (settings.forms || []).find((f) => f.formKey === formId);
   const formName = setting?.name || def.name || `Form ${formId}`;
   const message = setting?.message || "Thank you for your message. We will get in touch with you shortly";
-  const success = () =>
+  /** The thank-you of Site settings, or `notice` in its place. */
+  const success = (notice?: string) =>
     Response.json({
       success: true,
       data: {
         insert_id: Math.floor(Date.now() / 1000),
-        result: setting?.redirect ? { redirectUrl: new URL(setting.redirect, origin).toString(), message } : { redirectTo: "samePage", message, action: "hide_form" },
+        result: setting?.redirect && !notice ? { redirectUrl: new URL(setting.redirect, origin).toString(), message } : { redirectTo: "samePage", message: notice || message, action: "hide_form" },
         error: "",
         iframe: "",
       },
     });
 
-  // Invisible spam protection (lib/form-guard.ts). A blocked submission gets the normal success answer,
-  // is not delivered and is logged, so a bot learns nothing.
-  const blocked = guardSubmission({ fields, honeypot: raw("website_url"), token: raw("ttr_ft"), ip: clientIp(req.headers), form: formName });
-  if (blocked) return success();
-
-  const delivered = await deliverLead({ form: formName, fields, page, tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom });
-  if (!delivered.ok) {
-    // A "[TEST]" submission (lib/lead.ts) is told why; visitors are asked to call.
-    const why = delivered.test ? ` (${delivered.detail})` : "";
-    return Response.json({ errors: { restricted: [`Something went wrong and your message was not sent. Please call us at ${PHONE}.${why}`] } }, { status: 423 });
+  // Spam protection (lib/form-guard.ts). The filter can be wrong, so a stopped message is never answered
+  // with "thank you": the sender is told that it was not sent, and how to reach the restaurant.
+  const ip = clientIp(req.headers);
+  const verdict = guardSubmission({ fields, honeypot: raw("website_url"), token: raw("ttr_ft"), ip, form: formName });
+  if (verdict?.action === "block") {
+    // A fresh page helps only when the form's token was the reason.
+    const retry = ["no_token", "bad_token", "too_fast"].includes(verdict.reason) ? ", or reload this page and try again" : "";
+    return Response.json({ errors: { restricted: [`Sorry, your message was not sent. Please call us at ${PHONE}${retry}.`] } }, { status: 423 });
   }
-  if (delivered.test) console.log("[lead] test delivery:", delivered.detail);
+
+  const delivered = await deliverLead({ form: formName, fields, page, possibleSpam: verdict?.action === "mark", tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom, ip, userAgent: req.headers.get("user-agent") || "" });
+  // A "[TEST]" submission (lib/lead.ts) is told what happened at each destination. The plugin shows the text as HTML.
+  const report = delivered.detail.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  if (delivered.test) {
+    console.log("[lead] test delivery:", delivered.detail);
+    return delivered.ok ? success(`Test complete. ${report}`) : Response.json({ errors: { restricted: [`Test: something is not set up or failed. ${report}`] } }, { status: 423 });
+  }
+  if (!delivered.ok) return Response.json({ errors: { restricted: [`Something went wrong and your message was not sent. Please call us at ${PHONE}.`] } }, { status: 423 });
+  // TTR OS or the CRM has the message, but nobody was emailed: no plain thank-you, and no reason to send it twice.
+  if (delivered.emailFailed) return success(`We have your message, but it may take us longer than usual to see it. There is no need to send it again. If you need an answer soon, please call us at ${PHONE}.`);
   return success();
 }
 

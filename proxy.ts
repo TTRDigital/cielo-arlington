@@ -47,10 +47,15 @@ function trailingSlash(req: NextRequest) {
   return NextResponse.redirect(url.toString(), 308);
 }
 
+/** These answer posts themselves: the Sanity webhook, the editor and the contact form's address. */
+const TAKES_POSTS = /^\/(?:api|cms|wp-admin)(?:\/|$)/;
+
 export function proxy(req: NextRequest) {
   const slash = trailingSlash(req);
   if (slash) return slash;
   const { searchParams, pathname } = req.nextUrl;
+  // A page only answers page views. A form post to a page gets a redirect to that page.
+  if (req.method !== "GET" && req.method !== "HEAD" && !TAKES_POSTS.test(pathname)) return NextResponse.redirect(req.url, 303);
   if (pathname === "/") {
     for (const key of ["p", "page_id", "attachment_id", "author", "cat", "elementor_library"]) {
       const value = searchParams.get(key);
@@ -68,5 +73,6 @@ export function proxy(req: NextRequest) {
   return res;
 }
 
-// Every address except Next.js' own files and the static folders (their files keep their names).
-export const config = { matcher: ["/((?!_next/|wp-content/|wp-includes/|assets/|og/).*)"] };
+// Every address except Next.js' own files and the static folders (their files keep their names),
+// and the file addresses with a "+", which next.config.ts answers with the "not found" page.
+export const config = { matcher: ["/((?!_next/|wp-content/|wp-includes/|assets/|og/).*)", "/wp-content/:path*/:file(.*\\+.*)"] };
