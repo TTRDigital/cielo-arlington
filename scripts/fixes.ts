@@ -8,8 +8,8 @@
  * are generated here; favicons by `npm run favicons`.
  *
  * Nothing here changes what a visitor sees on a page, except: the browser-tab title of
- * "about us" (now "About Us"), the favicon (same design, redrawn from the vector logo) and the
- * copyright year (always the current year).
+ * "about us" (now "About Us"), the favicon (same design, redrawn from the vector logo), the
+ * copyright year (always the current year) and the footer's "Menu" link (now the food menu).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -302,7 +302,21 @@ for (const id of ["template-283", "template-27"]) {
   if (!JSON.stringify(byId.get(id)).includes("© {year}")) throw new Error(`No copyright line in ${id}`);
 }
 
-/* 8. Favicons: the set at the site root (npm run favicons) replaces WordPress' site icon tags in every page skeleton. */
+/* 8. Footer quick links: "Menu" opened the photo gallery. It opens the header's Food Menu. */
+{
+  let food = "";
+  walk(byId.get("template-368"), (n) => {
+    if (n._type === "navItem" && n.label === "Food Menu") food = String(n.link);
+  });
+  if (!food) throw new Error("No Food Menu in the header menu");
+  walk(byId.get("template-283"), (n) => {
+    if (n._type !== "iconListItem" || n.text !== "Menu" || n.link !== "/gallery/") return;
+    n.link = food;
+    log.push("footer Menu link -> Food Menu");
+  });
+}
+
+/* 9. Favicons: the set at the site root (npm run favicons) replaces WordPress' site icon tags in every page skeleton. */
 {
   const shellsFile = join(ROOT, "lib/generated/shells.json");
   const shells: Record<string, string> = JSON.parse(readFileSync(shellsFile, "utf8"));

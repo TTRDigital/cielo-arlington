@@ -92,7 +92,7 @@ function headSignature($: cheerio.CheerioAPI) {
   return out.join("\n");
 }
 
-/** --fixed: differences scripts/fixes.ts makes on purpose (alt text, image labels, heading levels, copyright year) are ignored. */
+/** --fixed: differences scripts/fixes.ts makes on purpose (alt text, image labels, heading levels, copyright year, the footer's Menu link) are ignored. */
 function loosen($: cheerio.CheerioAPI) {
   $("[alt]").attr("alt", "");
   $("[role=img][aria-label]").attr("aria-label", "");
@@ -102,6 +102,9 @@ function loosen($: cheerio.CheerioAPI) {
   // Menu labels typed in lower case ("about us"), printed in capitals by the stylesheet; the copyright year.
   $(".elementor-nav-menu a, .elementor-icon-list-text, .entry-title a").each((_, el) => {
     $(el).text($(el).text().toLowerCase());
+  });
+  $(".elementor-location-footer .elementor-icon-list-item a").each((_, el) => {
+    if ($(el).text().trim() === "menu") $(el).attr("href", "MENU");
   });
   $(".elementor-heading-title").each((_, el) => {
     if (/©\s*\d{4}/.test($(el).text())) $(el).text($(el).text().replace(/©\s*\d{4}/, "© YEAR"));

@@ -169,6 +169,7 @@ because the fixes change the `<head>` on purpose.
 - Structured data per page: WebPage, WebSite (no search action) and Restaurant — name, phone, address, geo, cuisine (American, Spanish), menus (the PDFs of the site menu), reservations (OpenTable), logo, Instagram. Opening hours and price range are not on the website: add them in Site settings > Business schema.
 - Alt text on every photo; "Cielo Supper Club" on the logo; decorative graphics keep `alt=""`.
 - Footer copyright year is automatic.
+- The footer's "Menu" quick link opened the photo gallery; it opens the food menu, like "Food Menu" in the header. The CMS keeps its own copy of the footer: change the link there too (Footer (all other pages)).
 - Favicon set at the root (`favicon.ico`, 32/192/512 PNG, `apple-touch-icon.png`, `site.webmanifest`), drawn from the vector logo on the old icon's background.
 - Checked and nothing to change: no section is hidden on every breakpoint, nothing is shown twice between 768 and 1024px, header and footer links are at their final addresses, `<html lang>` and `<meta charset>` (first) are on every page.
 
