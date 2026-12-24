@@ -167,3 +167,13 @@ The menu links point at PDF files in `public/wp-content/uploads/...`. To update 
 ## Gallery photos added (December 2026)
 
 `node --experimental-strip-types scripts/gallery-add.mjs` added two rows (16 photos: venue, food, cocktails, brunch) to the Gallery page from the restaurant's shared photo folder. The images are in `public/wp-content/uploads/2026/12/`; the script is repeatable and also updates the CMS when `SANITY_WRITE_TOKEN` is set. Because of this the Gallery page no longer matches the old WordPress page, so `npm run verify` reports that page as different.
+
+## Redesign preview (/new)
+
+A new design of the whole site lives under `/new/` beside the current pages, which are untouched: `/new/` (home), `/new/menu/`, `/new/about-us/`, `/new/events/`, `/new/gallery/`, `/new/contact-us/`. It is marked `noindex` and nothing on the current site links to it.
+
+- Code: `app/new/` (React pages, `new.css`, components in `_components/`). Words, links and menu details are in `app/new/_content.ts`; they are not in the CMS yet.
+- Copy: the restaurant's own wording from the current site and the December 2026 menus. Prices are left to the menu PDFs.
+- Photos and films: built from the restaurant's shared folder by `node scripts/new-assets.mjs <folder of originals>` into `public/new/img/` (each photo is used on one page only); three short muted films are in `public/new/video/`.
+- Contact form: posts to the same handler as the current form (`/wp-admin/admin-ajax.php`), so spam protection and delivery are shared.
+- Interactions: cards that turn over (hover, tap or keyboard), a scroll story with a picture that stays in place, a photo wall with filters and a full-screen viewer. All respect "reduce motion".
