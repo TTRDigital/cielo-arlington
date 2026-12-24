@@ -309,6 +309,34 @@ async function redesign(width) {
   check(/thank you/i.test(await done.innerText({ timeout: 2000 }).catch(() => "")) && copies(usual) === "1,1,1" && leads.at(-1).page_url === PAGE, `${label}: usual press: arrives once, thanked`, copies(usual));
   await shot("sent");
 
+  // The phone number is needed, as on the current form: the browser asks for it, and nothing is sent.
+  const noPhone = `new-no-phone-${width}-${Date.now()}`;
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  await fill(noPhone);
+  await form.locator("[name=phone]").fill("");
+  await send.click();
+  await wait(4000);
+  check((await form.locator("[name=phone]").evaluate((i) => i === document.activeElement && i.validity.valueMissing)) && copies(noPhone) === "0,0,0", `${label}: no phone number: asked for it, nothing sent`);
+
+  // The page was left open for hours: its first token is too old by now, and it has asked for a new one.
+  const open = `new-open-${width}-${Date.now()}`;
+  const old = `${Math.floor(Date.now() / 1000) - 4 * 3600}.left-open`;
+  const key = createHmac("sha256", "local-test-secret").update("ttr-form-token-v1").digest();
+  const slept = await context.newPage();
+  await slept.clock.install();
+  await slept.route("**/api/form-token/", (r) => r.fulfill({ json: { token: `${old}.${createHmac("sha256", key).update(old).digest("base64url")}` } }), { times: 1 });
+  await slept.goto(PAGE, { waitUntil: "networkidle" });
+  const renewed = slept.waitForResponse(/\/api\/form-token\//, { timeout: 10000 }).catch(() => null);
+  await slept.clock.fastForward("01:31:00");
+  await renewed;
+  await wait(4000); // the new token has to be 3 seconds old
+  await slept.clock.fastForward("00:05");
+  for (const [name, value] of Object.entries({ name: "New Visitor", email: "new@example.com", phone: "+1 571-555-0123", message: open })) await slept.locator(`form.form [name=${name}]`).fill(value);
+  await slept.locator("form.form button[type=submit]").click();
+  await slept.locator(".form-done").waitFor({ timeout: 20000 }).catch(() => {});
+  check(copies(open) === "1,1,1" && !leads.find((l) => l.message === open)?.tags.includes("possible-spam"), `${label}: page left open for hours: arrives once, not marked as spam`, JSON.stringify(leads.find((l) => l.message === open)?.tags));
+  await slept.close();
+
   // Refused by the filter, a crash, a dropped connection: told, with the phone number, and the text is kept.
   const pitch = "We offer SEO and backlinks for restaurants";
   await page.goto(PAGE, { waitUntil: "networkidle" });

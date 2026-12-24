@@ -4,6 +4,7 @@ import { Header } from "./_components/client";
 import { Footer } from "./_components/ui";
 import { getContent } from "./_data";
 import { telHref } from "./_media";
+import { trackerKey, TTR_SCRIPT } from "@/lib/site/ttr-tracker-html";
 import "./new.css";
 
 const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--f-serif", display: "swap" });
@@ -25,6 +26,7 @@ export const viewport: Viewport = { themeColor: "#0a0708", width: "device-width"
 export default async function NewLayout({ children }: { children: React.ReactNode }) {
   const { newShared: s, fromCms } = await getContent();
   const n = s.navigation;
+  const siteKey = trackerKey();
   const nav = [
     { label: n.menus, href: "/new/menu/" },
     { label: n.about, href: "/new/about-us/" },
@@ -41,6 +43,8 @@ export default async function NewLayout({ children }: { children: React.ReactNod
         <Header nav={nav} name={s.business.name} reserveUrl={s.business.reserveUrl} phone={s.business.phone} phoneHref={telHref(s.business.phone)} labels={s.labels} />
         <main id="main">{children}</main>
         <Footer />
+        {/* The visit tracker of the current pages (lib/site/ttr-tracker-html.ts). React puts it in the <head>. */}
+        {siteKey && <script src={TTR_SCRIPT} data-site={siteKey} async />}
       </body>
     </html>
   );

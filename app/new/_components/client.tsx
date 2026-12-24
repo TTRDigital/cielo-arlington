@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { HELD, LATE, LATE_MS, NO_SCRIPT } from "@/lib/site/form-guard-html";
+import { HELD, LATE, LATE_MS, NO_SCRIPT, TOKEN_RENEW_MS } from "@/lib/site/form-guard-html";
 import { EARLY_PRESS_SCRIPT, FORM_READY, ripeToken } from "../_early-press";
 
 /** Fades content up when it enters the screen. Content stays visible without JavaScript. */
@@ -314,6 +314,12 @@ export function ContactForm({ t }: { t: FormWords }) {
   useEffect(() => {
     token.current ??= ripeToken();
     formRef.current?.dispatchEvent(new Event(FORM_READY, { bubbles: true }));
+    // A page left open for hours: the server marks a message with an old token as possible spam.
+    const renew = setInterval(async () => {
+      const fresh = await ripeToken();
+      if (fresh) token.current = Promise.resolve(fresh);
+    }, TOKEN_RENEW_MS);
+    return () => clearInterval(renew);
   }, []);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -361,7 +367,8 @@ export function ContactForm({ t }: { t: FormWords }) {
   const err = (k: string) => state.errors && Object.entries(state.errors).find(([key]) => key.includes(k))?.[1];
   return (
     // method="post": without JavaScript the browser would otherwise put the guest's details in the page's address.
-    <form ref={formRef} className="form" method="post" onSubmit={submit} noValidate={false} data-keep-press="">
+    // data-ttr-skip: the server hands the message to TTR OS, so the visit tracker must not send it too.
+    <form ref={formRef} className="form" method="post" onSubmit={submit} noValidate={false} data-keep-press="" data-ttr-skip="">
       <script dangerouslySetInnerHTML={{ __html: EARLY_PRESS_SCRIPT }} />
       <div className="form-row">
         <label>
@@ -377,7 +384,7 @@ export function ContactForm({ t }: { t: FormWords }) {
       </div>
       <label>
         <span>{t.phone}</span>
-        <input name="phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!err("input_mask")} />
+        <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required aria-invalid={!!err("input_mask")} />
         {err("input_mask") && <em>{err("input_mask")}</em>}
       </label>
       <label>

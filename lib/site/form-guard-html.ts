@@ -9,6 +9,8 @@ export const NO_SCRIPT = `This form needs JavaScript, which is off in your brows
 export const LATE_MS = 15_000;
 /** The server refuses a token younger than MIN_SECONDS (lib/form-guard.ts, 3). Half a second more for clocks that differ. */
 export const TOKEN_WAIT_MS = 3500;
+/** A page left open gets a new token well before the old one is too old (TOKEN_TTL_SECONDS, 3 hours). */
+export const TOKEN_RENEW_MS = 5_400_000;
 
 /**
  * Takes one thing out of every Fluent Forms form: the number pattern (data-mask) of the phone field. The plugin fits
@@ -53,7 +55,7 @@ if(!j||!j.token){tokenReady=tokenReady||1;return}
 value=j.token;fill();tokenReady=Date.now()+${TOKEN_WAIT_MS}})
 .catch(function(){if(tries++<4)setTimeout(token,2000*tries);else tokenReady=tokenReady||1})}
 token();document.addEventListener('DOMContentLoaded',fill);
-setInterval(token,5400000);
+setInterval(token,${TOKEN_RENEW_MS});
 function ready(form){return form.classList.contains('ff-form-loaded')&&tokenReady&&Date.now()>=tokenReady}
 addEventListener('submit',function(e){
 var form=e.target;
