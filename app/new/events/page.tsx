@@ -83,6 +83,30 @@ export default async function Events() {
         </div>
       </section>
 
+      <section className="sec">
+        <div className="wrap">
+          <Head center {...e.details} />
+          <div className="mosaic">
+            {e.details.photos.map((x, i) => (
+              <Reveal key={i} delay={(i % 3) * 80}>
+                <Pic img={x.photo} sizes="(max-width: 620px) 50vw, 33vw" />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <Pic img={e.feast.photo} sizes="100vw" />
+        <Reveal className="wrap band-in">
+          <Eyebrow>{e.feast.label}</Eyebrow>
+          <h2 className="title">
+            {e.feast.title} <em>{e.feast.em}</em>
+          </h2>
+          <p className="lede">{e.feast.text}</p>
+        </Reveal>
+      </section>
+
       <section className="sec" id="request">
         <div className="wrap">
           <Head center {...e.request} />

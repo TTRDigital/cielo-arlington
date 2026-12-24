@@ -199,10 +199,14 @@ export function Arrow() {
 export type Shot = { src: string; full: string; alt: string; tag: string; w: number; h: number };
 
 /** Photo wall with filters and a full-screen viewer (arrow keys, Escape, swipe via buttons). */
+const PAGE = 16;
+
 export function GalleryWall({ shots, tags }: { shots: Shot[]; tags: string[] }) {
   const [tag, setTag] = useState("All");
   const [at, setAt] = useState<number | null>(null);
-  const list = tag === "All" ? shots : shots.filter((s) => s.tag === tag);
+  const [shown, setShown] = useState(PAGE);
+  const all = tag === "All" ? shots : shots.filter((s) => s.tag === tag);
+  const list = all.slice(0, shown);
   useEffect(() => {
     if (at === null) return;
     const key = (e: KeyboardEvent) => {
@@ -221,7 +225,7 @@ export function GalleryWall({ shots, tags }: { shots: Shot[]; tags: string[] }) 
     <>
       <div className="gf" role="group" aria-label="Filter photos">
         {["All", ...tags].map((t) => (
-          <button key={t} type="button" className={t === tag ? "on" : ""} aria-pressed={t === tag} onClick={() => (setTag(t), setAt(null))}>
+          <button key={t} type="button" className={t === tag ? "on" : ""} aria-pressed={t === tag} onClick={() => (setTag(t), setAt(null), setShown(PAGE))}>
             {t}
           </button>
         ))}
@@ -235,6 +239,16 @@ export function GalleryWall({ shots, tags }: { shots: Shot[]; tags: string[] }) 
           </button>
         ))}
       </div>
+      {all.length > list.length && (
+        <p className="gw-more">
+          <button type="button" className="btn btn-line" onClick={() => setShown(shown + PAGE)}>
+            Show more photos
+          </button>
+          <span>
+            {list.length} / {all.length}
+          </span>
+        </p>
+      )}
       {at !== null && list[at] && (
         <div className="lb" role="dialog" aria-modal="true" aria-label={list[at].alt} onClick={() => setAt(null)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

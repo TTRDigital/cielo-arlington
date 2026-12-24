@@ -1,8 +1,9 @@
 /**
  * Puts the redesign's built-in content (app/new/_content.ts) into the CMS, one document per page.
  *
- *   SANITY_WRITE_TOKEN=... npm run new-seed              # only adds documents that are missing
+ *   SANITY_WRITE_TOKEN=... npm run new-seed              # adds missing documents and missing sections, changes nothing else
  *   SANITY_WRITE_TOKEN=... npm run new-seed -- --force   # overwrites the CMS with the built-in content
+ *   ... --force --only=newGallery                        # overwrites just these documents
  *   npm run new-seed -- --print                          # prints the documents, writes nothing
  */
 import { defaults } from "../app/new/_content.ts";
@@ -24,12 +25,20 @@ if (process.argv[1]?.endsWith("new-seed.ts")) {
     const token = process.env.SANITY_WRITE_TOKEN;
     if (!token) throw new Error("Set SANITY_WRITE_TOKEN (an Editor token from sanity.io/manage > API > Tokens).");
     const force = process.argv.includes("--force");
+    const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
+    const chosen = only ? docs.filter((d) => only.includes(d._id)) : docs;
+    // Without --force: create what is missing, then fill sections (top-level fields) a document does not have yet.
+    const fill = (d: Record<string, unknown>): object[] => {
+      const { _id, _type, ...rest } = d;
+      void _type;
+      return [{ createIfNotExists: d }, { patch: { id: _id, setIfMissing: rest } }];
+    };
     const res = await fetch(`https://api.sanity.io/v2024-01-01/projects/${projectId}/datasets/${dataset}/mutate`, {
       method: "POST",
       headers: { "content-type": "application/json", authorization: `Bearer ${token}` },
-      body: JSON.stringify({ mutations: docs.map((d) => (force ? { createOrReplace: d } : { createIfNotExists: d })) }),
+      body: JSON.stringify({ mutations: chosen.flatMap((d) => (force ? [{ createOrReplace: d } as object] : fill(d))) }),
     });
     if (!res.ok) throw new Error(`Sanity answered ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    console.log(`${force ? "Wrote" : "Added where missing"}: ${docs.map((d) => d._id).join(", ")}`);
+    console.log(`${force ? "Wrote" : "Added where missing"}: ${chosen.map((d) => d._id).join(", ")}`);
   }
 }

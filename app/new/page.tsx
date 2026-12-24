@@ -18,6 +18,7 @@ export default async function Home() {
       {/* 1. Hero */}
       <section className="hero">
         <Pic img={h.hero.photo} sizes="100vw" eager className="hero-bg" />
+        <Film {...film(h.hero.film)} className="hero-film" />
         <div className="hero-shade" />
         <div className="wrap hero-in">
           <div className="hero-copy">
@@ -140,6 +141,21 @@ export default async function Home() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Films from the room */}
+      <section className="sec bg-2 films-sec">
+        <div className="wrap">
+          <Head {...h.films} />
+        </div>
+        <div className="films" tabIndex={0} role="group" aria-label={`${h.films.title} ${h.films.em}`}>
+          {h.films.clips.map((c, i) => (
+            <figure key={i} className="film">
+              <Film {...film(c.film)} />
+              {c.caption && <figcaption>{c.caption}</figcaption>}
+            </figure>
+          ))}
         </div>
       </section>
 
