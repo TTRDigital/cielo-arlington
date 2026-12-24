@@ -457,3 +457,6 @@ a.info:hover { border-color: var(--gold-2); transform: translateY(-3px); }
   .cards > *, .cards-5 > *, .values > * { scroll-snap-align: start; opacity: 1 !important; transform: none !important; }
   .values .flip { aspect-ratio: 4 / 4.4; }
 }
+
+/* nothing may push the page sideways (clip keeps the pinned scroll story working) */
+main, .ft { overflow-x: clip; }
