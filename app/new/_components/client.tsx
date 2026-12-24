@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { HELD, LATE, LATE_MS, NO_SCRIPT } from "@/lib/site/form-guard-html";
+import { EARLY_PRESS_SCRIPT, FORM_READY, ripeToken } from "../_early-press";
 
 /** Fades content up when it enters the screen. Content stays visible without JavaScript. */
 export function Reveal({ children, delay = 0, className = "", as: Tag = "div" }: { children: ReactNode; delay?: number; className?: string; as?: "div" | "li" | "section" }) {
@@ -307,26 +309,31 @@ export type FormWords = { name: string; email: string; phone: string; message: s
 
 export function ContactForm({ t }: { t: FormWords }) {
   const [state, setState] = useState<FormState>({ status: "idle" });
-  const token = useRef<string>("");
+  const token = useRef<Promise<string> | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
   useEffect(() => {
-    fetch("/api/form-token/")
-      .then((r) => r.json())
-      .then((j) => (token.current = j.token || ""))
-      .catch(() => {});
+    token.current ??= ripeToken();
+    formRef.current?.dispatchEvent(new Event(FORM_READY, { bubbles: true }));
   }, []);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    setState({ status: "sending" });
+    // A quick press waits for the token (up to 3.5 seconds), and the guest reads why.
+    const notes = [setTimeout(() => setState({ status: "sending", message: HELD }), 0), setTimeout(() => setState({ status: "sending", message: LATE }), LATE_MS)];
+    const ticket = await token.current;
+    notes.forEach(clearTimeout);
+    setState({ status: "sending" });
+    const f = new FormData(form);
     const inner = new URLSearchParams();
     inner.set("names[first_name]", String(f.get("name") || ""));
     inner.set("email", String(f.get("email") || ""));
     inner.set("input_mask", String(f.get("phone") || ""));
     inner.set("description", String(f.get("message") || ""));
     inner.set("website_url", String(f.get("website_url") || ""));
-    if (token.current) inner.set("ttr_ft", token.current);
+    if (ticket) inner.set("ttr_ft", ticket);
     inner.set("_wp_http_referer", "/new/contact-us/");
     const body = new URLSearchParams({ action: "fluentform_submit", form_id: "3", data: inner.toString() });
-    setState({ status: "sending" });
     try {
       const res = await fetch("/wp-admin/admin-ajax.php", { method: "POST", body, headers: { "content-type": "application/x-www-form-urlencoded; charset=UTF-8" } });
       const json = await res.json().catch(() => ({}));
@@ -338,7 +345,7 @@ export function ContactForm({ t }: { t: FormWords }) {
       for (const [k, v] of Object.entries((json?.errors || {}) as Record<string, unknown>)) {
         errors[k] = Array.isArray(v) ? String(v[0]) : typeof v === "object" && v ? String(Object.values(v)[0]) : String(v);
       }
-      setState({ status: "error", errors, message: errors.restricted || t.checkFields });
+      setState({ status: "error", errors, message: errors.restricted || (Object.keys(errors).length ? t.checkFields : t.failed) });
     } catch {
       setState({ status: "error", message: t.failed });
     }
@@ -353,7 +360,9 @@ export function ContactForm({ t }: { t: FormWords }) {
   }
   const err = (k: string) => state.errors && Object.entries(state.errors).find(([key]) => key.includes(k))?.[1];
   return (
-    <form className="form" onSubmit={submit} noValidate={false}>
+    // method="post": without JavaScript the browser would otherwise put the guest's details in the page's address.
+    <form ref={formRef} className="form" method="post" onSubmit={submit} noValidate={false} data-keep-press="">
+      <script dangerouslySetInnerHTML={{ __html: EARLY_PRESS_SCRIPT }} />
       <div className="form-row">
         <label>
           <span>{t.name}</span>
@@ -385,6 +394,12 @@ export function ContactForm({ t }: { t: FormWords }) {
           {state.message}
         </p>
       )}
+      {/* The script above writes here too, before React is there. */}
+      <p className="form-note" role="alert" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: (state.status === "sending" && state.message) || "" }} />
+      <noscript>
+        <style>{".form [type=submit]{display:none}"}</style>
+        <p className="form-err">{NO_SCRIPT}</p>
+      </noscript>
       <button className="btn btn-gold" type="submit" disabled={state.status === "sending"}>
         {state.status === "sending" ? t.sending : t.button}
       </button>

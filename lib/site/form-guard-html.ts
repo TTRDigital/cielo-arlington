@@ -6,7 +6,7 @@ export const NO_ANSWER = `Sorry, your message may not have been sent. Please try
 export const HELD = "Sending your message. Please keep this page open.";
 export const LATE = `Your message has not been sent yet. We are still trying. To reach us now, please call ${PHONE}.`;
 export const NO_SCRIPT = `This form needs JavaScript, which is off in your browser. Please call us at ${PHONE}.`;
-const LATE_MS = 15_000;
+export const LATE_MS = 15_000;
 /** The server refuses a token younger than MIN_SECONDS (lib/form-guard.ts, 3). Half a second more for clocks that differ. */
 export const TOKEN_WAIT_MS = 3500;
 
