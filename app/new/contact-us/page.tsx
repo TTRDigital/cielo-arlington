@@ -1,66 +1,73 @@
 import { Arrow, ContactForm, Reveal } from "../_components/client";
 import { Closing, Faq, Head, PageHero } from "../_components/ui";
-import { faqs, site } from "../_content";
+import { getContent } from "../_data";
+import { telHref } from "../_media";
 
-export const metadata = { title: "Contact Us", description: "Call, write or visit Cielo Supper Club at 1137 N Highland St, Arlington, VA 22201." };
+export async function generateMetadata() {
+  return (await getContent()).newContact.seo;
+}
 
-export default function Contact() {
+export default async function Contact() {
+  const { newContact: c, newShared: s } = await getContent();
+  const b = s.business;
+  const k = c.cards;
+  const { title: formTitle, ...words } = c.form;
   return (
     <>
-      <PageHero label="Contact" title="Get in touch" em="with us" img="contact-hero" alt="Bar at Cielo with velvet stools and pendant lights" />
+      <PageHero {...c.hero} />
       <section className="sec">
         <div className="wrap contact">
           <Reveal className="info-cards">
-            <a className="info" href={site.phoneHref}>
-              <small>Phone</small>
-              <b>{site.phone}</b>
-              <span>Tap to call</span>
+            <a className="info" href={telHref(b.phone)}>
+              <small>{k.phoneLabel}</small>
+              <b>{b.phone}</b>
+              <span>{k.phoneNote}</span>
             </a>
-            <a className="info" href={site.mapsUrl} target="_blank" rel="noopener">
-              <small>Address</small>
+            <a className="info" href={b.mapsUrl} target="_blank" rel="noopener">
+              <small>{k.addressLabel}</small>
               <b>
-                {site.street}, {site.city}
+                {b.street}, {b.city}
               </b>
-              <span>Steps from the Clarendon Metro. Open in Maps</span>
+              <span>{k.addressNote}</span>
             </a>
-            <a className="info" href={site.reserveUrl} target="_blank" rel="noopener">
-              <small>Reservations</small>
-              <b>Book on OpenTable</b>
-              <span>Choose a date, time and party size</span>
+            <a className="info" href={b.reserveUrl} target="_blank" rel="noopener">
+              <small>{k.reserveLabel}</small>
+              <b>{k.reserveText}</b>
+              <span>{k.reserveNote}</span>
             </a>
-            <a className="info" href={`mailto:${site.eventsEmail}`}>
-              <small>Private events & large bookings</small>
-              <b>{site.eventsEmail}</b>
-              <span>For private events or large bookings, please contact us here</span>
+            <a className="info" href={`mailto:${b.eventsEmail}`}>
+              <small>{k.eventsLabel}</small>
+              <b>{b.eventsEmail}</b>
+              <span>{k.eventsNote}</span>
             </a>
-            <a className="info" href={site.instagram} target="_blank" rel="noopener">
-              <small>Instagram</small>
-              <b>@cielosupperclub</b>
-              <span>See what is happening this week</span>
+            <a className="info" href={b.instagram} target="_blank" rel="noopener">
+              <small>{k.instagramLabel}</small>
+              <b>{b.instagramHandle}</b>
+              <span>{k.instagramNote}</span>
             </a>
           </Reveal>
           <Reveal className="form-card" delay={120}>
-            <h2>Write full details about your question</h2>
-            <ContactForm />
+            <h2>{formTitle}</h2>
+            <ContactForm t={words} />
           </Reveal>
         </div>
       </section>
       <section className="sec-tight bg-2">
         <div className="wrap">
           <div className="map">
-            <iframe src={site.mapEmbed} title="Map showing Cielo Supper Club" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <iframe src={b.mapEmbed} title={`Map showing ${b.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
           </div>
           <p className="note">
-            <a className="tlink" href={site.mapsUrl} target="_blank" rel="noopener">
-              Get directions <Arrow />
+            <a className="tlink" href={b.mapsUrl} target="_blank" rel="noopener">
+              {c.directions} <Arrow />
             </a>
           </p>
         </div>
       </section>
       <section className="sec bg-cream">
         <div className="wrap">
-          <Head center label="Good to know" title="Common" em="questions" />
-          <Faq items={faqs} />
+          <Head center {...c.questions} />
+          <Faq items={s.questions} />
         </div>
       </section>
       <Closing />

@@ -1,98 +1,98 @@
 import Link from "next/link";
 import { Arrow, Film, FlipCard, Reveal, Reviews, Stepper } from "./_components/client";
-import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, faqSchema } from "./_components/ui";
-import { chapters, dishes, eventTypes, eventsCopy, faqs, menus, site } from "./_content";
+import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, ReviewsHead, faqSchema } from "./_components/ui";
+import { getContent, linkHref } from "./_data";
+import { film, telHref } from "./_media";
 
-export const metadata = { title: { absolute: "Cielo Supper Club | Dining, Cocktails & Nightlife in Arlington, VA" } };
+export async function generateMetadata() {
+  const { newHome: h } = await getContent();
+  return { title: { absolute: h.seo.title }, description: h.seo.description };
+}
 
-export default function Home() {
-  const dinner = menus[0];
+export default async function Home() {
+  const { newHome: h, newShared: s } = await getContent();
+  const b = s.business;
+  const menuPdf = (key: string) => linkHref(`menu:${key}`, s.menus);
   return (
     <>
       {/* 1. Hero */}
       <section className="hero">
-        <Pic name="hero-dining" alt="Cielo dining room beneath the cloud video wall" sizes="100vw" eager className="hero-bg" />
+        <Pic img={h.hero.photo} sizes="100vw" eager className="hero-bg" />
         <div className="hero-shade" />
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <Eyebrow>Supper club · Clarendon, Arlington</Eyebrow>
+            <Eyebrow>{h.hero.label}</Eyebrow>
             <h1 className="display">
-              <span>Divine Dining.</span>
+              <span>{h.hero.line1}</span>
               <span>
-                Wicked <em>Indulgence.</em>
+                {h.hero.line2} <em>{h.hero.em}</em>
               </span>
             </h1>
-            <p className="lede">A curated experience for the sophisticated and the bold. Join us for brunch, dinner, cocktails, and DJs.</p>
+            <p className="lede">{h.hero.text}</p>
             <div className="btns">
               <ReserveButton />
               <Link className="btn btn-line" href="/new/menu/">
-                View the menus
+                {h.hero.menusButton}
               </Link>
             </div>
           </div>
           <div className="reel">
-            <Film src="/new/video/dinner.mp4" poster="/new/video/dinner.jpg" />
-            <span className="reel-tag">Tonight at Cielo</span>
+            <Film {...film(h.hero.film)} />
+            <span className="reel-tag">{h.hero.filmTag}</span>
           </div>
         </div>
         <div className="hero-strip">
           <ul className="wrap">
             <li>
-              <small>Find us</small>
-              <a href={site.mapsUrl} target="_blank" rel="noopener">
-                {site.street}, Arlington
+              <small>{h.strip.findLabel}</small>
+              <a href={b.mapsUrl} target="_blank" rel="noopener">
+                {b.street}, {b.city.split(",")[0]}
               </a>
             </li>
             <li>
-              <small>Call</small>
-              <a href={site.phoneHref}>{site.phone}</a>
+              <small>{h.strip.callLabel}</small>
+              <a href={telHref(b.phone)}>{b.phone}</a>
             </li>
             <li>
-              <small>Reservations</small>
-              <a href={site.reserveUrl} target="_blank" rel="noopener">
-                Book on OpenTable
+              <small>{h.strip.reserveLabel}</small>
+              <a href={b.reserveUrl} target="_blank" rel="noopener">
+                {h.strip.reserveText}
               </a>
             </li>
             <li>
-              <small>Private events</small>
-              <Link href="/new/events/">Plan your evening</Link>
+              <small>{h.strip.eventsLabel}</small>
+              <Link href="/new/events/">{h.strip.eventsText}</Link>
             </li>
           </ul>
         </div>
       </section>
 
       {/* 2. Marquee */}
-      <Marquee words={["Brunch", "Dinner", "Cocktails", "DJs", "Private Events", "Late Night"]} />
+      <Marquee words={h.marquee} />
 
       {/* 3. Introduction */}
       <section className="sec">
         <div className="wrap intro">
           <Reveal className="frame">
-            <Film src="/new/video/brunch.mp4" poster="/new/video/brunch.jpg" />
+            <Film {...film(h.intro.film)} />
           </Reveal>
           <Reveal className="intro-copy" delay={120}>
-            <Eyebrow>Our kitchen</Eyebrow>
+            <Eyebrow>{h.intro.label}</Eyebrow>
             <h2 className="title">
-              Flavors Worth <em>Sinning For</em>
+              {h.intro.title} <em>{h.intro.em}</em>
             </h2>
-            <p className="lede">Our menu is a fusion of American and Spanish flavors. A little heavenly, a little sinful—every bite tells both stories.</p>
-            <p className="lede">Our menu celebrates the flavors of Latin America through bold ingredients, modern techniques, and dishes designed to be shared. Every plate is crafted to bring people together and leave a lasting impression.</p>
-            <a className="btn btn-gold" href={dinner.pdf} target="_blank" rel="noopener">
-              Our menu <Arrow />
+            <p className="lede">{h.intro.text1}</p>
+            <p className="lede">{h.intro.text2}</p>
+            <a className="btn btn-gold" href={menuPdf("dinner")} target="_blank" rel="noopener">
+              {h.intro.button} <Arrow />
             </a>
             <ul className="facts">
-              <li>
-                <b>5</b>
-                <span>Menus, brunch to late night</span>
-              </li>
-              <li>
-                <b>60</b>
-                <span>Days dry-aged steaks</span>
-              </li>
-              <li>
-                <b>4</b>
-                <span>Cocktail chapters</span>
-              </li>
+              {h.intro.facts.map((f, i) => (
+                <li key={i}>
+                  <b>{f.number}</b>
+                  <span>{f.text}</span>
+                </li>
+              ))}
             </ul>
           </Reveal>
         </div>
@@ -101,14 +101,15 @@ export default function Home() {
       {/* 4. An evening at Cielo: scroll story */}
       <section className="sec bg-2">
         <div className="wrap">
-          <Head label="From first light to last call" title="One room," em="four moods" text="Cielo changes as the day goes on. Scroll through it." />
+          <Head {...h.moods} />
           <Stepper
-            steps={[
-              { kicker: "Late morning", title: "Brunch", text: "Short Rib Benedict, Sweet Potato Chicken & Waffle and mimosas three ways: Heaven, Purgatory or Hell.", img: <Pic name="eve-brunch" alt="French toast and a mimosa at brunch" />, cta: { label: "Brunch menu", href: menus[2].pdf } },
-              { kicker: "Dinner for the saints", title: "Dinner", text: "Our menu celebrates the flavors of Latin America through bold ingredients, modern techniques, and dishes designed to be shared.", img: <Pic name="eve-dinner" alt="Whole grilled branzino on a white plate" />, cta: { label: "Dinner menu", href: dinner.pdf } },
-              { kicker: "Cocktails for the naughty", title: "Cocktails", text: "Each cocktail is thoughtfully composed—measured, balanced, and grounded in quality. There’s no excess here—just the quiet temptation of something made well, and made to be remembered.", img: <Pic name="eve-cocktails" alt="Martini with olives and a sidecar on ice" />, cta: { label: "Cocktail menu", href: menus[1].pdf } },
-              { kicker: "By night", title: "Nightlife", text: "By night, Cielo transforms. High-resolution LED walls and an elite sound system create a captivating backdrop for music, cocktails, and connection.", img: <Pic name="eve-night" alt="DJ silhouetted against the video wall" />, cta: { label: "About Cielo", href: "/new/about-us/" } },
-            ]}
+            steps={h.moods.steps.map((st) => ({
+              kicker: st.kicker,
+              title: st.title,
+              text: st.text,
+              img: <Pic img={st.photo} />,
+              cta: st.link && st.linkLabel ? { label: st.linkLabel, href: linkHref(st.link, s.menus) } : undefined,
+            }))}
           />
         </div>
       </section>
@@ -117,18 +118,18 @@ export default function Home() {
       <section className="sec">
         <div className="wrap">
           <div className="split-head">
-            <Head label="From the dinner menu" title="Dinner for" em="the saints" />
+            <Head label={h.dinner.label} title={h.dinner.title} em={h.dinner.em} />
             <Reveal delay={100}>
-              <p className="lede">Four plates guests ask for by name, described the way the menu describes them.</p>
-              <a className="tlink" href={dinner.pdf} target="_blank" rel="noopener">
-                See the full dinner menu <Arrow />
+              <p className="lede">{h.dinner.text}</p>
+              <a className="tlink" href={menuPdf("dinner")} target="_blank" rel="noopener">
+                {h.dinner.linkLabel} <Arrow />
               </a>
             </Reveal>
           </div>
           <div className="dishes">
-            {dishes.map((d) => (
-              <Reveal key={d.name} className="dish">
-                <Pic name={d.img} alt={d.alt} sizes="(max-width: 1300px) 100vw, 1240px" />
+            {h.dinner.dishes.map((d, i) => (
+              <Reveal key={i} className="dish">
+                <Pic img={d.photo} sizes="(max-width: 1300px) 100vw, 1240px" />
                 <div className="dish-in">
                   <h3>{d.name}</h3>
                   <div className="glass">
@@ -145,15 +146,15 @@ export default function Home() {
       {/* 6. Cocktail chapters: flip cards */}
       <section className="sec bg-wine">
         <div className="wrap">
-          <Head center label="The cocktail list" title="Cocktails for" em="the naughty" text="The list is written in four chapters. Turn a card over to see what is poured in each." />
+          <Head center {...h.cocktails} />
           <div className="cards">
-            {chapters.map((c, i) => (
-              <Reveal key={c.name} delay={i * 90}>
+            {s.cocktailChapters.map((c, i) => (
+              <Reveal key={i} delay={i * 90}>
                 <FlipCard
                   label={c.name}
                   front={
                     <>
-                      <Pic name={c.img} alt={c.alt} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                      <Pic img={c.photo} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
                       <span className="flip-n">{String(i + 1).padStart(2, "0")}</span>
                       <div className="flip-cap">
                         <small>{c.mood}</small>
@@ -166,15 +167,15 @@ export default function Home() {
                     <>
                       <h3>{c.name}</h3>
                       <ul>
-                        {c.drinks.map(([n, t]) => (
-                          <li key={n}>
-                            <b>{n}</b>
-                            {t}
+                        {c.drinks.map((d, j) => (
+                          <li key={j}>
+                            <b>{d.name}</b>
+                            {d.text}
                           </li>
                         ))}
                       </ul>
-                      <a className="tlink" href={menus[1].pdf} target="_blank" rel="noopener">
-                        Full list <Arrow />
+                      <a className="tlink" href={menuPdf("cocktails")} target="_blank" rel="noopener">
+                        {h.cocktails.linkLabel} <Arrow />
                       </a>
                     </>
                   }
@@ -182,30 +183,30 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-          <p className="hint">Hover or tap a card to turn it over</p>
+          <p className="hint">{s.labels.flipHint}</p>
         </div>
       </section>
 
       {/* 7. Private events */}
       <section className="band">
-        <Pic name="events-lounge" alt="Lounge with a round tufted sofa and cocktail tables" sizes="100vw" />
+        <Pic img={h.events.photo} sizes="100vw" />
         <Reveal className="wrap band-in">
-          <Eyebrow>Private events</Eyebrow>
+          <Eyebrow>{h.events.label}</Eyebrow>
           <h2 className="title">
-            More than <em>gatherings</em>
+            {h.events.title} <em>{h.events.em}</em>
           </h2>
-          <p className="lede">{eventsCopy}</p>
+          <p className="lede">{h.events.text}</p>
           <ul className="chips">
-            {eventTypes.map((e) => (
-              <li key={e.name}>{e.name}</li>
+            {s.eventTypes.map((e, i) => (
+              <li key={i}>{e.name}</li>
             ))}
           </ul>
           <div className="btns">
             <Link className="btn btn-gold" href="/new/events/">
-              Plan your event <Arrow />
+              {h.events.button} <Arrow />
             </Link>
-            <a className="btn btn-line" href={`mailto:${site.eventsEmail}`}>
-              {site.eventsEmail}
+            <a className="btn btn-line" href={`mailto:${b.eventsEmail}`}>
+              {b.eventsEmail}
             </a>
           </div>
         </Reveal>
@@ -214,8 +215,8 @@ export default function Home() {
       {/* 8. Reviews */}
       <section className="sec bg-2">
         <div className="wrap">
-          <Head center label="Google reviews" title="See why Arlington" em="loves Cielo" />
-          <Reviews appId={site.reviewsApp} />
+          <ReviewsHead />
+          <Reviews appId={b.reviewsWidgetId} />
         </div>
       </section>
 
@@ -223,32 +224,32 @@ export default function Home() {
       <section className="sec">
         <div className="wrap visit">
           <Reveal>
-            <Head label="Visit" title="In the heart of" em="Clarendon" text="Just steps from the Clarendon Metro." />
+            <Head label={h.visit.label} title={h.visit.title} em={h.visit.em} text={h.visit.text} />
             <ul className="visit-list">
               <li>
-                <small>Address</small>
-                <a href={site.mapsUrl} target="_blank" rel="noopener">
-                  {site.street}, {site.city}
+                <small>{h.visit.addressLabel}</small>
+                <a href={b.mapsUrl} target="_blank" rel="noopener">
+                  {b.street}, {b.city}
                 </a>
               </li>
               <li>
-                <small>Phone</small>
-                <a href={site.phoneHref}>{site.phone}</a>
+                <small>{h.visit.phoneLabel}</small>
+                <a href={telHref(b.phone)}>{b.phone}</a>
               </li>
               <li>
-                <small>Reservations</small>
-                <a href={site.reserveUrl} target="_blank" rel="noopener">
-                  OpenTable
+                <small>{h.visit.reserveLabel}</small>
+                <a href={b.reserveUrl} target="_blank" rel="noopener">
+                  {h.visit.reserveText}
                 </a>
               </li>
               <li>
-                <small>Events</small>
-                <a href={`mailto:${site.eventsEmail}`}>{site.eventsEmail}</a>
+                <small>{h.visit.eventsLabel}</small>
+                <a href={`mailto:${b.eventsEmail}`}>{b.eventsEmail}</a>
               </li>
             </ul>
           </Reveal>
           <Reveal className="map" delay={120}>
-            <iframe src={site.mapEmbed} title="Map showing Cielo Supper Club" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <iframe src={b.mapEmbed} title={`Map showing ${b.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
           </Reveal>
         </div>
       </section>
@@ -256,10 +257,10 @@ export default function Home() {
       {/* 10. Questions */}
       <section className="sec bg-cream">
         <div className="wrap">
-          <Head center label="Good to know" title="Before you" em="arrive" />
-          <Faq items={faqs} />
+          <Head center {...h.questions} />
+          <Faq items={s.questions} />
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(s.questions)).replace(/</g, "\\u003c") }} />
       </section>
 
       <Closing />

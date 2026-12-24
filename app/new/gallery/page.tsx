@@ -1,22 +1,29 @@
 import { GalleryWall, type Shot } from "../_components/client";
 import { Closing, Eyebrow } from "../_components/ui";
-import shots from "../_gallery.json";
+import { getContent } from "../_data";
+import { picture } from "../_media";
 
-export const metadata = { title: "Gallery", description: "Photos of the food, cocktails, brunch and nights at Cielo Supper Club in Arlington, VA." };
+export async function generateMetadata() {
+  return (await getContent()).newGallery.seo;
+}
 
-export default function Gallery() {
-  const list = shots as Shot[];
-  const tags = [...new Set(list.map((s) => s.tag))];
+export default async function Gallery() {
+  const { newGallery: g } = await getContent();
+  const list: Shot[] = g.photos.flatMap((x) => {
+    const p = picture(x.photo);
+    return p ? [{ src: p.thumb, full: p.full, alt: p.alt, tag: x.tag, w: p.width, h: p.height }] : [];
+  });
+  const tags = [...new Set(list.map((s) => s.tag).filter(Boolean))];
   return (
     <>
       <section className="sec" style={{ paddingTop: 170 }}>
         <div className="wrap">
           <div className="head">
-            <Eyebrow>Gallery</Eyebrow>
+            <Eyebrow>{g.hero.label}</Eyebrow>
             <h1 className="display" style={{ fontSize: "clamp(44px,7vw,100px)" }}>
-              The Essence of <em>Our Kitchen</em>
+              {g.hero.title} <em>{g.hero.em}</em>
             </h1>
-            <p className="lede">Explore our vibrant gallery showcasing the essence of our restaurant. From mouthwatering dishes to the inviting ambiance, each image tells a story of flavor and warmth.</p>
+            <p className="lede">{g.hero.text}</p>
           </div>
           <GalleryWall shots={list} tags={tags} />
         </div>

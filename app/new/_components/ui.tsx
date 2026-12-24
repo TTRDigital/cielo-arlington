@@ -1,60 +1,52 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Arrow, Reveal } from "./client";
-import { site } from "../_content";
+import type { Img } from "../_content";
+import { getContent } from "../_data";
+import { picture, telHref } from "../_media";
 
-/** A photo built by scripts/new-assets.mjs: <name>-s.webp (half size) and <name>-l.webp. */
-export function Pic({ name, alt, sizes = "(max-width: 800px) 100vw, 50vw", eager = false, className = "" }: { name: string; alt: string; sizes?: string; eager?: boolean; className?: string }) {
-  const dims: Record<string, [number, number]> = { hero: [2000, 1125], dish: [1600, 1000], mural: [1600, 1067] };
-  const kind = /hero|lounge/.test(name) ? "hero" : name.startsWith("dish") ? "dish" : name.includes("mural") ? "mural" : "";
-  const [w, h] = dims[kind] || [900, 1125];
+/** A photo slot: the built-in file, or the editor's upload from the CMS. */
+export function Pic({ img, sizes = "(max-width: 800px) 100vw, 50vw", eager = false, className = "" }: { img?: Img; sizes?: string; eager?: boolean; className?: string }) {
+  const p = picture(img);
+  if (!p) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img
-      className={className}
-      src={`/new/img/${name}-l.webp`}
-      srcSet={`/new/img/${name}-s.webp ${Math.round(w / 2)}w, /new/img/${name}-l.webp ${w}w`}
-      sizes={sizes}
-      width={w}
-      height={h}
-      alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : undefined}
-      decoding="async"
-    />
+    <img className={className} src={p.src} srcSet={p.srcSet} sizes={sizes} width={p.width} height={p.height} alt={p.alt} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" />
   );
 }
 
 export function Eyebrow({ children }: { children: ReactNode }) {
-  return <span className="eyebrow">{children}</span>;
+  return children ? <span className="eyebrow">{children}</span> : null;
 }
 
+type Heading = { label?: string; title: string; em?: string; after?: string; text?: string };
+
 /** Section heading: small label, serif title with one emphasised phrase, optional intro. */
-export function Head({ label, title, em, after, text, center = false, h = "h2" }: { label?: string; title: string; em?: string; after?: string; text?: string; center?: boolean; h?: "h1" | "h2" }) {
-  const H = h;
+export function Head({ label, title, em, after, text, center = false }: Heading & { center?: boolean }) {
   return (
     <Reveal className={`head ${center ? "head-c" : ""}`}>
-      {label && <Eyebrow>{label}</Eyebrow>}
-      <H className="title">
+      <Eyebrow>{label}</Eyebrow>
+      <h2 className="title">
         {title} {em && <em>{em}</em>} {after}
-      </H>
+      </h2>
       {text && <p className="lede">{text}</p>}
     </Reveal>
   );
 }
 
-export function ReserveButton({ children = "Reserve a table", className = "btn btn-gold" }: { children?: ReactNode; className?: string }) {
+export async function ReserveButton({ children, className = "btn btn-gold" }: { children?: ReactNode; className?: string }) {
+  const { newShared: s } = await getContent();
   return (
-    <a className={className} href={site.reserveUrl} target="_blank" rel="noopener">
-      {children} <Arrow />
+    <a className={className} href={s.business.reserveUrl} target="_blank" rel="noopener">
+      {children || s.labels.reserve} <Arrow />
     </a>
   );
 }
 
-export function PageHero({ label, title, em, after, text, img, alt, children }: { label: string; title: string; em?: string; after?: string; text?: string; img: string; alt: string; children?: ReactNode }) {
+export function PageHero({ label, title, em, after, text, photo, children }: Heading & { photo: Img; children?: ReactNode }) {
   return (
     <section className="ph">
-      <Pic name={img} alt={alt} sizes="100vw" eager className="ph-bg" />
+      <Pic img={photo} sizes="100vw" eager className="ph-bg" />
       <div className="ph-shade" />
       <div className="wrap ph-in">
         <Eyebrow>{label}</Eyebrow>
@@ -71,8 +63,8 @@ export function PageHero({ label, title, em, after, text, img, alt, children }: 
 export function Marquee({ words }: { words: string[] }) {
   const row = (
     <div className="mq-row" aria-hidden="true">
-      {words.map((w) => (
-        <span key={w}>
+      {words.map((w, i) => (
+        <span key={i}>
           {w}
           <i>✦</i>
         </span>
@@ -90,22 +82,24 @@ export function Marquee({ words }: { words: string[] }) {
   );
 }
 
-/** Closing band on every page. Client copy: "Heavenly Feast. Sinful Luxury." */
-export function Closing() {
+/** Closing band on every page. */
+export async function Closing() {
+  const { newShared: s } = await getContent();
+  const c = s.closing;
   return (
     <section className="closing">
       <div className="glow glow-rose" />
       <div className="glow glow-gold" />
       <Reveal className="wrap closing-in">
-        <Eyebrow>Leave your halo at the door</Eyebrow>
+        <Eyebrow>{c.label}</Eyebrow>
         <h2 className="display">
-          Heavenly <em>Feast.</em> Sinful Luxury.
+          {c.title} <em>{c.em}</em> {c.after}
         </h2>
-        <p className="lede">A curated experience for the sophisticated and the bold. Join us for brunch, dinner, cocktails, and DJs.</p>
+        <p className="lede">{c.text}</p>
         <div className="btns">
           <ReserveButton />
           <Link className="btn btn-line" href="/new/events/">
-            Plan a private event
+            {c.eventsButton}
           </Link>
         </div>
       </Reveal>
@@ -113,11 +107,17 @@ export function Closing() {
   );
 }
 
+/** Google reviews block (the same widget as the current site). */
+export async function ReviewsHead() {
+  const { newShared: s } = await getContent();
+  return <Head center {...s.reviews} />;
+}
+
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="faq">
       {items.map((f, i) => (
-        <details key={f.q} open={i === 0}>
+        <details key={i} open={i === 0}>
           <summary>
             <span>{String(i + 1).padStart(2, "0")}</span>
             {f.q}
@@ -138,46 +138,50 @@ export function faqSchema(items: { q: string; a: string }[]) {
   };
 }
 
-export function Footer() {
+export async function Footer() {
+  const { newShared: s } = await getContent();
+  const { business: b, footer: f, navigation: n } = s;
   return (
     <footer className="ft">
       <div className="wrap ft-in">
         <div className="ft-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/wp-content/uploads/2026/06/ceilo-logo.svg" alt="Cielo Supper Club" width={150} height={60} loading="lazy" />
-          <p>Divine dining. Wicked indulgence.</p>
+          <img src="/wp-content/uploads/2026/06/ceilo-logo.svg" alt={b.name} width={150} height={60} loading="lazy" />
+          <p>{f.tagline}</p>
         </div>
         <div>
-          <h3>Visit</h3>
-          <a href={site.mapsUrl} target="_blank" rel="noopener">
-            {site.street}
+          <h3>{f.visitTitle}</h3>
+          <a href={b.mapsUrl} target="_blank" rel="noopener">
+            {b.street}
             <br />
-            {site.city}
+            {b.city}
           </a>
-          <a href={site.phoneHref}>{site.phone}</a>
+          <a href={telHref(b.phone)}>{b.phone}</a>
         </div>
         <div>
-          <h3>Explore</h3>
-          <Link href="/new/menu/">Menus</Link>
-          <Link href="/new/about-us/">About</Link>
-          <Link href="/new/gallery/">Gallery</Link>
-          <Link href="/new/contact-us/">Contact</Link>
+          <h3>{f.exploreTitle}</h3>
+          <Link href="/new/menu/">{n.menus}</Link>
+          <Link href="/new/about-us/">{n.about}</Link>
+          <Link href="/new/gallery/">{n.gallery}</Link>
+          <Link href="/new/contact-us/">{n.contact}</Link>
         </div>
         <div>
-          <h3>Book</h3>
-          <a href={site.reserveUrl} target="_blank" rel="noopener">
-            Reservations
+          <h3>{f.bookTitle}</h3>
+          <a href={b.reserveUrl} target="_blank" rel="noopener">
+            {f.reservations}
           </a>
-          <Link href="/new/events/">Private events</Link>
-          <a href={`mailto:${site.eventsEmail}`}>{site.eventsEmail}</a>
-          <a href={site.instagram} target="_blank" rel="noopener">
-            Instagram
+          <Link href="/new/events/">{f.privateEvents}</Link>
+          <a href={`mailto:${b.eventsEmail}`}>{b.eventsEmail}</a>
+          <a href={b.instagram} target="_blank" rel="noopener">
+            {f.instagram}
           </a>
         </div>
       </div>
       <div className="wrap ft-base">
-        <span>© {new Date().getFullYear()} Cielo Limited. All rights reserved.</span>
-        <span>Arlington, Virginia</span>
+        <span>
+          © {new Date().getFullYear()} {f.copyright}
+        </span>
+        <span>{f.place}</span>
       </div>
     </footer>
   );

@@ -29,7 +29,7 @@ export function Reveal({ children, delay = 0, className = "", as: Tag = "div" }:
 
 export type NavItem = { label: string; href: string };
 
-export function Header({ nav, reserveUrl, phone, phoneHref }: { nav: NavItem[]; reserveUrl: string; phone: string; phoneHref: string }) {
+export function Header({ nav, name, reserveUrl, phone, phoneHref, labels }: { nav: NavItem[]; name: string; reserveUrl: string; phone: string; phoneHref: string; labels: { reserve: string; reserveShort: string; call: string } }) {
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
   const path = usePathname();
@@ -49,9 +49,9 @@ export function Header({ nav, reserveUrl, phone, phoneHref }: { nav: NavItem[]; 
   return (
     <header className={`hd ${solid || open ? "hd-solid" : ""}`}>
       <div className="hd-in">
-        <Link href="/new/" className="hd-logo" aria-label="Cielo Supper Club, home" onClick={() => setOpen(false)}>
+        <Link href="/new/" className="hd-logo" aria-label={`${name}, home`} onClick={() => setOpen(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/wp-content/uploads/2026/06/ceilo-logo.svg" alt="Cielo Supper Club" width={132} height={52} />
+          <img src="/wp-content/uploads/2026/06/ceilo-logo.svg" alt={name} width={132} height={52} />
         </Link>
         <nav className="hd-nav" aria-label="Main">
           {nav.map((n) => (
@@ -65,7 +65,7 @@ export function Header({ nav, reserveUrl, phone, phoneHref }: { nav: NavItem[]; 
             {phone}
           </a>
           <a className="btn btn-gold btn-sm" href={reserveUrl} target="_blank" rel="noopener">
-            Reserve
+            {labels.reserveShort}
           </a>
           <button className="hd-burger" aria-expanded={open} aria-controls="mnav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             <span />
@@ -84,10 +84,10 @@ export function Header({ nav, reserveUrl, phone, phoneHref }: { nav: NavItem[]; 
         </nav>
         <div className="mnav-foot">
           <a className="btn btn-gold" href={reserveUrl} target="_blank" rel="noopener">
-            Reserve a table
+            {labels.reserve}
           </a>
           <a className="btn btn-line" href={phoneHref}>
-            Call {phone}
+            {labels.call} {phone}
           </a>
         </div>
       </div>
@@ -289,7 +289,9 @@ export function Reviews({ appId }: { appId: string }) {
 type FormState = { status: "idle" | "sending" | "done" | "error"; message?: string; errors?: Record<string, string> };
 
 /** Contact form. Posts to the same handler as the current site, so spam protection and delivery are shared. */
-export function ContactForm() {
+export type FormWords = { name: string; email: string; phone: string; message: string; button: string; sending: string; sentLabel: string; sentText: string; checkFields: string; failed: string };
+
+export function ContactForm({ t }: { t: FormWords }) {
   const [state, setState] = useState<FormState>({ status: "idle" });
   const token = useRef<string>("");
   useEffect(() => {
@@ -315,22 +317,22 @@ export function ContactForm() {
       const res = await fetch("/wp-admin/admin-ajax.php", { method: "POST", body, headers: { "content-type": "application/x-www-form-urlencoded; charset=UTF-8" } });
       const json = await res.json().catch(() => ({}));
       if (res.ok && json?.success) {
-        setState({ status: "done", message: json.data?.result?.message || "Thank you for your message. We will get in touch with you shortly" });
+        setState({ status: "done", message: json.data?.result?.message || t.sentText });
         return;
       }
       const errors: Record<string, string> = {};
       for (const [k, v] of Object.entries((json?.errors || {}) as Record<string, unknown>)) {
         errors[k] = Array.isArray(v) ? String(v[0]) : typeof v === "object" && v ? String(Object.values(v)[0]) : String(v);
       }
-      setState({ status: "error", errors, message: errors.restricted || "Please check the highlighted fields and try again." });
+      setState({ status: "error", errors, message: errors.restricted || t.checkFields });
     } catch {
-      setState({ status: "error", message: "The message could not be sent. Please call (571) 728-2444." });
+      setState({ status: "error", message: t.failed });
     }
   }
   if (state.status === "done") {
     return (
       <div className="form-done" role="status">
-        <span className="eyebrow">Message sent</span>
+        <span className="eyebrow">{t.sentLabel}</span>
         <p>{state.message}</p>
       </div>
     );
@@ -340,23 +342,23 @@ export function ContactForm() {
     <form className="form" onSubmit={submit} noValidate={false}>
       <div className="form-row">
         <label>
-          <span>Full name</span>
+          <span>{t.name}</span>
           <input name="name" autoComplete="name" required aria-invalid={!!err("name")} />
           {err("name") && <em>{err("name")}</em>}
         </label>
         <label>
-          <span>Email</span>
+          <span>{t.email}</span>
           <input name="email" type="email" autoComplete="email" required aria-invalid={!!err("email")} />
           {err("email") && <em>{err("email")}</em>}
         </label>
       </div>
       <label>
-        <span>Phone</span>
+        <span>{t.phone}</span>
         <input name="phone" type="tel" inputMode="tel" autoComplete="tel" aria-invalid={!!err("input_mask")} />
         {err("input_mask") && <em>{err("input_mask")}</em>}
       </label>
       <label>
-        <span>Message</span>
+        <span>{t.message}</span>
         <textarea name="message" rows={5} required aria-invalid={!!err("description")} />
         {err("description") && <em>{err("description")}</em>}
       </label>
@@ -370,7 +372,7 @@ export function ContactForm() {
         </p>
       )}
       <button className="btn btn-gold" type="submit" disabled={state.status === "sending"}>
-        {state.status === "sending" ? "Sending…" : "Send message"}
+        {state.status === "sending" ? t.sending : t.button}
       </button>
     </form>
   );

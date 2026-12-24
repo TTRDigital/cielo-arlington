@@ -199,7 +199,9 @@ The menu links point at PDF files in `public/wp-content/uploads/...`. To update 
 
 A new design of the whole site lives under `/new/` beside the current pages, which are untouched: `/new/` (home), `/new/menu/`, `/new/about-us/`, `/new/events/`, `/new/gallery/`, `/new/contact-us/`. It is marked `noindex` and nothing on the current site links to it.
 
-- Code: `app/new/` (React pages, `new.css`, components in `_components/`). Words, links and menu details are in `app/new/_content.ts`; they are not in the CMS yet.
+- Code: `app/new/` (React pages, `new.css`, components in `_components/`).
+- Content is editable in the CMS under **New design (/new)**: one document per page plus a shared one (business details, menus, cocktail chapters, event types, questions, closing band, footer). Every word, link, photo, film and menu PDF has a field; photos, films and PDFs are replaced by upload. An edit shows within 5 minutes of publishing.
+- `app/new/_content.ts` is the built-in copy of the same content. It shows wherever a CMS field is empty, so clearing a field brings the built-in words back, and the CMS forms are built from it (`sanity/schemaTypes/newDesign.ts`). `npm run new-seed` adds missing documents to the CMS; `--force` overwrites the CMS with the built-in copy.
 - Copy: the restaurant's own wording from the current site and the December 2026 menus. Prices are left to the menu PDFs.
 - Photos and films: built from the restaurant's shared folder by `node scripts/new-assets.mjs <folder of originals>` into `public/new/img/` (each photo is used on one page only); three short muted films are in `public/new/video/`.
 - Contact form: posts to the same handler as the current form (`/wp-admin/admin-ajax.php`), so spam protection and delivery are shared.

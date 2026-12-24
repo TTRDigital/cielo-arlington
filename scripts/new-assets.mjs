@@ -92,13 +92,19 @@ if (SRC) {
     }
   }
   let i = 0;
-  const manifest = [];
-  for (const [src, tag, alt] of GALLERY) {
+  for (const [src] of GALLERY) {
     const n = String(++i).padStart(2, "0");
-    const full = await sharp(path(src)).rotate().resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toFile(`${OUT}g${n}-l.webp`);
-    const th = await sharp(path(src)).rotate().resize(640, null, { withoutEnlargement: true }).webp({ quality: 76 }).toFile(`${OUT}g${n}-s.webp`);
-    manifest.push({ src: `/new/img/g${n}-s.webp`, full: `/new/img/g${n}-l.webp`, alt, tag, w: th.width, h: th.height, fw: full.width, fh: full.height });
+    await sharp(path(src)).rotate().resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toFile(`${OUT}g${n}-l.webp`);
+    await sharp(path(src)).rotate().resize(640, null, { withoutEnlargement: true }).webp({ quality: 76 }).toFile(`${OUT}g${n}-s.webp`);
   }
-  fs.writeFileSync("app/new/_gallery.json", JSON.stringify(manifest, null, 1));
+  // Sizes of every built image, read by app/new/_media.ts: name -> [width, height, width of the small file].
+  const sizes = {};
+  for (const f of fs.readdirSync(OUT).filter((f) => f.endsWith("-l.webp")).sort()) {
+    const name = f.slice(0, -7);
+    const l = await sharp(OUT + f).metadata();
+    const sm = await sharp(OUT + name + "-s.webp").metadata();
+    sizes[name] = [l.width, l.height, sm.width];
+  }
+  fs.writeFileSync("app/new/_images.json", JSON.stringify(sizes, null, 1));
   console.log("done", Object.keys(CROPS).length, "crops,", GALLERY.length, "gallery photos");
 }

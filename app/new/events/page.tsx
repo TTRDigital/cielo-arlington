@@ -1,64 +1,61 @@
 import { Arrow, FlipCard, Reveal } from "../_components/client";
 import { Closing, Eyebrow, Head, PageHero, Pic } from "../_components/ui";
-import { eventTypes, eventsCopy, site } from "../_content";
+import { getContent } from "../_data";
 
-export const metadata = { title: "Private Events", description: "Host an intimate dinner, milestone celebration, social affair or corporate event at Cielo Supper Club in Arlington, VA." };
+export async function generateMetadata() {
+  return (await getContent()).newEvents.seo;
+}
 
-const included = [
-  ["01", "Chef-curated menus", "Inspired by the flavors of Latin America."],
-  ["02", "Handcrafted cocktails", "Composed by our bar team for your guests."],
-  ["03", "Live entertainment", "Music and atmosphere set for your evening."],
-  ["04", "Personalized service", "Attentive hospitality from arrival to last call."],
-];
-
-export default function Events() {
+export default async function Events() {
+  const { newEvents: e, newShared: s } = await getContent();
+  const mail = s.business.eventsEmail;
   return (
     <>
-      <PageHero label="Private events" title="Immersive experiences," em="unforgettable moments" img="events-hero" alt="Staircase and neon angel wings at the Cielo entrance">
+      <PageHero {...e.hero}>
         <a className="btn btn-gold" href="#request">
-          Request your date <Arrow />
+          {e.hero.button} <Arrow />
         </a>
-        <a className="btn btn-line" href={`mailto:${site.eventsEmail}`}>
-          {site.eventsEmail}
+        <a className="btn btn-line" href={`mailto:${mail}`}>
+          {mail}
         </a>
       </PageHero>
 
       <section className="sec">
         <div className="wrap two">
           <Reveal className="prose">
-            <Eyebrow>Hosting at Cielo</Eyebrow>
-            <p className="big">{eventsCopy.split(". ")[0]}.</p>
+            <Eyebrow>{e.intro.label}</Eyebrow>
+            <p className="big">{e.intro.lead}</p>
           </Reveal>
           <Reveal className="prose" delay={120}>
-            <p>{eventsCopy.split(". ").slice(1).join(". ")}</p>
-            <p>From chef-curated menus inspired by the flavors of Latin America to handcrafted cocktails, live entertainment, and attentive, personalized service, every detail is thoughtfully designed to create an experience that is both sophisticated and unforgettable.</p>
+            <p>{e.intro.text1}</p>
+            <p>{e.intro.text2}</p>
           </Reveal>
         </div>
       </section>
 
       <section className="sec bg-wine">
         <div className="wrap">
-          <Head center label="What we host" title="Four ways to" em="gather" text="Turn a card over, then send us your date." />
+          <Head center {...e.types} />
           <div className="cards">
-            {eventTypes.map((e, i) => (
-              <Reveal key={e.name} delay={i * 90}>
+            {s.eventTypes.map((t, i) => (
+              <Reveal key={i} delay={i * 90}>
                 <FlipCard
-                  label={e.name}
+                  label={t.name}
                   front={
                     <>
-                      <Pic name={e.img} alt={e.alt} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+                      <Pic img={t.photo} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
                       <span className="flip-n">{String(i + 1).padStart(2, "0")}</span>
                       <div className="flip-cap">
-                        <h3>{e.name}</h3>
+                        <h3>{t.name}</h3>
                       </div>
                     </>
                   }
                   back={
                     <>
-                      <h3>{e.name}</h3>
-                      <p>{e.text}</p>
+                      <h3>{t.name}</h3>
+                      <p>{t.text}</p>
                       <a className="tlink" href="#request">
-                        Request this <Arrow />
+                        {e.types.linkLabel} <Arrow />
                       </a>
                     </>
                   }
@@ -71,14 +68,14 @@ export default function Events() {
 
       <section className="sec bg-cream">
         <div className="wrap">
-          <Head label="Every event" title="Thoughtfully" em="designed" />
+          <Head {...e.included} />
           <div className="menu-list">
-            {included.map(([n, t, d]) => (
-              <Reveal key={n} className="menu-row">
-                <span>{n}</span>
+            {e.included.items.map((x, i) => (
+              <Reveal key={i} className="menu-row">
+                <span>{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
+                  <h3>{x.title}</h3>
+                  <p>{x.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -88,22 +85,22 @@ export default function Events() {
 
       <section className="sec" id="request">
         <div className="wrap">
-          <Head center label="Event request" title="Tell us about" em="your event" text="Send the form and our events team will reply with options." />
+          <Head center {...e.request} />
           <div className="embed">
-            <iframe src={site.tripleseat} title="Private event request form" loading="lazy" />
+            <iframe src={s.business.eventRequestForm} title="Private event request form" loading="lazy" />
           </div>
           <div className="callout" style={{ marginTop: 28 }}>
             <div>
-              <h2>Private Events & Large Bookings</h2>
+              <h2>{e.callout.title}</h2>
               <p>
-                For private events or large bookings, please contact us at{" "}
-                <a className="mail" href={`mailto:${site.eventsEmail}`}>
-                  {site.eventsEmail}
+                {e.callout.text}{" "}
+                <a className="mail" href={`mailto:${mail}`}>
+                  {mail}
                 </a>
               </p>
             </div>
-            <a className="btn btn-gold" href={`mailto:${site.eventsEmail}`}>
-              Email us <Arrow />
+            <a className="btn btn-gold" href={`mailto:${mail}`}>
+              {e.callout.button} <Arrow />
             </a>
           </div>
         </div>

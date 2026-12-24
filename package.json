@@ -12,6 +12,7 @@
     "extract": "node --experimental-strip-types --no-warnings scripts/extract.ts",
     "verify": "node --experimental-strip-types --no-warnings scripts/verify.ts",
     "seed": "node --experimental-strip-types --no-warnings scripts/seed.ts",
+    "new-seed": "node --experimental-strip-types --no-warnings scripts/new-seed.ts",
     "fixes": "node --experimental-strip-types --no-warnings scripts/fixes.ts",
     "audit": "node --experimental-strip-types --no-warnings scripts/audit.ts",
     "favicons": "node --experimental-strip-types --no-warnings scripts/favicons.ts",

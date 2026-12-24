@@ -9,7 +9,7 @@ import type { ArchiveDoc, BaseDoc, PageDoc, Resolved, SearchPageDoc, SiteData } 
 /** ISR window for CMS content, in seconds. Publishing also refreshes via /api/revalidate. */
 export const REVALIDATE_SECONDS = 300;
 
-async function sanity<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
+export async function sanity<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
   // Until the project ID is pinned in sanity/env.ts the built-in copy is served.
   if (!projectConfigured) return null;
   const search = new URLSearchParams({ query, perspective: "published" });
