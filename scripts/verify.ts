@@ -41,6 +41,8 @@ function prep(html: string) {
   $("form[data-ttr-skip]").removeAttr("data-ttr-skip");
   // It takes the number pattern off the phone field, too.
   $("form.frm-fluent-form input[data-mask]").removeAttr("data-mask");
+  // And it leaves the menu's open or closed state to its panel (lib/site/menu-html.ts).
+  $("nav.elementor-nav-menu__container").removeAttr("aria-hidden").find("[tabindex]").removeAttr("tabindex");
   return $;
 }
 

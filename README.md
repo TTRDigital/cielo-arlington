@@ -24,6 +24,10 @@ slots from the block's fields. Header and the two footers are their own document
 editable and their "current page" classes are computed for each page. The response header
 `X-Content-Source` says where a page came from: `cms` or `built-in`.
 
+The menu sits in a panel that the header's button opens, and its links work with the Tab key: `lib/site/menu-html.ts` leaves
+it to the panel alone whether they take the focus (closed, it is `inert`). That happens as the page is built, because the CMS
+has its own copy of the header.
+
 ## Setup
 
 ```bash

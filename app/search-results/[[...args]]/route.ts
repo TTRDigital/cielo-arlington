@@ -1,4 +1,5 @@
 import { getSite, notFoundDoc, resolveSearchPage } from "@/lib/site/data";
+import { withMenuKeys } from "@/lib/site/menu-html";
 import { renderDocument } from "@/lib/site/render";
 import { withTtrTracker } from "@/lib/site/ttr-tracker-html";
 import { dataset, projectId } from "@/sanity/env";
@@ -23,7 +24,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ args?: string[
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || site.settings.siteUrl || "https://cieloarlington.com").replace(/\/$/, "");
   const resolved = (await resolveSearchPage(query, site.fromCms)) || (await notFoundDoc(site.fromCms));
   if (!resolved) return new Response("Not found", { status: 404 });
-  const html = withTtrTracker(renderDocument(resolved, site.data, "/", { projectId, dataset, origin }));
+  const html = withTtrTracker(withMenuKeys(renderDocument(resolved, site.data, "/", { projectId, dataset, origin })));
   return new Response(html, {
     status: resolved.kind === "search" ? 200 : 404,
     headers: { "Content-Type": "text/html; charset=UTF-8", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, follow", "X-Content-Source": site.fromCms ? "cms" : "built-in" },
