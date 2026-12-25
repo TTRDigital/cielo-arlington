@@ -43,6 +43,9 @@ function prep(html: string) {
   $("form.frm-fluent-form input[data-mask]").removeAttr("data-mask");
   // And it leaves the menu's open or closed state to its panel (lib/site/menu-html.ts).
   $("nav.elementor-nav-menu__container").removeAttr("aria-hidden").find("[tabindex]").removeAttr("tabindex");
+  // It names the menu's two buttons, too, and adds a rule for reduced motion.
+  $('a[href*="off_canvas%3A"]').removeAttr("aria-label");
+  $("style#ttr-menu-motion").remove();
   return $;
 }
 

@@ -25,8 +25,9 @@ editable and their "current page" classes are computed for each page. The respon
 `X-Content-Source` says where a page came from: `cms` or `built-in`.
 
 The menu sits in a panel that the header's button opens, and its links work with the Tab key: `lib/site/menu-html.ts` leaves
-it to the panel alone whether they take the focus (closed, it is `inert`). That happens as the page is built, because the CMS
-has its own copy of the header.
+it to the panel alone whether they take the focus (closed, it is `inert`). The same file names the panel's two buttons for
+screen readers and brings the focus back to the header with reduced motion, too. That happens as the page is built, because
+the CMS has its own copy of the header.
 
 ## Setup
 
