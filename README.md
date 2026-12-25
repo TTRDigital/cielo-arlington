@@ -24,6 +24,11 @@ slots from the block's fields. Header and the two footers are their own document
 editable and their "current page" classes are computed for each page. The response header
 `X-Content-Source` says where a page came from: `cms` or `built-in`.
 
+The menu sits in a panel that the header's button opens, and its links work with the Tab key: `lib/site/menu-html.ts` leaves
+it to the panel alone whether they take the focus (closed, it is `inert`). The same file names the panel's two buttons for
+screen readers and brings the focus back to the header with reduced motion, too. That happens as the page is built, because
+the CMS has its own copy of the header.
+
 ## Setup
 
 ```bash
@@ -169,6 +174,7 @@ because the fixes change the `<head>` on purpose.
 - Structured data per page: WebPage, WebSite (no search action) and Restaurant — name, phone, address, geo, cuisine (American, Spanish), menus (the PDFs of the site menu), reservations (OpenTable), logo, Instagram. Opening hours and price range are not on the website: add them in Site settings > Business schema.
 - Alt text on every photo; "Cielo Supper Club" on the logo; decorative graphics keep `alt=""`.
 - Footer copyright year is automatic.
+- The footer's "Menu" quick link opened the photo gallery; it opens the food menu, like "Food Menu" in the header. The CMS keeps its own copy of the footer: change the link there too (Footer (all other pages)).
 - Favicon set at the root (`favicon.ico`, 32/192/512 PNG, `apple-touch-icon.png`, `site.webmanifest`), drawn from the vector logo on the old icon's background.
 - Checked and nothing to change: no section is hidden on every breakpoint, nothing is shown twice between 768 and 1024px, header and footer links are at their final addresses, `<html lang>` and `<meta charset>` (first) are on every page.
 
@@ -204,5 +210,6 @@ A new design of the whole site lives under `/new/` beside the current pages, whi
 - `app/new/_content.ts` is the built-in copy of the same content. It shows wherever a CMS field is empty, so clearing a field brings the built-in words back, and the CMS forms are built from it (`sanity/schemaTypes/newDesign.ts`). `npm run new-seed` adds missing documents to the CMS; `--force` overwrites the CMS with the built-in copy.
 - Copy: the restaurant's own wording from the current site and the December 2026 menus. Prices are left to the menu PDFs.
 - Photos and films: built from the restaurant's shared Drive folder by `node scripts/new-assets.mjs <folder of originals>` into `public/new/img/` (each photo is used on one page only; sizes are recorded in `app/new/_images.json`). Used: the venue, brunch and menu shoots, the venue and bar photos from Highlights, one photo of each dish and table from the Thanksgiving shoot, and nine short muted films in `public/new/video/`. Left out on purpose: posed guest portraits, near-duplicate angles of the same dish, and clips that carry another outlet's logo or captions.
-- Contact form: posts to the same handler as the current form (`/wp-admin/admin-ajax.php`), so spam protection and delivery are shared.
+- Contact form: posts to the same handler as the current form (`/wp-admin/admin-ajax.php`), so spam protection and delivery are shared. A press on Send before the form is ready is kept and sent once, as there (`app/new/_early-press.ts`), and a page left open renews its token.
+- Visits: `app/new/layout.tsx` loads the same TTR OS tracker as the current pages, when `TTR_SITE_KEY` is set.
 - Interactions: cards that turn over (hover, tap or keyboard), a scroll story with a picture that stays in place, a photo wall with filters and a full-screen viewer. All respect "reduce motion".
