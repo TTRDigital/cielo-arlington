@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Arrow, Reveal } from "./client";
 import type { Img } from "../_content";
 import { getContent } from "../_data";
@@ -184,5 +184,48 @@ export async function Footer() {
         <span>{f.place}</span>
       </div>
     </footer>
+  );
+}
+
+export type StackItem = { photo: Img; title: string; kicker?: string; text?: string; points?: string[]; cta?: { label: string; href: string; newTab?: boolean } };
+
+/**
+ * Stacking cards: each card pins near the top of the screen and the next one slides up over it,
+ * a little lower each time so the earlier titles stay visible as tabs.
+ */
+export function Stack({ items }: { items: StackItem[] }) {
+  return (
+    <ol className="stack">
+      {items.map((it, i) => (
+        <li key={i} className="stack-item" style={{ "--i": i } as CSSProperties}>
+          <article className="stack-card">
+            <Pic img={it.photo} sizes="(max-width: 1300px) 100vw, 1240px" />
+            <div className="stack-shade" aria-hidden="true" />
+            <div className="stack-head">
+              <span className="stack-n">
+                {String(i + 1).padStart(2, "0")} <i>/ {String(items.length).padStart(2, "0")}</i>
+              </span>
+              <h3>{it.title}</h3>
+            </div>
+            <div className="glass stack-glass">
+              {it.kicker && <small>{it.kicker}</small>}
+              {it.text && <p>{it.text}</p>}
+              {it.points && it.points.length > 0 && (
+                <ul>
+                  {it.points.map((p, j) => (
+                    <li key={j}>{p}</li>
+                  ))}
+                </ul>
+              )}
+              {it.cta && (
+                <a className="tlink" href={it.cta.href} {...(it.cta.newTab ? { target: "_blank", rel: "noopener" } : {})}>
+                  {it.cta.label} <Arrow />
+                </a>
+              )}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
   );
 }

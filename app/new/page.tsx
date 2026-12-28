@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Arrow, Film, FlipCard, Reveal, Reviews, Stepper } from "./_components/client";
-import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, ReviewsHead, faqSchema } from "./_components/ui";
+import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, ReviewsHead, Stack, faqSchema } from "./_components/ui";
 import { getContent, linkHref } from "./_data";
 import { film, telHref } from "./_media";
 
@@ -127,20 +127,7 @@ export default async function Home() {
               </a>
             </Reveal>
           </div>
-          <div className="dishes">
-            {h.dinner.dishes.map((d, i) => (
-              <Reveal key={i} className="dish">
-                <Pic img={d.photo} sizes="(max-width: 1300px) 100vw, 1240px" />
-                <div className="dish-in">
-                  <h3>{d.name}</h3>
-                  <div className="glass">
-                    <small>{d.tag}</small>
-                    <p>{d.text}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Stack items={h.dinner.dishes.map((d) => ({ photo: d.photo, title: d.name, kicker: d.tag, text: d.text }))} />
         </div>
       </section>
 
@@ -200,6 +187,24 @@ export default async function Home() {
             ))}
           </div>
           <p className="hint">{s.labels.flipHint}</p>
+        </div>
+      </section>
+
+      {/* The venue, space by space */}
+      <section className="sec">
+        <div className="wrap">
+          <Head center {...h.venue} />
+          <div className="spaces">
+            {h.venue.spaces.map((x, i) => (
+              <Reveal key={i} delay={i * 80} className="space">
+                <Pic img={x.photo} sizes="(max-width: 620px) 50vw, 25vw" />
+                <h3>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {x.name}
+                </h3>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

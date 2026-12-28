@@ -405,3 +405,35 @@ export function Film({ src, poster, className = "" }: { src: string; poster: str
   }, []);
   return <video ref={ref} className={className} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" />;
 }
+
+/** Phones: Call and Reserve stay within reach once the visitor has scrolled past the first screen. */
+export function MobileBar({ reserveUrl, phoneHref, labels }: { reserveUrl: string; phoneHref: string; labels: { reserve: string; call: string } }) {
+  const [on, setOn] = useState(false);
+  const path = usePathname();
+  useEffect(() => {
+    // Stay out of the way while a form is on screen.
+    const busy = new Set<Element>();
+    const f = () => setOn(window.scrollY > window.innerHeight * 0.7 && busy.size === 0);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => (e.isIntersecting ? busy.add(e.target) : busy.delete(e.target)));
+      f();
+    });
+    document.querySelectorAll(".embed, .form, .form-card").forEach((e) => io.observe(e));
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", f);
+      io.disconnect();
+    };
+  }, [path]);
+  return (
+    <div className={`mbar ${on ? "on" : ""}`} aria-hidden={!on}>
+      <a className="btn btn-line" href={phoneHref} tabIndex={on ? 0 : -1}>
+        {labels.call}
+      </a>
+      <a className="btn btn-gold" href={reserveUrl} target="_blank" rel="noopener" tabIndex={on ? 0 : -1}>
+        {labels.reserve}
+      </a>
+    </div>
+  );
+}
