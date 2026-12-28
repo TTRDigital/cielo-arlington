@@ -20,7 +20,7 @@
  * a failed delivery, a dropped connection and a crash show an error with the phone number; if only the
  * email failed, the sender hears that the message is there but may be seen late; every delivered message is
  * handed to TTR OS once, signed, and TTR OS failing changes nothing for the guest or the email; a [TEST] message
- * says what happened at each destination.
+ * says what happened at each destination. The new design's form (/new/contact-us/) goes through the same presses.
  * The browser can reach nothing but the site under test.
  */
 import { createHmac } from "node:crypto";
@@ -244,6 +244,130 @@ for (const width of [1440, 390]) {
   const told = still.locator("form.frm-fluent-form noscript p");
   check(/\(571\) 728-2444/.test(await told.innerText()) && (await told.isVisible()) && !(await still.locator("form.frm-fluent-form button[type=submit]").isVisible()), `${width}px: no JavaScript: the phone number, no button`, JSON.stringify(await told.innerText()));
   if (process.env.SHOT_DIR) await told.scrollIntoViewIfNeeded().then(() => still.screenshot({ path: `${process.env.SHOT_DIR}/form-no-js-${width}.png` }));
+  await plain.close();
+
+  // 2f. The same handler behind the new design's own form (/new/contact-us/).
+  await redesign(width);
+}
+
+/** The new design's form: an early press, a normal one, one that is refused, a failure, and no JavaScript. */
+async function redesign(width) {
+  const PAGE = `${SERVER}/new/contact-us/`;
+  const context = await browser.newContext({ viewport: { width, height: width === 390 ? 844 : 900 }, userAgent: UA, extraHTTPHeaders: { "x-forwarded-for": `203.0.113.${20 + n}` } });
+  await context.route((url) => url.hostname !== new URL(SERVER).hostname, (r) => r.abort());
+  const page = await context.newPage();
+  const form = page.locator("form.form");
+  const send = form.locator("button[type=submit]");
+  const done = page.locator(".form-done");
+  const fill = async (message) => {
+    await send.waitFor();
+    for (const [name, value] of Object.entries({ name: "New Visitor", email: "new@example.com", phone: "+1 571-555-0123", message })) await form.locator(`[name=${name}]`).fill(value);
+  };
+  const copies = (message) => [leads.filter((l) => l.message === message), emails.filter((e) => e.TextBody.includes(message)), handed.filter((l) => l.f_message === message)].map((k) => k.length).join();
+  const shot = (name) => process.env.SHOT_DIR && page.screenshot({ path: `${process.env.SHOT_DIR}/new-form-${name}-${width}.png` });
+  const label = `${width}px, new design`;
+
+  // They fill in the form and press Send, twice, before the page's scripts are there.
+  const early = `new-early-${width}-${Date.now()}`;
+  let arrive;
+  const scripts = new Promise((r) => (arrive = r));
+  await page.route(/\/_next\/.*\.js(\?|$)/, async (r) => (await scripts, r.continue()));
+  await page.goto(PAGE, { waitUntil: "commit" });
+  await fill(early);
+  await send.click();
+  await send.click();
+  await wait(500);
+  const note = page.locator(".form-note");
+  const says = await note.innerText({ timeout: 2000 }).catch(() => "");
+  check(page.url() === PAGE, `${label}: early press: nothing in the page's address`, page.url());
+  check(/sending your message/i.test(says) && copies(early) === "0,0,0", `${label}: early press: kept, and the guest reads that it is on its way`, JSON.stringify(says));
+  await shot("early");
+  arrive();
+  await done.waitFor({ timeout: 20000 }).catch(() => {});
+  await wait(500);
+  check((await done.count()) === 1 && copies(early) === "1,1,1" && handed.at(-1)?.f_phone === "+1 571-555-0123" && page.url() === PAGE, `${label}: early press: arrives once at each destination, thanked`, copies(early));
+
+  // A quick guest: the page is ready, but the server refuses a form token this young.
+  const quick = `new-quick-${width}-${Date.now()}`;
+  const [answer] = await Promise.all([page.waitForResponse(/\/api\/form-token\//), page.goto(PAGE, { waitUntil: "commit" })]);
+  const age = Date.now() / 1000 - Number((await answer.json()).token.split(".")[0]);
+  await fill(quick);
+  // Pressed in the page: Playwright's own click first waits for the card to stop moving.
+  await send.evaluate((b) => b.click());
+  await wait(100);
+  check(age < 2 && /sending your message/i.test(await note.innerText({ timeout: 2000 }).catch(() => "")), `${label}: press within 3 seconds: the guest reads that it is on its way`);
+  await done.waitFor({ timeout: 20000 }).catch(() => {});
+  check((await done.count()) === 1 && copies(quick) === "1,1,1", `${label}: press within 3 seconds: arrives once, thanked`, copies(quick));
+
+  // An ordinary guest.
+  const usual = `new-usual-${width}-${Date.now()}`;
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  await fill(usual);
+  await wait(4000);
+  await send.click();
+  await done.waitFor({ timeout: 20000 }).catch(() => {});
+  check(/thank you/i.test(await done.innerText({ timeout: 2000 }).catch(() => "")) && copies(usual) === "1,1,1" && leads.at(-1).page_url === PAGE, `${label}: usual press: arrives once, thanked`, copies(usual));
+  await shot("sent");
+
+  // The phone number is needed, as on the current form: the browser asks for it, and nothing is sent.
+  const noPhone = `new-no-phone-${width}-${Date.now()}`;
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  await fill(noPhone);
+  await form.locator("[name=phone]").fill("");
+  await send.click();
+  await wait(4000);
+  check((await form.locator("[name=phone]").evaluate((i) => i === document.activeElement && i.validity.valueMissing)) && copies(noPhone) === "0,0,0", `${label}: no phone number: asked for it, nothing sent`);
+
+  // The page was left open for hours: its first token is too old by now, and it has asked for a new one.
+  const open = `new-open-${width}-${Date.now()}`;
+  const old = `${Math.floor(Date.now() / 1000) - 4 * 3600}.left-open`;
+  const key = createHmac("sha256", "local-test-secret").update("ttr-form-token-v1").digest();
+  const slept = await context.newPage();
+  await slept.clock.install();
+  await slept.route("**/api/form-token/", (r) => r.fulfill({ json: { token: `${old}.${createHmac("sha256", key).update(old).digest("base64url")}` } }), { times: 1 });
+  await slept.goto(PAGE, { waitUntil: "networkidle" });
+  const renewed = slept.waitForResponse(/\/api\/form-token\//, { timeout: 10000 }).catch(() => null);
+  await slept.clock.fastForward("01:31:00");
+  await renewed;
+  await wait(4000); // the new token has to be 3 seconds old
+  await slept.clock.fastForward("00:05");
+  for (const [name, value] of Object.entries({ name: "New Visitor", email: "new@example.com", phone: "+1 571-555-0123", message: open })) await slept.locator(`form.form [name=${name}]`).fill(value);
+  await slept.locator("form.form button[type=submit]").click();
+  await slept.locator(".form-done").waitFor({ timeout: 20000 }).catch(() => {});
+  check(copies(open) === "1,1,1" && !leads.find((l) => l.message === open)?.tags.includes("possible-spam"), `${label}: page left open for hours: arrives once, not marked as spam`, JSON.stringify(leads.find((l) => l.message === open)?.tags));
+  await slept.close();
+
+  // Refused by the filter, a crash, a dropped connection: told, with the phone number, and the text is kept.
+  const pitch = "We offer SEO and backlinks for restaurants";
+  await page.goto(PAGE, { waitUntil: "networkidle" });
+  await fill(pitch);
+  await wait(4000);
+  for (const [what, answer] of [
+    ["refused message", null],
+    ["crash", (r) => r.fulfill({ status: 500, contentType: "text/plain", body: "Internal Server Error" })],
+    ["dropped connection", (r) => r.abort("internetdisconnected")],
+  ]) {
+    if (answer) await page.route("**/wp-admin/admin-ajax.php*", answer);
+    await send.click();
+    await page.waitForFunction(() => !document.querySelector("form.form button[type=submit]").disabled);
+    const shown = await page.locator(".form-err").innerText();
+    check(/\(571\) 728-2444/.test(shown) && (await form.locator("[name=message]").inputValue()) === pitch && copies(pitch) === "0,0,0", `${label}: ${what}: told, with the phone number, text kept`, JSON.stringify(shown));
+    if (!answer) await shot("refused");
+    else await page.unroute("**/wp-admin/admin-ajax.php*");
+  }
+  await context.close();
+
+  // JavaScript switched off: the phone number instead of the button, and Enter in a field puts nothing in the address.
+  const plain = await browser.newContext({ viewport: { width, height: 900 }, userAgent: UA, javaScriptEnabled: false });
+  await plain.route((url) => url.hostname !== new URL(SERVER).hostname, (r) => r.abort());
+  const still = await plain.newPage();
+  await still.goto(PAGE);
+  const told = await still.locator("form.form noscript").innerText({ timeout: 2000 }).catch(() => "");
+  check(/\(571\) 728-2444/.test(told) && !(await still.locator("form.form button[type=submit]").isVisible()), `${label}: no JavaScript: the phone number, no button`, JSON.stringify(told));
+  for (const [name, value] of Object.entries({ name: "New Visitor", message: "Table for two?", email: "new@example.com" })) await still.locator(`form.form [name=${name}]`).fill(value);
+  await still.locator("form.form [name=email]").press("Enter");
+  await wait(1000);
+  check(still.url() === PAGE, `${label}: no JavaScript: nothing in the page's address`, still.url());
   await plain.close();
 }
 

@@ -337,6 +337,8 @@ a.info:hover { border-color: var(--gold-2); transform: translateY(-3px); }
 .form em { font-style: normal; font-size: 13px; color: #ff9db9; }
 .form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-err { color: #ff9db9; font-size: 15px; }
+.form-note { font-size: 15px; }
+.form-note:empty { display: none; }
 .form button { justify-self: start; }
 .form button[disabled] { opacity: 0.6; }
 .form-done { border: 1px solid var(--gold); border-radius: 18px; padding: 28px; display: grid; gap: 10px; }

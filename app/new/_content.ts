@@ -53,7 +53,7 @@ export const defaults = {
         text: "Clean and radiant, where delicate sweetness and refreshing botanicals drift together in harmony.",
         photo: img("ch-cielo", "Martini with olives beside a sidecar on ice"),
         drinks: [
-          { name: "Etherium", text: "Tito's Handcrafted Vodka, fresh lemon & lime, agave nectar, blue espuma" },
+          { name: "Etherium", text: "Tito's Handcrafted Vodka, fresh lemon & lime, agave nectar, blue espuma (spirulina, egg white, rose water)" },
           { name: "Arcadian Rhythm", text: "Tequila reposado, fresh lemon & lime, cucumber juice, cayenne pepper, agave nectar, Tajín" },
           { name: "En Vuelo", text: "Conniption Butterfly Pea Gin, fresh lemon & lime, agave nectar, Champagne" },
           { name: "Ascension", text: "Banhez mezcal, pressed honeydew, fresh lemon & lime, agave nectar, black volcanic salt" },
@@ -88,7 +88,7 @@ export const defaults = {
         text: "Pure, uplifting, and beautifully balanced, crafted to deliver depth, brightness, and refreshment without compromise.",
         photo: img("ch-inocente", "Pink cocktail garnished with edible flowers"),
         drinks: [
-          { name: "Cloud of Happiness", text: "Seedlip Garden 108 (N/A), lemon & lime, agave, blue espuma" },
+          { name: "Cloud of Happiness", text: "Seedlip Garden 108 (N/A), lemon & lime, agave, blue espuma (spirulina, egg white, rose water)" },
           { name: "Blessed Spirit", text: "Seedlip Notas de Agave (N/A), cucumber juice, lemon & lime, agave nectar, Tajín" },
         ],
       },
