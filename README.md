@@ -151,6 +151,7 @@ npm run crawl -- migration/crawl        # crawl + mirror the live site (curl and
 npm run extract -- migration/crawl      # crawl → content/seed.json, shells, form fields (the ditto copy)
 npm run verify -- migration/crawl       # every crawled URL: identical canonical HTML, head included
 npm run favicons && npm run fixes       # launch fixes (below)
+npm run home-photos                     # lighter photos on the home page
 npm run verify -- migration/crawl --fixed
 npm run build && npm run start
 npm run audit                           # or: npm run audit -- https://<deployment>
@@ -170,6 +171,7 @@ because the fixes change the `<head>` on purpose.
 - Alt text on every photo; "Cielo Supper Club" on the logo; decorative graphics keep `alt=""`.
 - Footer copyright year is automatic.
 - Favicon set at the root (`favicon.ico`, 32/192/512 PNG, `apple-touch-icon.png`, `site.webmanifest`), drawn from the vector logo on the old icon's background.
+- The home page's photos are lighter (`npm run home-photos`, `scripts/home-photos.ts`): the first one is a WebP file, named early in the page, and up to 480 pixels wide the first three are cut to what a phone shows. The originals stay in `public/wp-content/uploads`. These photos sit in the page's stylesheet, not in the CMS.
 - Checked and nothing to change: no section is hidden on every breakpoint, nothing is shown twice between 768 and 1024px, header and footer links are at their final addresses, `<html lang>` and `<meta charset>` (first) are on every page.
 
 ## What was verified
