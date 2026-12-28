@@ -11,10 +11,10 @@ const UP = "public/wp-content/uploads/2026/06/";
 export const CROPS = {
   // home
   "hero-dining": [426, 16 / 9, 2000],
-  "ch-cielo": [443, 4 / 5, 900],
-  "ch-purgatory": [441, 4 / 5, 900],
-  "ch-infierno": [19, 4 / 5, 900],
-  "ch-inocente": [20, 4 / 5, 900],
+  "ch-cielo": [443, 16 / 10, 1600, undefined, 0.5],
+  "ch-purgatory": [441, 16 / 10, 1600, undefined, 0.5],
+  "ch-infierno": [19, 16 / 10, 1600, undefined, 0.5],
+  "ch-inocente": [20, 16 / 10, 1600, undefined, 0.5],
   "eve-brunch": [5, 4 / 5, 1100],
   "eve-dinner": [434, 4 / 5, 1100, 0.5],
   "eve-cocktails": [444, 4 / 5, 1100, 0.36],
@@ -41,6 +41,9 @@ export const CROPS = {
   // about
   "about-hero": [423, 16 / 9, 2000],
   "about-mural": [424, 3 / 2, 1600],
+  "ab-connection": [71, 16 / 10, 1600],
+  "ab-cuisine": [72, 16 / 10, 1600],
+  "ab-atmosphere": [61, 16 / 10, 1600, undefined, 0.55],
   "about-michael": [UP + "micheal.webp", 4 / 5, 900, "top"],
   // events
   "events-hero": [38, 16 / 9, 2000],

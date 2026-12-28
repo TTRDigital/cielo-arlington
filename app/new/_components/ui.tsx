@@ -187,7 +187,7 @@ export async function Footer() {
   );
 }
 
-export type StackItem = { photo: Img; title: string; kicker?: string; text?: string; points?: string[]; cta?: { label: string; href: string; newTab?: boolean } };
+export type StackItem = { photo: Img; title: string; kicker?: string; text?: string; points?: string[]; pairs?: { name: string; text: string }[]; cta?: { label: string; href: string; newTab?: boolean } };
 
 /**
  * Stacking cards: each card pins near the top of the screen and the next one slides up over it,
@@ -214,6 +214,16 @@ export function Stack({ items }: { items: StackItem[] }) {
                 <ul>
                   {it.points.map((p, j) => (
                     <li key={j}>{p}</li>
+                  ))}
+                </ul>
+              )}
+              {it.pairs && it.pairs.length > 0 && (
+                <ul className="stack-pairs">
+                  {it.pairs.map((p, j) => (
+                    <li key={j}>
+                      <b>{p.name}</b>
+                      <span>{p.text}</span>
+                    </li>
                   ))}
                 </ul>
               )}

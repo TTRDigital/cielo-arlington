@@ -510,3 +510,14 @@ main, .ft { overflow-x: clip; }
 
 /* band text must stay readable over any photo */
 .band::after { background: linear-gradient(90deg, rgba(10, 7, 8, 0.96) 0%, rgba(10, 7, 8, 0.86) 42%, rgba(10, 7, 8, 0.45) 72%, rgba(74, 15, 27, 0.3) 100%); }
+
+/* drinks inside a stacking card */
+.stack-pairs li { display: grid; gap: 1px; padding-left: 0; }
+.stack-pairs li::before { display: none; }
+.stack-pairs b { font-family: var(--serif); font-weight: 500; font-size: 18px; color: var(--cream); }
+.stack-pairs span { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 860px) {
+  .stack-pairs { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  .stack-pairs span { display: none; }
+  .stack-pairs b { font-size: 17px; }
+}

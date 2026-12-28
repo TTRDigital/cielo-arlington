@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Arrow, Film, FlipCard, Reveal, Reviews, Stepper } from "./_components/client";
+import { Arrow, Film, Reveal, Reviews, Stepper } from "./_components/client";
 import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, ReviewsHead, Stack, faqSchema } from "./_components/ui";
 import { getContent, linkHref } from "./_data";
 import { film, telHref } from "./_media";
@@ -150,43 +150,9 @@ export default async function Home() {
       <section className="sec bg-wine">
         <div className="wrap">
           <Head center {...h.cocktails} />
-          <div className="cards">
-            {s.cocktailChapters.map((c, i) => (
-              <Reveal key={i} delay={i * 90}>
-                <FlipCard
-                  label={c.name}
-                  front={
-                    <>
-                      <Pic img={c.photo} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-                      <span className="flip-n">{String(i + 1).padStart(2, "0")}</span>
-                      <div className="flip-cap">
-                        <small>{c.mood}</small>
-                        <h3>{c.name}</h3>
-                        <p>{c.text}</p>
-                      </div>
-                    </>
-                  }
-                  back={
-                    <>
-                      <h3>{c.name}</h3>
-                      <ul>
-                        {c.drinks.map((d, j) => (
-                          <li key={j}>
-                            <b>{d.name}</b>
-                            {d.text}
-                          </li>
-                        ))}
-                      </ul>
-                      <a className="tlink" href={menuPdf("cocktails")} target="_blank" rel="noopener">
-                        {h.cocktails.linkLabel} <Arrow />
-                      </a>
-                    </>
-                  }
-                />
-              </Reveal>
-            ))}
-          </div>
-          <p className="hint">{s.labels.flipHint}</p>
+          <Stack
+            items={s.cocktailChapters.map((c) => ({ photo: c.photo, title: c.name, kicker: c.mood, text: c.text, pairs: c.drinks, cta: { label: h.cocktails.linkLabel, href: menuPdf("cocktails"), newTab: true } }))}
+          />
         </div>
       </section>
 
