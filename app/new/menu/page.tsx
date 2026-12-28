@@ -2,15 +2,17 @@ import { Arrow, Reveal, Stepper } from "../_components/client";
 import { Closing, Head, PageHero, Pic, ReserveButton, Stack } from "../_components/ui";
 import { getContent, linkHref } from "../_data";
 import { fileUrl } from "../_media";
+import { NewJsonLd, newMetadata } from "../_seo";
 
 export async function generateMetadata() {
-  return (await getContent()).newMenu.seo;
+  return newMetadata("/new/menu/", (await getContent()).newMenu.seo);
 }
 
 export default async function MenuPage() {
   const { newMenu: m, newShared: s } = await getContent();
   return (
     <>
+      <NewJsonLd path="/new/menu/" />
       <PageHero {...m.hero}>
         <a className="btn btn-gold" href="#menus">
           {m.hero.button} <Arrow />

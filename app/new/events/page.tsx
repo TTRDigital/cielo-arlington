@@ -1,9 +1,10 @@
 import { Arrow, Reveal } from "../_components/client";
 import { Closing, Eyebrow, Head, PageHero, Pic, Stack } from "../_components/ui";
 import { getContent } from "../_data";
+import { NewJsonLd, newMetadata } from "../_seo";
 
 export async function generateMetadata() {
-  return (await getContent()).newEvents.seo;
+  return newMetadata("/new/events/", (await getContent()).newEvents.seo);
 }
 
 export default async function Events() {
@@ -11,6 +12,7 @@ export default async function Events() {
   const mail = s.business.eventsEmail;
   return (
     <>
+      <NewJsonLd path="/new/events/" />
       <PageHero {...e.hero}>
         <a className="btn btn-gold" href="#request">
           {e.hero.button} <Arrow />

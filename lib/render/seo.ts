@@ -1,4 +1,5 @@
-import { escapeAttr, escapeHtml } from "./html.ts";
+import { escapeAttr, escapeHtml, LEGACY_ORIGIN } from "./html.ts";
+import { overrideSchema, type SeoOverride } from "../seo-overrides.ts";
 
 /** Head tags for search engines and social networks. Every field is optional; empty ones are skipped. */
 export type Seo = {
@@ -51,6 +52,26 @@ export function upgradeSchema(schema: string | undefined, business?: string): st
   } catch {
     return schema;
   }
+}
+
+/**
+ * The page's own SEO fields with what seo/overrides.json holds for it laid on top: title and description (also for
+ * Open Graph and Twitter), canonical, and structured data, which then replaces all of the page's own. An empty entry
+ * gives back the same object, so nothing changes.
+ */
+export function seoWithOverride(seo: Seo | undefined, o: SeoOverride): Seo | undefined {
+  const schema = overrideSchema(o);
+  if (!o.title && !o.description && !o.canonical && !schema) return seo;
+  const s: Seo = { ...(seo || {}) };
+  if (o.title) Object.assign(s, { title: o.title, ogTitle: o.title, twitterTitle: o.title });
+  if (o.description) Object.assign(s, { description: o.description, ogDescription: o.description });
+  if (o.canonical) {
+    // A path is made absolute on the site's address (renderSeo swaps in the deployment's own).
+    const url = o.canonical.startsWith("/") ? `${LEGACY_ORIGIN}${o.canonical}` : o.canonical;
+    Object.assign(s, { canonical: url, ogUrl: url });
+  }
+  if (schema) s.schema = JSON.stringify(schema);
+  return s;
 }
 
 /** `origin` replaces the old WordPress host in absolute URLs (preview deployments). */

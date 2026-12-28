@@ -2,9 +2,10 @@ import { GalleryWall, type Shot } from "../_components/client";
 import { Closing, Eyebrow } from "../_components/ui";
 import { getContent } from "../_data";
 import { picture } from "../_media";
+import { NewJsonLd, newMetadata } from "../_seo";
 
 export async function generateMetadata() {
-  return (await getContent()).newGallery.seo;
+  return newMetadata("/new/gallery/", (await getContent()).newGallery.seo);
 }
 
 export default async function Gallery() {
@@ -16,6 +17,7 @@ export default async function Gallery() {
   const tags = [...new Set(list.map((s) => s.tag).filter(Boolean))];
   return (
     <>
+      <NewJsonLd path="/new/gallery/" />
       <section className="sec" style={{ paddingTop: 170 }}>
         <div className="wrap">
           <div className="head">
