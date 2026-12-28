@@ -146,7 +146,7 @@ export async function Footer() {
       <div className="wrap ft-in">
         <div className="ft-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/wp-content/uploads/2026/06/ceilo-logo.svg" alt={b.name} width={150} height={60} loading="lazy" />
+          <img src="/new/logo.svg" alt={b.name} width={156} height={58} loading="lazy" />
           <p>{f.tagline}</p>
         </div>
         <div>

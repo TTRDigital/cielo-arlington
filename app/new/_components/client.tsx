@@ -51,7 +51,7 @@ export function Header({ nav, name, reserveUrl, phone, phoneHref, labels }: { na
       <div className="hd-in">
         <Link href="/new/" className="hd-logo" aria-label={`${name}, home`} onClick={() => setOpen(false)}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/wp-content/uploads/2026/06/ceilo-logo.svg" alt={name} width={132} height={52} />
+          <img src="/new/logo.svg" alt={name} width={156} height={58} />
         </Link>
         <nav className="hd-nav" aria-label="Main">
           {nav.map((n) => (
