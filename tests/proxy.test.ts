@@ -25,3 +25,18 @@ test("page views, the contact form, the publish webhook and the editor pass", ()
     ["POST", "/wp-admin/admin-ajax.php?t=1"], ["POST", "/api/revalidate/"], ["POST", "/cms/"], ["POST", "/cms/structure/"],
   ]) assert.deepEqual(answer(method, path), { status: 200, to: null, passed: true }, `${method} ${path}`);
 });
+
+test("upload photos: a browser that takes WebP gets the lighter copy at the same address (TTR-5611)", async () => {
+  const { proxy } = await import("../proxy.ts");
+  const { NextRequest } = await import("next/server");
+  const list = (await import("../lib/site/webp-copies.json", { with: { type: "json" } })).default as string[];
+  const photo = list.find((p) => p.endsWith("cielo_hero_clean-scaled.png")) ?? list[0];
+  if (!photo) return; // no copies made (sharp missing): every original is served, nothing to check
+  const ask = (accept: string) => proxy(new NextRequest(`https://cieloarlington.com${photo}`, { headers: { accept } }));
+  const webp = ask("image/avif,image/webp,image/apng,image/*,*/*;q=0.8");
+  assert.equal(webp.headers.get("x-middleware-rewrite"), `https://cieloarlington.com${photo}.webp`);
+  assert.equal(webp.headers.get("vary"), "Accept");
+  const old = ask("image/png,image/*");
+  assert.equal(old.headers.get("x-middleware-rewrite"), null);
+  assert.equal(old.headers.get("vary"), "Accept");
+});

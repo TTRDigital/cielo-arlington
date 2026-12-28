@@ -24,3 +24,16 @@ export function feedXml(origin: string, lastModified?: string) {
   const built = lastModified && !Number.isNaN(Date.parse(lastModified)) ? `\n\t<lastBuildDate>${new Date(lastModified).toUTCString().replace("GMT", "+0000")}</lastBuildDate>` : "";
   return `${HEAD}<rss version="2.0"\n\txmlns:atom="http://www.w3.org/2005/Atom"\n\t>\n\n<channel>\n\t<title>Cielo</title>\n\t<atom:link href="${origin}/feed/" rel="self" type="application/rss+xml" />\n\t<link>${origin}</link>\n\t<description></description>${built}\n\t<language>en-US</language>\n</channel>\n</rss>\n`;
 }
+
+/**
+ * /llms.txt (llmstxt.org): a short plain list of the main pages for AI assistants (TTR-5611). Built from the pages' own titles and
+ * descriptions, so it says nothing the site does not already say. Legal pages, search and pages kept out of search are left out.
+ */
+export function llmsTxt(origin: string, rows: { path: string; title: string; description: string; noindex: boolean }[]): string {
+  const keep = rows.filter((r) => !r.noindex && r.title && !/privacy|terms|cookie|accessibility|not-found|search/i.test(r.path));
+  const home = keep.find((r) => r.path === "/");
+  const others = keep.filter((r) => r.path !== "/").sort((a, b) => a.path.localeCompare(b.path));
+  const name = (home?.title.split(/\s[|\u2013-]\s/)[0] || "Cielo").trim();
+  const line = (r: (typeof keep)[number]) => `- [${r.title}](${origin}${r.path})${r.description ? `: ${r.description}` : ""}`;
+  return [`# ${name}`, "", ...(home?.description ? [`> ${home.description}`, ""] : []), "## Pages", "", ...(home ? [line(home)] : []), ...others.map(line), ""].join("\n");
+}

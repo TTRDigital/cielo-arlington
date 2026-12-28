@@ -98,3 +98,16 @@ export async function notFoundDoc(fromCms: boolean): Promise<Resolved | null> {
   const nf = await sanity<BaseDoc>(NOT_FOUND);
   return nf ? { kind: "notFound", doc: nf } : null;
 }
+
+/** Each indexed page's address, title and description, for /llms.txt (TTR-5611). The site's own words only. */
+export async function pageSummaries(fromCms: boolean): Promise<{ path: string; title: string; description: string; noindex: boolean }[]> {
+  type Row = { path: string; title?: string; seoTitle?: string; description?: string; robots?: string };
+  const q = `*[_type == "page" && defined(path)]{path, title, "seoTitle": seo.title, "description": seo.description, "robots": seo.robots}`;
+  const rows: Row[] = fromCms
+    ? (await sanity<Row[]>(q)) || []
+    : seed().filter((d) => d._type === "page" && d.path).map((d) => {
+        const seo = (d.seo || {}) as { title?: string; description?: string; robots?: string };
+        return { path: d.path as string, title: d.title as string, seoTitle: seo.title, description: seo.description, robots: seo.robots };
+      });
+  return rows.map((r) => ({ path: r.path, title: (r.seoTitle || r.title || "").trim(), description: (r.description || "").trim(), noindex: /noindex/.test(r.robots || "") }));
+}

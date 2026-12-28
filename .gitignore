@@ -10,3 +10,13 @@ npm-debug.log*
 .sanity
 
 !.env.example
+
+# WebP copies of the upload photos, made before every build (scripts/webp-copies.mjs)
+public/wp-content/uploads/**/*.png.webp
+public/wp-content/uploads/**/*.jpg.webp
+public/wp-content/uploads/**/*.jpeg.webp
+public/wp-content/uploads/**/*.PNG.webp
+public/wp-content/uploads/**/*.JPG.webp
+public/wp-content/uploads/**/*.JPEG.webp
+public/wp-content/uploads/**/*.webp.webp
+public/wp-content/uploads/**/*.WEBP.webp

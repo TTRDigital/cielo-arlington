@@ -1,9 +1,10 @@
-import { allPaths, getSite, resolve, REVALIDATE_SECONDS } from "@/lib/site/data";
-import { feedXml, sitemapXml } from "@/lib/site/sitemaps";
+import { allPaths, getSite, pageSummaries, resolve, REVALIDATE_SECONDS } from "@/lib/site/data";
+import { feedXml, llmsTxt, sitemapXml } from "@/lib/site/sitemaps";
 import { guessRedirect } from "@/lib/site/guess";
 import { renderDocument } from "@/lib/site/render";
 import { withFormGuard } from "@/lib/site/form-guard-html";
 import { withTtrTracker } from "@/lib/site/ttr-tracker-html";
+import { withA11y } from "@/lib/site/a11y-html";
 import { dataset, projectId } from "@/sanity/env";
 
 /**
@@ -29,6 +30,9 @@ export async function GET(_req: Request, ctx: { params: Promise<{ path?: string[
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || site.settings.siteUrl || "https://cieloarlington.com").replace(/\/$/, "");
 
   if (segments.length === 1 && segments[0] === "sitemap.xml") return xml(sitemapXml(origin, await allPaths(site.fromCms)));
+  if (segments.length === 1 && segments[0] === "llms.txt") {
+    return new Response(llmsTxt(origin, await pageSummaries(site.fromCms)), { headers: { "Content-Type": "text/plain; charset=UTF-8", "Cache-Control": `public, s-maxage=${REVALIDATE_SECONDS}, stale-while-revalidate=86400` } });
+  }
 
   // WordPress answers these duplicate addresses of a page with the page itself. Here:
   const last = segments[segments.length - 1];
@@ -63,7 +67,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ path?: string[
     const target = guessRedirect(path, await allPaths(site.fromCms));
     if (target) return permanent(target);
   }
-  const html = withTtrTracker(withFormGuard(renderDocument(resolved, site.data, path, { projectId, dataset, origin })));
+  const html = withA11y(withTtrTracker(withFormGuard(renderDocument(resolved, site.data, path, { projectId, dataset, origin }))));
   return new Response(html, {
     status: resolved.kind === "notFound" ? 404 : 200,
     headers: {
