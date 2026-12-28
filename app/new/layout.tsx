@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
-import { Header } from "./_components/client";
+import { Header, MobileBar } from "./_components/client";
 import { Footer } from "./_components/ui";
 import { getContent } from "./_data";
 import { telHref } from "./_media";
@@ -43,6 +43,7 @@ export default async function NewLayout({ children }: { children: React.ReactNod
         <Header nav={nav} name={s.business.name} reserveUrl={s.business.reserveUrl} phone={s.business.phone} phoneHref={telHref(s.business.phone)} labels={s.labels} />
         <main id="main">{children}</main>
         <Footer />
+        <MobileBar reserveUrl={s.business.reserveUrl} phoneHref={telHref(s.business.phone)} labels={s.labels} />
         {/* The visit tracker of the current pages (lib/site/ttr-tracker-html.ts). React puts it in the <head>. */}
         {siteKey && <script src={TTR_SCRIPT} data-site={siteKey} async />}
       </body>

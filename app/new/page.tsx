@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Arrow, Film, FlipCard, Reveal, Reviews, Stepper } from "./_components/client";
-import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, ReviewsHead, faqSchema } from "./_components/ui";
+import { Arrow, Film, Reveal, Reviews, Stepper } from "./_components/client";
+import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, ReviewsHead, Stack, faqSchema } from "./_components/ui";
 import { getContent, linkHref } from "./_data";
 import { film, telHref } from "./_media";
 
@@ -127,20 +127,7 @@ export default async function Home() {
               </a>
             </Reveal>
           </div>
-          <div className="dishes">
-            {h.dinner.dishes.map((d, i) => (
-              <Reveal key={i} className="dish">
-                <Pic img={d.photo} sizes="(max-width: 1300px) 100vw, 1240px" />
-                <div className="dish-in">
-                  <h3>{d.name}</h3>
-                  <div className="glass">
-                    <small>{d.tag}</small>
-                    <p>{d.text}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Stack items={h.dinner.dishes.map((d) => ({ photo: d.photo, title: d.name, kicker: d.tag, text: d.text }))} />
         </div>
       </section>
 
@@ -163,43 +150,27 @@ export default async function Home() {
       <section className="sec bg-wine">
         <div className="wrap">
           <Head center {...h.cocktails} />
-          <div className="cards">
-            {s.cocktailChapters.map((c, i) => (
-              <Reveal key={i} delay={i * 90}>
-                <FlipCard
-                  label={c.name}
-                  front={
-                    <>
-                      <Pic img={c.photo} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-                      <span className="flip-n">{String(i + 1).padStart(2, "0")}</span>
-                      <div className="flip-cap">
-                        <small>{c.mood}</small>
-                        <h3>{c.name}</h3>
-                        <p>{c.text}</p>
-                      </div>
-                    </>
-                  }
-                  back={
-                    <>
-                      <h3>{c.name}</h3>
-                      <ul>
-                        {c.drinks.map((d, j) => (
-                          <li key={j}>
-                            <b>{d.name}</b>
-                            {d.text}
-                          </li>
-                        ))}
-                      </ul>
-                      <a className="tlink" href={menuPdf("cocktails")} target="_blank" rel="noopener">
-                        {h.cocktails.linkLabel} <Arrow />
-                      </a>
-                    </>
-                  }
-                />
+          <Stack
+            items={s.cocktailChapters.map((c) => ({ photo: c.photo, title: c.name, kicker: c.mood, text: c.text, pairs: c.drinks, cta: { label: h.cocktails.linkLabel, href: menuPdf("cocktails"), newTab: true } }))}
+          />
+        </div>
+      </section>
+
+      {/* The venue, space by space */}
+      <section className="sec">
+        <div className="wrap">
+          <Head center {...h.venue} />
+          <div className="spaces">
+            {h.venue.spaces.map((x, i) => (
+              <Reveal key={i} delay={i * 80} className="space">
+                <Pic img={x.photo} sizes="(max-width: 620px) 50vw, 25vw" />
+                <h3>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {x.name}
+                </h3>
               </Reveal>
             ))}
           </div>
-          <p className="hint">{s.labels.flipHint}</p>
         </div>
       </section>
 

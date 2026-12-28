@@ -11,10 +11,10 @@ const UP = "public/wp-content/uploads/2026/06/";
 export const CROPS = {
   // home
   "hero-dining": [426, 16 / 9, 2000],
-  "ch-cielo": [443, 4 / 5, 900],
-  "ch-purgatory": [441, 4 / 5, 900],
-  "ch-infierno": [19, 4 / 5, 900],
-  "ch-inocente": [20, 4 / 5, 900],
+  "ch-cielo": [443, 16 / 10, 1600, undefined, 0.5],
+  "ch-purgatory": [441, 16 / 10, 1600, undefined, 0.5],
+  "ch-infierno": [19, 16 / 10, 1600, undefined, 0.5],
+  "ch-inocente": [20, 16 / 10, 1600, undefined, 0.5],
   "eve-brunch": [5, 4 / 5, 1100],
   "eve-dinner": [434, 4 / 5, 1100, 0.5],
   "eve-cocktails": [444, 4 / 5, 1100, 0.36],
@@ -24,26 +24,33 @@ export const CROPS = {
   "dish-yucca": [431, 16 / 10, 1600],
   "dish-branzino": [436, 16 / 10, 1600],
   "events-lounge": [425, 16 / 9, 2000],
+  "sp-dining": [36, 4 / 5, 1000],
+  "sp-bar": [120, 4 / 5, 1000],
+  "sp-lounge": [35, 4 / 5, 1000],
+  "sp-door": [127, 4 / 5, 1000],
   // menu
   "menu-hero": [433, 16 / 9, 2000],
-  "m-dinner": [430, 4 / 5, 900],
-  "m-cocktails": [442, 4 / 5, 900],
-  "m-brunch": [3, 4 / 5, 900],
-  "m-dessert": [439, 4 / 5, 900],
-  "m-happy": [UP + "gal-3.png", 4 / 5, 900],
+  "m-dinner": [430, 16 / 10, 1600],
+  "m-cocktails": [442, 16 / 10, 1600, undefined, 0.5],
+  "m-brunch": [3, 16 / 10, 1600],
+  "m-dessert": [439, 16 / 10, 1600],
+  "m-happy": [91, 16 / 10, 1600, undefined, 0.5],
   "st-threshold": [429, 4 / 5, 1100],
   "st-passage": [435, 4 / 5, 1100],
   "st-dryaged": [438, 4 / 5, 1100],
   // about
   "about-hero": [423, 16 / 9, 2000],
   "about-mural": [424, 3 / 2, 1600],
+  "ab-connection": [71, 16 / 10, 1600],
+  "ab-cuisine": [72, 16 / 10, 1600],
+  "ab-atmosphere": [61, 16 / 10, 1600, undefined, 0.55],
   "about-michael": [UP + "micheal.webp", 4 / 5, 900, "top"],
   // events
-  "events-hero": [422, 16 / 9, 2000],
-  "ev-dinner": [8, 4 / 5, 900],
-  "ev-milestone": [17, 4 / 5, 900],
-  "ev-social": [16, 4 / 5, 900],
-  "ev-corporate": [UP + "CMB_7411.webp", 4 / 5, 900],
+  "events-hero": [38, 16 / 9, 2000],
+  "ev-dinner": [8, 16 / 10, 1600],
+  "ev-milestone": [17, 16 / 10, 1600],
+  "ev-social": [16, 16 / 10, 1600],
+  "ev-corporate": [UP + "CMB_7411.webp", 16 / 10, 1600],
   "ed-fountain": [33, 4 / 5, 900],
   "ed-dessert": [37, 4 / 5, 900],
   "ed-candle": [42, 4 / 5, 900],
@@ -125,21 +132,27 @@ export const GALLERY = [
   [346, "Holiday", "Crème brûlée with strawberries"],
   [165, "Holiday", "Pecan pie"],
   [355, "Holiday", "Four desserts on a marble table"],
+  [422, "Venue", "Staircase to the entrance with neon angel wings"],
 ];
 const path = (s) => (typeof s === "number" ? [".jpg", ".jpeg"].map((e) => `${SRC}/${s}${e}`).find((p) => fs.existsSync(p)) : s);
 
 if (SRC) {
   fs.mkdirSync(OUT, { recursive: true });
-  for (const [name, [src, ratio, maxW, pos]] of Object.entries(CROPS)) {
+  for (const [name, [src, ratio, maxW, pos, vy]] of Object.entries(CROPS)) {
     const file = path(src);
     const meta = await sharp(file).rotate().metadata();
     const [W, H] = meta.orientation >= 5 ? [meta.height, meta.width] : [meta.width, meta.height];
     let w = W, h = Math.round(W / ratio), left = 0, top = 0;
     if (h > H) { h = H; w = Math.round(H * ratio); }
     let img = sharp(file).rotate();
-    if (typeof pos === "number") { left = Math.max(0, Math.min(W - w, Math.round(W * pos - w / 2))); top = Math.round((H - h) / 2); img = img.extract({ left, top, width: w, height: h }); }
+    if (typeof pos === "number" || typeof vy === "number") {
+      // pos: where the crop is centred across the photo; vy: where it is centred down the photo (both 0..1).
+      left = Math.max(0, Math.min(W - w, Math.round(W * (typeof pos === "number" ? pos : 0.5) - w / 2)));
+      top = Math.max(0, Math.min(H - h, Math.round(H * (typeof vy === "number" ? vy : 0.5) - h / 2)));
+      img = img.extract({ left, top, width: w, height: h });
+    }
     for (const width of [Math.min(maxW, w), Math.round(Math.min(maxW, w) / 2)]) {
-      const o = { fit: "cover", position: typeof pos === "string" ? pos : typeof pos === "number" ? "centre" : "attention" };
+      const o = { fit: "cover", position: typeof pos === "string" ? pos : typeof pos === "number" || typeof vy === "number" ? "centre" : "attention" };
       await img.clone().resize(width, Math.round(width / ratio), o).webp({ quality: 78 }).toFile(`${OUT}${name}-${width === Math.min(maxW, w) ? "l" : "s"}.webp`);
     }
   }

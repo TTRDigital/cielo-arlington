@@ -1,5 +1,5 @@
-import { Arrow, FlipCard, Reveal, Stepper } from "../_components/client";
-import { Closing, Head, PageHero, Pic, ReserveButton } from "../_components/ui";
+import { Arrow, Reveal, Stepper } from "../_components/client";
+import { Closing, Head, PageHero, Pic, ReserveButton, Stack } from "../_components/ui";
 import { getContent, linkHref } from "../_data";
 import { fileUrl } from "../_media";
 
@@ -21,39 +21,7 @@ export default async function MenuPage() {
       <section className="sec" id="menus">
         <div className="wrap">
           <Head center {...m.cards} />
-          <div className="cards cards-5">
-            {s.menus.map((x, i) => (
-              <Reveal key={i} delay={i * 80}>
-                <FlipCard
-                  label={x.name}
-                  front={
-                    <>
-                      <Pic img={x.photo} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 33vw, 20vw" />
-                      <span className="flip-n">{String(i + 1).padStart(2, "0")}</span>
-                      <div className="flip-cap">
-                        <small>{x.line}</small>
-                        <h3>{x.name}</h3>
-                      </div>
-                    </>
-                  }
-                  back={
-                    <>
-                      <h3>{x.name}</h3>
-                      <ul>
-                        {x.points.map((p, j) => (
-                          <li key={j}>{p}</li>
-                        ))}
-                      </ul>
-                      <a className="tlink" href={fileUrl(x.pdf)} target="_blank" rel="noopener">
-                        {m.cards.linkLabel} <Arrow />
-                      </a>
-                    </>
-                  }
-                />
-              </Reveal>
-            ))}
-          </div>
-          <p className="hint">{s.labels.flipHint}</p>
+          <Stack items={s.menus.map((x) => ({ photo: x.photo, title: x.name, kicker: x.line, points: x.points, cta: { label: m.cards.linkLabel, href: fileUrl(x.pdf), newTab: true } }))} />
         </div>
       </section>
 

@@ -1,5 +1,5 @@
-import { Arrow, FlipCard, Reveal } from "../_components/client";
-import { Closing, Eyebrow, Head, PageHero, Pic } from "../_components/ui";
+import { Arrow, Reveal } from "../_components/client";
+import { Closing, Eyebrow, Head, PageHero, Pic, Stack } from "../_components/ui";
 import { getContent } from "../_data";
 
 export async function generateMetadata() {
@@ -36,33 +36,7 @@ export default async function Events() {
       <section className="sec bg-wine">
         <div className="wrap">
           <Head center {...e.types} />
-          <div className="cards">
-            {s.eventTypes.map((t, i) => (
-              <Reveal key={i} delay={i * 90}>
-                <FlipCard
-                  label={t.name}
-                  front={
-                    <>
-                      <Pic img={t.photo} sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-                      <span className="flip-n">{String(i + 1).padStart(2, "0")}</span>
-                      <div className="flip-cap">
-                        <h3>{t.name}</h3>
-                      </div>
-                    </>
-                  }
-                  back={
-                    <>
-                      <h3>{t.name}</h3>
-                      <p>{t.text}</p>
-                      <a className="tlink" href="#request">
-                        {e.types.linkLabel} <Arrow />
-                      </a>
-                    </>
-                  }
-                />
-              </Reveal>
-            ))}
-          </div>
+          <Stack items={s.eventTypes.map((t) => ({ photo: t.photo, title: t.name, text: t.text, cta: { label: e.types.linkLabel, href: "#request" } }))} />
         </div>
       </section>
 

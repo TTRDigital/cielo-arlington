@@ -77,7 +77,7 @@ section { position: relative; }
 .hd { position: fixed; inset: 0 0 auto 0; z-index: 100; transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s; border-bottom: 1px solid transparent; }
 .hd-solid { background: rgba(10, 7, 8, 0.82); backdrop-filter: blur(14px); border-color: var(--line); }
 .hd-in { width: min(1360px, 100% - 40px); margin-inline: auto; height: 78px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
-.hd-logo img { height: 44px; width: auto; }
+.hd-logo img { height: 52px; width: auto; }
 .hd-nav { display: flex; gap: clamp(18px, 2.4vw, 36px); }
 .hd-nav a { font-size: 12.5px; letter-spacing: 0.2em; text-transform: uppercase; padding: 8px 0; position: relative; color: var(--cream); font-weight: 400; }
 .hd-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--gold-2); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
@@ -462,3 +462,64 @@ a.info:hover { border-color: var(--gold-2); transform: translateY(-3px); }
 
 /* nothing may push the page sideways (clip keeps the pinned scroll story working) */
 main, .ft { overflow-x: clip; }
+
+/* ---------- stacking cards: each pins near the top, the next slides over it ---------- */
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; }
+.stack-item { position: sticky; top: calc(100px + var(--i) * 18px); }
+.stack-card { position: relative; isolation: isolate; overflow: hidden; min-height: clamp(440px, 62vh, 560px); border-radius: 26px; border: 1px solid rgba(241, 230, 211, 0.14); background: var(--ink-3); box-shadow: 0 -20px 50px -30px rgba(0, 0, 0, 0.75), 0 30px 60px -34px rgba(0, 0, 0, 0.8); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: start; justify-content: space-between; padding: clamp(28px, 4vw, 52px); }
+.stack-card > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.stack-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10, 7, 8, 0.9) 0%, rgba(10, 7, 8, 0.5) 45%, rgba(10, 7, 8, 0.08) 100%), linear-gradient(180deg, rgba(10, 7, 8, 0.55) 0%, rgba(10, 7, 8, 0) 34%); }
+.stack-n { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); font-size: 20px; color: var(--gold-2); }
+.stack-n::before { content: ""; align-self: center; width: 40px; height: 2px; border-radius: 2px; background: var(--rose); margin-right: 6px; }
+.stack-n i { font-style: normal; font-size: 13px; color: var(--muted); }
+.stack-head h3 { margin-top: 14px; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.2vw, 60px); line-height: 1.02; text-wrap: balance; }
+.stack-glass { justify-self: end; width: min(100%, 440px); gap: 12px; }
+.stack-glass ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.stack-glass li { position: relative; padding-left: 18px; font-size: 15px; color: #e4d7c3; }
+.stack-glass li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 8px; height: 1px; background: var(--gold); }
+.stack-glass .tlink { margin-top: 6px; justify-self: start; }
+/* venue spaces */
+.spaces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.space { position: relative; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--ink-3); }
+.space:nth-child(even) { margin-top: 34px; }
+.space img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.space:hover img { transform: scale(1.06); }
+.space::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 7, 8, 0) 45%, rgba(10, 7, 8, 0.88) 100%); }
+.space h3 { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(22px, 2.1vw, 30px); line-height: 1.05; display: grid; gap: 6px; }
+.space h3 span { font-family: var(--sans); font-size: 11px; letter-spacing: 0.24em; color: var(--gold-2); }
+/* phone bar: call and reserve always in reach */
+.mbar { display: none; }
+@media (max-width: 860px) {
+  .stack { gap: 22px; }
+  .stack-item { top: calc(84px + var(--i) * 12px); }
+  .stack-card { grid-template-columns: 1fr; gap: 14px; min-height: 440px; padding: 20px; border-radius: 22px; align-content: start; }
+  .stack-shade { background: linear-gradient(180deg, rgba(10, 7, 8, 0.94) 0%, rgba(10, 7, 8, 0.62) 46%, rgba(10, 7, 8, 0.05) 100%); }
+  .stack-head h3 { margin-top: 10px; font-size: clamp(28px, 8vw, 38px); }
+  .stack-glass { justify-self: stretch; width: auto; padding: 16px 18px; }
+  .stack-glass li, .stack-glass p { font-size: 14.5px; }
+  .spaces { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .space { border-radius: 16px; }
+  .space:nth-child(even) { margin-top: 22px; }
+  .space h3 { left: 14px; right: 14px; bottom: 12px; }
+  .mbar { position: fixed; z-index: 90; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; transform: translateY(140%); transition: transform 0.45s var(--ease); }
+  .mbar.on { transform: none; }
+  .mbar .btn { min-height: 50px; padding: 0 14px; box-shadow: 0 14px 30px -12px #000; }
+  .mbar .btn-line { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .nav-open .mbar, .lb-open .mbar { display: none; }
+  .ft { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .stack-item { position: static; } }
+
+/* band text must stay readable over any photo */
+.band::after { background: linear-gradient(90deg, rgba(10, 7, 8, 0.96) 0%, rgba(10, 7, 8, 0.86) 42%, rgba(10, 7, 8, 0.45) 72%, rgba(74, 15, 27, 0.3) 100%); }
+
+/* drinks inside a stacking card */
+.stack-pairs li { display: grid; gap: 1px; padding-left: 0; }
+.stack-pairs li::before { display: none; }
+.stack-pairs b { font-family: var(--serif); font-weight: 500; font-size: 18px; color: var(--cream); }
+.stack-pairs span { font-size: 13.5px; line-height: 1.4; color: var(--muted); }
+@media (max-width: 860px) {
+  .stack-pairs { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+  .stack-pairs span { display: none; }
+  .stack-pairs b { font-size: 17px; }
+}

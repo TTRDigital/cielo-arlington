@@ -1,5 +1,5 @@
-import { Film, FlipCard, Reveal, Reviews } from "../_components/client";
-import { Closing, Eyebrow, Head, PageHero, Pic, ReserveButton, ReviewsHead } from "../_components/ui";
+import { Film, Reveal, Reviews } from "../_components/client";
+import { Closing, Eyebrow, Head, PageHero, Pic, ReserveButton, ReviewsHead, Stack } from "../_components/ui";
 import { getContent } from "../_data";
 import { film } from "../_media";
 
@@ -51,27 +51,7 @@ export default async function About() {
       <section className="sec">
         <div className="wrap">
           <Head center {...a.beliefs} />
-          <div className="values">
-            {a.beliefs.cards.map((v, i) => (
-              <Reveal key={i} delay={i * 90}>
-                <FlipCard
-                  label={v.title}
-                  front={
-                    <div className="vf">
-                      <small>{v.number}</small>
-                      <h3>{v.title}</h3>
-                    </div>
-                  }
-                  back={
-                    <>
-                      <h3>{v.title}</h3>
-                      <p>{v.text}</p>
-                    </>
-                  }
-                />
-              </Reveal>
-            ))}
-          </div>
+          <Stack items={a.beliefs.cards.map((v) => ({ photo: v.photo, title: v.title, kicker: v.number, text: v.text }))} />
         </div>
       </section>
 
