@@ -2,9 +2,10 @@ import { Arrow, ContactForm, Reveal } from "../_components/client";
 import { Closing, Faq, Head, PageHero } from "../_components/ui";
 import { getContent } from "../_data";
 import { telHref } from "../_media";
+import { NewJsonLd, newMetadata } from "../_seo";
 
 export async function generateMetadata() {
-  return (await getContent()).newContact.seo;
+  return newMetadata("/new/contact-us/", (await getContent()).newContact.seo);
 }
 
 export default async function Contact() {
@@ -14,6 +15,7 @@ export default async function Contact() {
   const { title: formTitle, ...words } = c.form;
   return (
     <>
+      <NewJsonLd path="/new/contact-us/" />
       <PageHero {...c.hero} />
       <section className="sec">
         <div className="wrap contact">

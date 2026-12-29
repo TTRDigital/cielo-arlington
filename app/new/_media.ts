@@ -2,6 +2,7 @@
 import { dataset, projectId } from "@/sanity/env";
 import type { Doc, Img, Upload, Vid } from "./_content";
 import sizes from "./_images.json";
+import { altFor } from "@/lib/seo-overrides";
 
 const CDN = "https://cdn.sanity.io";
 export type Picture = { src: string; srcSet: string; width: number; height: number; alt: string; full: string; thumb: string };
@@ -20,11 +21,13 @@ export function uploadedFile(upload?: Upload) {
 
 export function picture(img?: Img): Picture | null {
   if (!img) return null;
-  const alt = img.alt || "";
+  // A photo with no alt text takes it from seo/overrides.json, by any of its addresses, if the file has it. Its own text always stays.
+  const altOf = (...srcs: string[]) => img.alt || altFor([...srcs, img.file]) || "";
   const up = uploadedImage(img.upload);
   if (up) {
     const widths = [...new Set([640, 1100, 1600, 2000].map((w) => Math.min(w, up.width)))];
     const at = (w: number) => `${up.base}?w=${w}&auto=format&q=75`;
+    const alt = altOf(up.base, at(widths[widths.length - 1]));
     return { src: at(widths[widths.length - 1]), srcSet: widths.map((w) => `${at(w)} ${w}w`).join(", "), width: up.width, height: up.height, alt, full: at(widths[widths.length - 1]), thumb: at(widths[0]) };
   }
   const size = (sizes as Record<string, number[]>)[img.file];
@@ -32,7 +35,7 @@ export function picture(img?: Img): Picture | null {
   const [width, height, small] = size;
   const l = `/new/img/${img.file}-l.webp`;
   const s = `/new/img/${img.file}-s.webp`;
-  return { src: l, srcSet: `${s} ${small}w, ${l} ${width}w`, width, height, alt, full: l, thumb: s };
+  return { src: l, srcSet: `${s} ${small}w, ${l} ${width}w`, width, height, alt: altOf(l, s), full: l, thumb: s };
 }
 
 export function film(v: Vid) {

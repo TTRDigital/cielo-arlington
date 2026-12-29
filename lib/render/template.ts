@@ -1,5 +1,6 @@
 import { escapeAttr, escapeHtml, LEGACY_ORIGIN, withYear } from "./html.ts";
 import { renderPortableText, type PtBlock } from "./portableText.ts";
+import { altFor } from "../seo-overrides.ts";
 
 /**
  * Every piece of the site (page frame, Elementor container, widget, list
@@ -178,7 +179,9 @@ export function renderImage(img: ElImage | undefined, ctx: RenderContext): strin
   if (width) parts.push(`width="${escapeAttr(width)}"`);
   if (height) parts.push(`height="${escapeAttr(height)}"`);
   if (src != null) parts.push(`src="${escapeAttr(src)}"`);
-  if (img.alt != null) parts.push(`alt="${escapeAttr(img.alt)}"`);
+  // A picture with no alt text (empty or missing) takes it from seo/overrides.json, if the file has it. Its own text always stays.
+  const alt = img.alt || altFor([src, img.src]) || img.alt;
+  if (alt != null) parts.push(`alt="${escapeAttr(alt)}"`);
   if (srcset) parts.push(`srcset="${escapeAttr(srcset)}"`);
   if (sizes && srcset) parts.push(`sizes="${escapeAttr(sizes)}"`);
   return `<img ${parts.filter(Boolean).join(" ")}>`;

@@ -1,6 +1,7 @@
 import shellsJson from "../generated/shells.json" with { type: "json" };
 import { escapeHtml } from "../render/html.ts";
-import { renderSeo, type Seo } from "../render/seo.ts";
+import { renderSeo, seoWithOverride, type Seo } from "../render/seo.ts";
+import { overrideFor, overrideSchema } from "../seo-overrides.ts";
 import { renderTpl, type Fields, type RenderContext } from "../render/template.ts";
 
 /**
@@ -87,7 +88,10 @@ export function renderDocument(resolved: Resolved, data: SiteData, path: string,
   const title = seo?.title || doc.title || "";
   const header = data.settings.header;
   const footer = doc.footer?.tpl ? doc.footer : data.settings.footer;
-  values.seo = renderSeo(seo, opts.origin, data.settings.businessSchema);
+  // seo/overrides.json, for pages and archives (not search results or the 404 page). Structured data from the file
+  // replaces the page's whole graph, the business block included, so nothing is listed twice.
+  const override = resolved.kind === "page" || resolved.kind === "archive" ? overrideFor(path) : {};
+  values.seo = renderSeo(seoWithOverride(seo, override), opts.origin, overrideSchema(override) ? undefined : data.settings.businessSchema);
   values.bodyClass = bodyClass ?? "";
   values.elementorPost = elementorPost(doc, title, elementorTitle, resolved.kind === "page");
   values.header = header ? renderTpl(header.tpl, header, ctx) : "";

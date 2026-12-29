@@ -2,15 +2,17 @@ import { Film, Reveal, Reviews } from "../_components/client";
 import { Closing, Eyebrow, Head, PageHero, Pic, ReserveButton, ReviewsHead, Stack } from "../_components/ui";
 import { getContent } from "../_data";
 import { film } from "../_media";
+import { NewJsonLd, newMetadata } from "../_seo";
 
 export async function generateMetadata() {
-  return (await getContent()).newAbout.seo;
+  return newMetadata("/new/about-us/", (await getContent()).newAbout.seo);
 }
 
 export default async function About() {
   const { newAbout: a, newShared: s } = await getContent();
   return (
     <>
+      <NewJsonLd path="/new/about-us/" />
       <PageHero {...a.hero}>
         <ReserveButton />
       </PageHero>

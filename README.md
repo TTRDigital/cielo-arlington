@@ -16,6 +16,7 @@ text, link, image, list item and menu item is editable in the CMS.
 | Theme, plugin and WordPress files, uploads | `public/wp-content`, `public/wp-includes` (original paths); inline styles as files in `public/assets/css` |
 | Contact form | `app/wp-admin/admin-ajax.php/route.ts`, `lib/lead.ts`, `lib/form-guard.ts` |
 | Redirects | `content/redirects.json` → `redirects.ts` (next.config) and `proxy.ts` (shortlinks); slug guessing in `lib/site/guess.ts` |
+| SEO fields outside the CMS | `seo/overrides.json`, read by `lib/seo-overrides.ts`: a page's title, description, canonical, structured data and missing alt text, by page address (the `/new/` pages too). It wins over the CMS and the built-in copy. TTR OS writes it by pull request. To go back to the page's own fields, take its entry out |
 
 A page is a tree of typed blocks (container, heading, text, button, image, gallery, icon list,
 form…). Each block keeps its original markup as a template with slots (`[[@text:title]]`,

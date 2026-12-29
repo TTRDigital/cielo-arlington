@@ -3,10 +3,11 @@ import { Arrow, Film, Reveal, Reviews, Stepper } from "./_components/client";
 import { Closing, Eyebrow, Faq, Head, Marquee, Pic, ReserveButton, ReviewsHead, Stack, faqSchema } from "./_components/ui";
 import { getContent, linkHref } from "./_data";
 import { film, telHref } from "./_media";
+import { NewJsonLd, newMetadata, schemaReplaced } from "./_seo";
 
 export async function generateMetadata() {
   const { newHome: h } = await getContent();
-  return { title: { absolute: h.seo.title }, description: h.seo.description };
+  return newMetadata("/new/", { title: { absolute: h.seo.title }, description: h.seo.description });
 }
 
 export default async function Home() {
@@ -15,6 +16,7 @@ export default async function Home() {
   const menuPdf = (key: string) => linkHref(`menu:${key}`, s.menus);
   return (
     <>
+      <NewJsonLd path="/new/" />
       {/* 1. Hero */}
       <section className="hero">
         <Pic img={h.hero.photo} sizes="100vw" eager className="hero-bg" />
@@ -247,7 +249,9 @@ export default async function Home() {
           <Head center {...h.questions} />
           <Faq items={s.questions} />
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(s.questions)).replace(/</g, "\\u003c") }} />
+        {schemaReplaced("/new/") ? null : (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(s.questions)).replace(/</g, "\\u003c") }} />
+        )}
       </section>
 
       <Closing />
