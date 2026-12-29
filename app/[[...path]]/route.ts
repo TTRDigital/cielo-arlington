@@ -5,6 +5,7 @@ import { renderDocument } from "@/lib/site/render";
 import { withFormGuard } from "@/lib/site/form-guard-html";
 import { withTtrTracker } from "@/lib/site/ttr-tracker-html";
 import { withA11y } from "@/lib/site/a11y-html";
+import { withSpeed } from "@/lib/site/speed-html";
 import { dataset, projectId } from "@/sanity/env";
 
 /**
@@ -67,7 +68,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ path?: string[
     const target = guessRedirect(path, await allPaths(site.fromCms));
     if (target) return permanent(target);
   }
-  const html = withA11y(withTtrTracker(withFormGuard(renderDocument(resolved, site.data, path, { projectId, dataset, origin }))));
+  const html = withSpeed(withA11y(withTtrTracker(withFormGuard(renderDocument(resolved, site.data, path, { projectId, dataset, origin })))), path);
   return new Response(html, {
     status: resolved.kind === "notFound" ? 404 : 200,
     headers: {

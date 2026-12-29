@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "note": "Phone speed fixes by page (TTR-6047), written by TTR OS (back-end only: nothing on screen changes). preload: pictures the page shows first, fetched early. eager: the first picture of a page (by its wp-image-N class), loaded at once with high priority instead of lazily. Edit by pull request; taking an entry out goes back to the page as WordPress printed it.",
+  "pages": {
+    "/": { "preload": ["https://cieloarlington.com/wp-content/uploads/2026/08/cielo_hero_clean-scaled.png"] },
+    "/contact-us/": { "eager": ["wp-image-175"] }
+  }
+}
