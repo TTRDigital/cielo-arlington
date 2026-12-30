@@ -19,6 +19,9 @@ export type Lead = {
   form: string;
   fields: Record<string, string>;
   page: string;
+  /** Where the visit came from (TTR-6106; lib/ttr-os.ts). */
+  referrer?: string;
+  landing?: string;
   tag?: string;
   /** The spam filter was not sure (lib/form-guard.ts): delivered as usual, but marked. */
   possibleSpam?: boolean;
@@ -98,7 +101,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   const test = /^\s*\[TEST\]/i.test(message) && testDomains.includes(email.toLowerCase().split("@")[1] || "");
 
   const { settings: ttrOs, missing: ttrOsMissing } = ttrOsSettings();
-  const handOver = ttrOs && sendToTtrOs({ form: lead.form, name, email, phone, message, page: lead.page, possibleSpam: lead.possibleSpam, test, ip: lead.ip, userAgent: lead.userAgent }, ttrOs);
+  const handOver = ttrOs && sendToTtrOs({ form: lead.form, name, email, phone, message, page: lead.page, referrer: lead.referrer, landing: lead.landing, possibleSpam: lead.possibleSpam, test, ip: lead.ip, userAgent: lead.userAgent }, ttrOs);
   if (handOver) tasks.push(handOver);
 
   const webhook = clean(process.env.GHL_WEBHOOK_URL);

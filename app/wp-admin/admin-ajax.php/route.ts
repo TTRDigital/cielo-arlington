@@ -88,7 +88,7 @@ export async function POST(req: Request) {
     return Response.json({ errors: { restricted: [`Sorry, your message was not sent. Please call us at ${PHONE}${retry}.`] } }, { status: 423 });
   }
 
-  const delivered = await deliverLead({ form: formName, fields, page, possibleSpam: verdict?.action === "mark", tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom, ip, userAgent: req.headers.get("user-agent") || "" });
+  const delivered = await deliverLead({ form: formName, fields, page, referrer: raw("ttr_r"), landing: raw("ttr_u"), possibleSpam: verdict?.action === "mark", tag: setting?.tag, emailTo: setting?.emailTo, emailFrom: setting?.emailFrom, ip, userAgent: req.headers.get("user-agent") || "" });
   // A "[TEST]" submission (lib/lead.ts) is told what happened at each destination. The plugin shows the text as HTML.
   const report = delivered.detail.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   if (delivered.test) {

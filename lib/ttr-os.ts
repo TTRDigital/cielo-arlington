@@ -36,6 +36,10 @@ export type TtrOsLead = {
   message: string;
   /** The page's address, with any campaign codes. */
   page: string;
+  /** Where the visit came from (TTR-6106): its first referrer and landing address (with any campaign codes), from the form's ttr_r and
+   *  ttr_u. TTR OS works out the source from them; the codes also go as f_utm_*, f_gclid and f_fbclid. */
+  referrer?: string;
+  landing?: string;
   /** The spam filter was not sure. */
   possibleSpam?: boolean;
   /** TTR OS files it as a test and alerts nobody. */
@@ -50,22 +54,45 @@ const CUT = " [cut here: the email has the whole message]";
 
 const cutMessage = (s: string) => (s.length > MAX_MESSAGE ? s.slice(0, MAX_MESSAGE - CUT.length) + CUT : s);
 
+/** The campaign codes TTR OS reads from a form (f_<code>), the same list as the tracker's. */
+export const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid"] as const;
+
+/** A web address, or "" (the form's hidden inputs are the guest's to change). */
+const webAddress = (v: string | undefined) => {
+  try {
+    const u = new URL(String(v || "").trim());
+    return /^https?:$/.test(u.protocol) ? u.href.slice(0, 1000) : "";
+  } catch {
+    return "";
+  }
+};
+
 /** The exact text to send and sign. With these limits it stays under 60,000 characters in any script. */
 export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): string {
   let path = "/";
   try {
     path = new URL(lead.page).pathname;
   } catch {}
+  const landing = webAddress(lead.landing) || lead.page.slice(0, 1000);
+  const codes: Record<string, string> = {};
+  try {
+    const q = new URL(landing).searchParams;
+    for (const k of ATTRIBUTION_KEYS) {
+      const v = (q.get(k) || "").trim();
+      if (v) codes[`f_${k}`] = v.slice(0, 300);
+    }
+  } catch {}
   return new URLSearchParams({
     k: key,
     p: path.slice(0, 300),
-    r: "",
-    u: lead.page.slice(0, 1000),
+    r: webAddress(lead.referrer),
+    u: landing,
     f_form: lead.form.slice(0, 100),
     f_name: lead.name.slice(0, 200),
     f_email: lead.email.slice(0, 254),
     f_phone: lead.phone.slice(0, 100),
     f_message: cutMessage(lead.message),
+    ...codes,
     ...(lead.possibleSpam ? { f_spam_check: "The website's filter was not sure about this message" } : {}),
     ...(lead.test ? { f_test: "1" } : {}),
     // This site runs no BotID check: "unknown" is kept, tagged unverified and screened as usual.

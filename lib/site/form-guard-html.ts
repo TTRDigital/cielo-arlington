@@ -20,6 +20,8 @@ export const TOKEN_WAIT_MS = 3500;
  * - The invisible parts of the form protection (lib/form-guard.ts): a honeypot input people never see and a token
  *   input, filled by a small script as the page loads. Both are inside the <form>, so Fluent Forms sends them
  *   with the other fields.
+ * - Where the visit came from (TTR-6106): two hidden inputs, ttr_r (the visit's first referrer) and ttr_u (its landing address, with
+ *   any utm and gclid codes), filled by ATTRIBUTION_SCRIPT (in every page's head) from the first page of the visit. The server hands them to TTR OS.
  * - data-ttr-skip, which keeps the TTR OS tracker, if it is ever put on the site, from sending a second copy: the
  *   server hands every message over (lib/ttr-os.ts).
  * - A press on Send is kept until the form is ready: the plugin has started (it marks the form with "ff-form-loaded")
@@ -34,6 +36,7 @@ const FORM = /(<form\b[^>]*\bclass="[^"]*\bfrm-fluent-form\b[^"]*"[^>]*)>([\s\S]
 const MASK = / data-mask="[^"]*"/g;
 const FIELDS =
   '<input type="hidden" name="ttr_ft" value="">' +
+  '<input type="hidden" name="ttr_r" value=""><input type="hidden" name="ttr_u" value="">' +
   '<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">' +
   '<input type="text" name="website_url" value="" tabindex="-1" autocomplete="off"></div>';
 const NOTES =
@@ -74,8 +77,24 @@ document.addEventListener('fluentform_submission_failed',function(e){var r=e.det
 if(r&&!(j&&(j.errors||j.data)))r.responseText=${JSON.stringify(NO_ANSWER)}})
 })()`;
 
+/**
+ * Where the visit came from (TTR-6106): the first page of the visit keeps its referrer and address in the tab's session storage; a later
+ * page with new campaign codes (utm_*, gclid, fbclid) starts again from there. The form's ttr_r and ttr_u get them. Without storage, the
+ * page's own referrer and address. Plain old JavaScript: it is not compiled.
+ */
+export const ATTRIBUTION_SCRIPT = `(function(){
+var at={r:document.referrer||'',u:location.href};
+try{var ss=sessionStorage,old=ss.getItem('cielo_visit'),codes=/[?&](utm_[a-z]+|gclid|fbclid|gbraid|wbraid)=/i.test(location.search);
+if(old&&!codes)at=JSON.parse(old)||at;else ss.setItem('cielo_visit',JSON.stringify(at))}catch(e){}
+function fill(){document.querySelectorAll('input[name=ttr_r]').forEach(function(i){i.value=String(at.r||'').slice(0,1000)});
+document.querySelectorAll('input[name=ttr_u]').forEach(function(i){i.value=String(at.u||'').slice(0,1000)})}
+fill();document.addEventListener('DOMContentLoaded',fill)
+})()`;
+
 export function withFormGuard(html: string) {
-  // The script goes in once, at the start of the first form.
+  // Every page notes where the visit came from (most first pages have no form); the form script goes in once, at the start of the first form.
+  const visit = `<script id="ttr-form-visit">${ATTRIBUTION_SCRIPT}</script>`;
+  if (html.includes("</head>") && !html.includes('id="ttr-form-visit"')) html = html.replace("</head>", `${visit}\n</head>`);
   let script = `<script id="ttr-form-guard">${FORM_SCRIPT}</script>`;
   return html.replace(FORM, (_, tag: string, inside: string) => {
     const form = `${tag} data-ttr-skip>${script}${FIELDS}${inside.replace(MASK, "")}${NOTES}</form>`;
