@@ -34,6 +34,8 @@ export type TtrOsLead = {
   email: string;
   phone: string;
   message: string;
+  /** The form's other fields, by label (a date, a party size): each goes as f_<label>, like the other sites' copies. */
+  fields?: Record<string, string>;
   /** The page's address, with any campaign codes. */
   page: string;
   /** Where the visit came from (TTR-6106): its first referrer and landing address (with any campaign codes), from the form's ttr_r and
@@ -67,6 +69,11 @@ const webAddress = (v: string | undefined) => {
   }
 };
 
+/** A field label as a form key: "Party Size" -> "party_size". */
+const keyOf = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "field";
+/** Keys the copy sets itself; a field with the same key never replaces them. */
+const OWN = new Set(["form", "name", "email", "phone", "message", "spam_check", "test", ...ATTRIBUTION_KEYS]);
+
 /** The exact text to send and sign. With these limits it stays under 60,000 characters in any script. */
 export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): string {
   let path = "/";
@@ -82,6 +89,13 @@ export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): strin
       if (v) codes[`f_${k}`] = v.slice(0, 300);
     }
   } catch {}
+  const extra: Record<string, string> = {};
+  for (const [label, value] of Object.entries(lead.fields || {})) {
+    const k = keyOf(label);
+    if (OWN.has(k) || extra[`f_${k}`] !== undefined || !String(value).trim()) continue;
+    if (Object.keys(extra).length >= 20) break;
+    extra[`f_${k}`] = String(value).slice(0, MAX_MESSAGE);
+  }
   return new URLSearchParams({
     k: key,
     p: path.slice(0, 300),
@@ -92,6 +106,7 @@ export function ttrOsBody(lead: TtrOsLead, key: string, now = Date.now()): strin
     f_email: lead.email.slice(0, 254),
     f_phone: lead.phone.slice(0, 100),
     f_message: cutMessage(lead.message),
+    ...extra,
     ...codes,
     ...(lead.possibleSpam ? { f_spam_check: "The website's filter was not sure about this message" } : {}),
     ...(lead.test ? { f_test: "1" } : {}),

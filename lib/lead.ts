@@ -80,6 +80,11 @@ function pick(fields: Record<string, string>, re: RegExp, not?: RegExp) {
   return key ? fields[key] : "";
 }
 
+/** The fields the copy doesn't already send as name, email, phone or message (the same tests as pick() below them). */
+export function otherFields(f: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(Object.entries(f).filter(([k]) => !/^(full )?name$|^name$|phone|e-?mail|message|comment|question/i.test(k)));
+}
+
 export async function deliverLead(lead: Lead): Promise<Delivery> {
   const f = lead.fields;
   const name = pick(f, /^(full )?name$/i) || f.name || "";
@@ -101,7 +106,7 @@ export async function deliverLead(lead: Lead): Promise<Delivery> {
   const test = /^\s*\[TEST\]/i.test(message) && testDomains.includes(email.toLowerCase().split("@")[1] || "");
 
   const { settings: ttrOs, missing: ttrOsMissing } = ttrOsSettings();
-  const handOver = ttrOs && sendToTtrOs({ form: lead.form, name, email, phone, message, page: lead.page, referrer: lead.referrer, landing: lead.landing, possibleSpam: lead.possibleSpam, test, ip: lead.ip, userAgent: lead.userAgent }, ttrOs);
+  const handOver = ttrOs && sendToTtrOs({ form: lead.form, name, email, phone, message, fields: otherFields(f), page: lead.page, referrer: lead.referrer, landing: lead.landing, possibleSpam: lead.possibleSpam, test, ip: lead.ip, userAgent: lead.userAgent }, ttrOs);
   if (handOver) tasks.push(handOver);
 
   const webhook = clean(process.env.GHL_WEBHOOK_URL);

@@ -202,3 +202,12 @@ test("the hidden inputs are the guest's to change: only a web address is kept, e
   const p = Object.fromEntries(new URLSearchParams(handed[0].body));
   assert.deepEqual([p.r, p.u], ["", "https://cieloarlington.com/contact-us/"]);
 });
+
+test("the form's other fields go too, as f_<label>, like the other sites' copies; never in place of the copy's own", async () => {
+  await guest({}, { "Party Size": "6", "Preferred Date": "2027-01-09", Address: "1 Main St", "utm source": "evil", Form: "x" });
+  const p = Object.fromEntries(new URLSearchParams(handed[0].body));
+  assert.deepEqual([p.f_party_size, p.f_preferred_date, p.f_address, p.f_form, p.f_name, p.f_email, p.f_phone, p.f_message, p.f_utm_source],
+    ["6", "2027-01-09", "1 Main St", "Contact Form", "Dana Smith", "dana@example.com", "(571) 555-0123", "Table for six?", "google"]);
+  assert.equal(p.f_full_name, undefined, "name, email, phone and message go once, as f_name and the rest");
+  assert.equal(p.f_phone_number, undefined);
+});
