@@ -68,7 +68,7 @@ test("a guest's message is emailed and handed to TTR OS, signed so that TTR OS a
   assert.deepEqual(p, {
     k: "cielo-key", p: "/contact-us/", r: "", u: "https://cieloarlington.com/contact-us/?utm_source=google",
     f_form: "Contact Form", f_name: "Dana Smith", f_email: "dana@example.com", f_phone: "(571) 555-0123", f_message: "Table for six?",
-    ttr_bot: "unknown", ttr_ip: "203.0.113.7",
+    f_utm_source: "google", ttr_bot: "unknown", ttr_ip: "203.0.113.7",
   });
   assert.equal(headers["User-Agent"], "Phone");
   assert.equal(headers["X-Forwarded-For"], "203.0.113.7");
@@ -187,4 +187,27 @@ test("the longest message in any script fits what TTR OS reads, and says that it
   assert.match(p.get("f_message") ?? "", /the email has the whole message\]$/);
   assert.match(p.get("f_spam_check") ?? "", /not sure/);
   assert.match(ttrOsSignature(raw, SECRET), /^[0-9a-f]{64}$/);
+});
+
+test("where the visit came from (TTR-6106): r is the first referrer, u the landing address, and its codes go as f_<code>", async () => {
+  await guest({ page: "https://cieloarlington.com/contact-us/", referrer: "https://www.google.com/", landing: "https://cieloarlington.com/menu/?utm_source=google&utm_medium=cpc&utm_campaign=brunch&gclid=abc&fbclid=fb1&other=x" });
+  const p = Object.fromEntries(new URLSearchParams(handed[0].body));
+  assert.deepEqual([p.p, p.r, p.u], ["/contact-us/", "https://www.google.com/", "https://cieloarlington.com/menu/?utm_source=google&utm_medium=cpc&utm_campaign=brunch&gclid=abc&fbclid=fb1&other=x"]);
+  assert.deepEqual([p.f_utm_source, p.f_utm_medium, p.f_utm_campaign, p.f_utm_term, p.f_gclid, p.f_fbclid, p.f_other], ["google", "cpc", "brunch", undefined, "abc", "fb1", undefined]);
+  assert.equal(emails.length, 1, "the email is as before");
+});
+
+test("the hidden inputs are the guest's to change: only a web address is kept, else the page as before", async () => {
+  await guest({ page: "https://cieloarlington.com/contact-us/", referrer: "javascript:alert(1)", landing: "not a url" });
+  const p = Object.fromEntries(new URLSearchParams(handed[0].body));
+  assert.deepEqual([p.r, p.u], ["", "https://cieloarlington.com/contact-us/"]);
+});
+
+test("the form's other fields go too, as f_<label>, like the other sites' copies; never in place of the copy's own", async () => {
+  await guest({}, { "Party Size": "6", "Preferred Date": "2027-01-09", Address: "1 Main St", "utm source": "evil", Form: "x" });
+  const p = Object.fromEntries(new URLSearchParams(handed[0].body));
+  assert.deepEqual([p.f_party_size, p.f_preferred_date, p.f_address, p.f_form, p.f_name, p.f_email, p.f_phone, p.f_message, p.f_utm_source],
+    ["6", "2027-01-09", "1 Main St", "Contact Form", "Dana Smith", "dana@example.com", "(571) 555-0123", "Table for six?", "google"]);
+  assert.equal(p.f_full_name, undefined, "name, email, phone and message go once, as f_name and the rest");
+  assert.equal(p.f_phone_number, undefined);
 });

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MIN_SECONDS } from "../lib/form-guard.ts";
-import { FORM_SCRIPT, HELD, LATE, NO_ANSWER, NO_SCRIPT, TOKEN_WAIT_MS, withFormGuard } from "../lib/site/form-guard-html.ts";
+import { ATTRIBUTION_SCRIPT, FORM_SCRIPT, HELD, LATE, NO_ANSWER, NO_SCRIPT, TOKEN_WAIT_MS, withFormGuard } from "../lib/site/form-guard-html.ts";
 
 const PHONE = /\(571\) 728-2444/;
 
@@ -116,4 +116,25 @@ test("no proper answer from the site: Fluent Forms gets a text with the phone nu
   assert.equal(shown({ status: 0 }), NO_ANSWER);
   assert.equal(shown({ status: 500, responseText: "Internal Server Error" }), NO_ANSWER);
   assert.equal(shown({ status: 423, responseText: "{}", responseJSON: { errors: { email: {} } } }), "{}");
+});
+
+/** Runs ATTRIBUTION_SCRIPT on a page at `href`, with the tab's session storage `store`. */
+function visit(href: string, referrer: string, store: Map<string, string> | null) {
+  const inputs: Record<string, { value: string }> = { ttr_r: { value: "" }, ttr_u: { value: "" } };
+  const document = { referrer, addEventListener() {}, querySelectorAll: (q: string) => [inputs[/name=(\w+)/.exec(q)![1]]] };
+  const sessionStorage = store ? { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } : { getItem() { throw new Error("blocked"); }, setItem() {} };
+  new Function("document", "location", "sessionStorage", ATTRIBUTION_SCRIPT)(document, { href, search: new URL(href).search }, sessionStorage);
+  return [inputs.ttr_r.value, inputs.ttr_u.value];
+}
+
+test("where the visit came from (TTR-6106): the first page's referrer and address stay for the visit; new campaign codes start again", () => {
+  const html = withFormGuard('<html><head></head><body><form class="frm-fluent-form" id="f"><input name="a"></form></body></html>');
+  assert.ok(html.includes('<input type="hidden" name="ttr_r" value=""><input type="hidden" name="ttr_u" value="">'));
+  assert.equal(html.split('id="ttr-form-visit"').length, 2, "once, in the head");
+  assert.ok(withFormGuard("<html><head></head><body><p>No form here</p></body></html>").includes('<script id="ttr-form-visit">'), "pages without a form note the visit too");
+  const tab = new Map<string, string>();
+  assert.deepEqual(visit("https://cieloarlington.com/?gclid=abc", "https://www.google.com/", tab), ["https://www.google.com/", "https://cieloarlington.com/?gclid=abc"]);
+  assert.deepEqual(visit("https://cieloarlington.com/contact-us/", "https://cieloarlington.com/", tab), ["https://www.google.com/", "https://cieloarlington.com/?gclid=abc"], "a later page keeps the first one");
+  assert.deepEqual(visit("https://cieloarlington.com/menu/?utm_source=fb", "https://l.facebook.com/", tab), ["https://l.facebook.com/", "https://cieloarlington.com/menu/?utm_source=fb"], "new codes start again");
+  assert.deepEqual(visit("https://cieloarlington.com/contact-us/", "https://cieloarlington.com/menu/", null), ["https://cieloarlington.com/menu/", "https://cieloarlington.com/contact-us/"], "no storage: the page's own");
 });
