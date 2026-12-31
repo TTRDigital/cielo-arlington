@@ -44,6 +44,8 @@ npm run dev                  # http://localhost:3000, editor at /cms
 | `RESEND_API_KEY`, `LEAD_EMAIL_TO`, `LEAD_EMAIL_FROM` | Lead email through Resend instead |
 | `FORM_TOKEN_SECRET` | Any long random string: signs the form's anti-spam token |
 | `SANITY_REVALIDATE_SECRET` | Secret of the Sanity publish webhook (`/api/revalidate`) |
+| `PREVIEW_SECRET` | Signs TTR OS's draft preview links (`/api/preview?path=…&exp=…&sig=…`, HMAC-SHA256 of path, newline, exp). Without it (or the read token) the preview answers 404 |
+| `SANITY_READ_TOKEN` | A Sanity Viewer token: drafts are read with it, only in draft mode (which only a signed preview link turns on) |
 | `SANITY_WRITE_TOKEN` | Only on your machine, for `npm run seed` / `npm run sanity-cors` |
 | `NEXT_PUBLIC_CIELO_SANITY_DATASET` | Optional other dataset (default `production`) |
 | `SITE_CONTENT=local` | Optional: show the built-in copy instead of the CMS |
@@ -58,6 +60,13 @@ Never commit a webhook URL, key or token. The Sanity project ID is pinned in `sa
 3. `SANITY_WRITE_TOKEN=… npm run sanity-cors -- https://<project>.vercel.app` — allows `http://localhost:3000`, `https://cieloarlington.com`, `https://www.cieloarlington.com` and the Vercel address to open the editor (needs an admin token; otherwise add them in sanity.io/manage > API > CORS origins, with credentials).
 4. In sanity.io/manage > API > Webhooks: `POST https://cieloarlington.com/api/revalidate`, secret = `SANITY_REVALIDATE_SECRET`, so a publish shows at once (otherwise within 5 minutes).
 5. Check: `curl -sI https://<site>/ | grep -i x-content-source` → `cms`, then `npm run verify -- migration/crawl --fixed --server=https://<site>`.
+
+### New pages from TTR OS
+
+TTR OS builds a new page from `content/new-page-template.json`: the live `/about-us/` page's shell, frame, banner (the H1 band) and body
+container, its H1 widget and its body text widget, in the current design. `lib/site/new-page.ts` gives such a page's H2 and H3 headings
+About's section heading style (the H1 widget would print them at banner size). No other page changes (`tests/new-page.test.ts`).
+A draft opens on TTR OS's signed preview link (`/api/preview`, `/api/preview/exit`).
 
 Images are not uploaded to Sanity: they stay in `public/wp-content/uploads/…` at their original
 addresses. An editor changes an image by pasting another path/URL or with the image field's upload.

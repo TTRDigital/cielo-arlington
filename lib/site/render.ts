@@ -3,6 +3,7 @@ import { escapeHtml } from "../render/html.ts";
 import { renderSeo, seoWithOverride, type Seo } from "../render/seo.ts";
 import { overrideFor, overrideSchema } from "../seo-overrides.ts";
 import { renderTpl, type Fields, type RenderContext } from "../render/template.ts";
+import { NEW_PAGE, isTtrNewPage, layOutNewPage } from "./new-page.ts";
 
 /**
  * Turns CMS documents into the full HTML document for a URL. Used by the
@@ -92,12 +93,14 @@ export function renderDocument(resolved: Resolved, data: SiteData, path: string,
   // replaces the page's whole graph, the business block included, so nothing is listed twice.
   const override = resolved.kind === "page" || resolved.kind === "archive" ? overrideFor(path) : {};
   values.seo = renderSeo(seoWithOverride(seo, override), opts.origin, overrideSchema(override) ? undefined : data.settings.businessSchema);
-  values.bodyClass = bodyClass ?? "";
+  // A new TTR OS page has no body class of its own: it takes About's, so its colours are About's (lib/site/new-page.ts).
+  values.bodyClass = bodyClass ?? (resolved.kind === "page" && isTtrNewPage(doc.content) ? NEW_PAGE.bodyClass : "");
   values.elementorPost = elementorPost(doc, title, elementorTitle, resolved.kind === "page");
   values.header = header ? renderTpl(header.tpl, header, ctx) : "";
   values.footer = footer ? renderTpl(footer.tpl, footer, ctx) : "";
   values.popups = (doc.popups || []).map((p) => renderTpl(p.tpl, p, ctx)).join("");
-  values.content = renderTpl(frameTpl, doc, ctx);
+  // A new page TTR OS wrote gets About's section headings in its body (lib/site/new-page.ts); every other page is printed as stored.
+  values.content = renderTpl(frameTpl, resolved.kind === "page" ? { ...doc, content: layOutNewPage(doc.content) } : doc, ctx);
 
   const shell = shells[shellKey || ""] || shells[Object.keys(shells)[0]] || "";
   return renderTpl(shell, {}, ctx);

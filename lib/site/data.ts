@@ -1,6 +1,8 @@
 import "server-only";
 
 import { readFileSync } from "node:fs";
+import { draftMode } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import { join } from "node:path";
 import { apiVersion, dataset, projectConfigured, projectId } from "@/sanity/env";
 import { buildSiteData, normalizePath, resolvePath, resolveSearch, resolveSearchFrom, type SeedDoc } from "./local";
@@ -12,11 +14,14 @@ export const REVALIDATE_SECONDS = 300;
 export async function sanity<T>(query: string, params: Record<string, unknown> = {}): Promise<T | null> {
   // Until the project ID is pinned in sanity/env.ts the built-in copy is served.
   if (!projectConfigured) return null;
-  const search = new URLSearchParams({ query, perspective: "published" });
+  // Draft preview (TTR OS's signed /api/preview link turns draft mode on): unpublished drafts, read with the read token and never cached.
+  // The token is only ever used in draft mode, which only a correctly signed link (PREVIEW_SECRET) can turn on.
+  const draft = !!process.env.PREVIEW_SECRET && !!process.env.SANITY_READ_TOKEN && (await isDraftMode());
+  const search = new URLSearchParams({ query, perspective: draft ? "drafts" : "published" });
   for (const [k, v] of Object.entries(params)) search.set(`$${k}`, JSON.stringify(v));
-  const url = `https://${projectId}.apicdn.sanity.io/v${apiVersion}/data/query/${dataset}?${search}`;
+  const url = `https://${projectId}.${draft ? "api" : "apicdn"}.sanity.io/v${apiVersion}/data/query/${dataset}?${search}`;
   try {
-    const res = await fetch(url, { next: { revalidate: REVALIDATE_SECONDS, tags: ["sanity"] } });
+    const res = await fetch(url, draft ? { cache: "no-store", headers: { Authorization: `Bearer ${process.env.SANITY_READ_TOKEN}` } } : { next: { revalidate: REVALIDATE_SECONDS, tags: ["sanity"] } });
     if (!res.ok) {
       console.warn(`[sanity] ${res.status} for ${query.slice(0, 60)}`);
       return null;
@@ -25,6 +30,16 @@ export async function sanity<T>(query: string, params: Record<string, unknown> =
   } catch (err) {
     console.warn("[sanity] fetch failed", err);
     return null;
+  }
+}
+
+/** Draft mode is on (a signed /api/preview link). draftMode() throws outside a request (generateStaticParams at build time): no draft there. */
+export async function isDraftMode(): Promise<boolean> {
+  try {
+    return (await draftMode()).isEnabled;
+  } catch (error) {
+    unstable_rethrow(error);
+    return false;
   }
 }
 
