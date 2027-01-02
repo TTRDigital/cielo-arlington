@@ -14,6 +14,7 @@
     "seed": "node --experimental-strip-types --no-warnings scripts/seed.ts",
     "new-seed": "node --experimental-strip-types --no-warnings scripts/new-seed.ts",
     "fixes": "node --experimental-strip-types --no-warnings scripts/fixes.ts",
+    "home-photos": "node --experimental-strip-types --no-warnings scripts/home-photos.ts",
     "audit": "node --experimental-strip-types --no-warnings scripts/audit.ts",
     "favicons": "node --experimental-strip-types --no-warnings scripts/favicons.ts",
     "crawl": "node scripts/crawl.mjs",
